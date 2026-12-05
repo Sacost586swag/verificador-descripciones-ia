@@ -1,0 +1,48 @@
+# Spec 03: Reglas, features y anotación. Tareas
+
+Depende de los specs 01 y 02. Las tareas de calibración dependen de la partición congelada del spec 04 (T04-02, T04-03).
+
+- [ ] **T03-01** Catálogo de errores y prueba de consistencia con la guía y las columnas `err_*`.
+  - Cubre: VER-001, TEMA-1 · Toca: `src/ia5/catalogo.py`, `tests/test_catalogo.py` · Verifica: `python -m pytest tests/test_catalogo.py -q`
+- [ ] **T03-02** [HUMANO] Leer y ajustar `docs/guia_anotacion.md` (definiciones, casos dudosos, columnas). Los ejemplos de la guía son ilustrativos y no provienen del corpus.
+  - Cubre: VER-001, TEMA-1 · Toca: `docs/guia_anotacion.md` · Verifica: lectura conjunta del grupo; registrar la versión de la guía en su tabla de cambios
+- [ ] **T03-03** Extracción de números en formato español con interpretaciones alternativas y posiciones.
+  - Cubre: VER-002 · Toca: `src/ia5/afirmaciones.py`, `tests/test_afirmaciones.py` · Verifica: `python -m pytest tests/test_afirmaciones.py -q -k numero`
+- [ ] **T03-04** Extracción de fechas, años y períodos con rol (inicio, fin, suelta).
+  - Cubre: VER-002 · Toca: `src/ia5/afirmaciones.py`, `tests/test_afirmaciones.py` · Verifica: `python -m pytest tests/test_afirmaciones.py -q -k fecha`
+- [ ] **T03-05** Extracción de valores citados, unidades y palabras de tipo.
+  - Cubre: VER-002 · Toca: `src/ia5/afirmaciones.py`, `tests/test_afirmaciones.py` · Verifica: `python -m pytest tests/test_afirmaciones.py -q -k "valor or unidad or tipo"`
+- [ ] **T03-06** `configs/reglas.yaml` con palabras clave, ventana y tolerancias iniciales, y comando `rules --calibrar` (solo familias de entrenamiento).
+  - Cubre: VER-011 · Toca: `configs/reglas.yaml`, `src/ia5/reglas.py`, `tests/test_calibracion.py` · Verifica: `python -m pytest tests/test_calibracion.py -q`
+- [ ] **T03-07** Regla CIFRAS (máximo, mínimo, conteos, nulos, media y mediana).
+  - Cubre: VER-003, VER-008 · Toca: `src/ia5/reglas.py`, `tests/test_reglas.py` · Verifica: `python -m pytest tests/test_reglas.py -q -k cifras`
+- [ ] **T03-08** Regla RANGO_FECHAS.
+  - Cubre: VER-003, VER-004 · Toca: `src/ia5/reglas.py`, `tests/test_reglas.py` · Verifica: `python -m pytest tests/test_reglas.py -q -k rango`
+- [ ] **T03-09** Regla UNIDADES.
+  - Cubre: VER-003, VER-005 · Toca: `src/ia5/reglas.py`, `tests/test_reglas.py` · Verifica: `python -m pytest tests/test_reglas.py -q -k unidades`
+- [ ] **T03-10** Regla VALOR_INEXISTENTE.
+  - Cubre: VER-003, VER-006 · Toca: `src/ia5/reglas.py`, `tests/test_reglas.py` · Verifica: `python -m pytest tests/test_reglas.py -q -k valor`
+- [ ] **T03-11** Regla TIPO_COLUMNA con la matriz de compatibilidad y la trampa 4.
+  - Cubre: VER-003, VER-007 · Toca: `src/ia5/reglas.py`, `tests/test_reglas.py` · Verifica: `python -m pytest tests/test_reglas.py -q -k tipo`
+- [ ] **T03-12** Comando `rules` con veredicto binario y salida `reglas.jsonl`.
+  - Cubre: VER-003, VER-009, MAT-08 · Toca: `src/ia5/reglas.py`, `src/ia5/cli.py`, `tests/test_reglas_cli.py` · Verifica: `python -m pytest tests/test_reglas_cli.py -q`
+- [ ] **T03-13** Features `x_*` con sus pruebas. [HUMANO] debe confirmar antes la definición de `x_desv_rel_rango` (ver diseño).
+  - Cubre: VER-010, MAT-04 · Toca: `src/ia5/rasgos.py`, `tests/test_rasgos.py` · Verifica: `python -m pytest tests/test_rasgos.py -q`
+- [ ] **T03-14** Comando `features` y prueba de ausencia de modelo, condición y fecha entre las columnas `x_*`.
+  - Cubre: VER-010 · Toca: `src/ia5/rasgos.py`, `src/ia5/cli.py`, `tests/test_rasgos.py` · Verifica: `python -m pytest tests/test_rasgos.py -q -k "sin_modelo or columnas"`
+- [ ] **T03-15** `annotation-sheet`: hoja ciega barajada, clave aparte, resumen del perfil de verdad por ítem, selección del 20 % doble.
+  - Cubre: VER-012, VER-013, VER-014 · Toca: `src/ia5/anotacion.py`, `src/ia5/cli.py`, `tests/test_anotacion.py` · Verifica: `python -m pytest tests/test_anotacion.py -q -k hoja`
+- [ ] **T03-16** [HUMANO] Anotar las 60 descripciones del piloto con la guía. Quien arma la hoja no anota. Anotar sin ver el modelo ni las reglas.
+  - Cubre: VER-012, VER-016 · Toca: `data/annotations/hojas/<anotador>.csv` · Verifica: `python -m ia5 merge-annotations --piloto`
+- [ ] **T03-17** `merge-annotations`: validación, kappa de Cohen, desacuerdos, etiquetas finales, resumen del piloto. Sin inferencia de etiquetas.
+  - Cubre: VER-015, VER-016, VER-017, VER-018 · Toca: `src/ia5/anotacion.py`, `tests/test_anotacion.py` · Verifica: `python -m pytest tests/test_anotacion.py -q -k "merge or kappa or validacion"`
+- [ ] **T03-18** [HUMANO] Revisar el catálogo y la guía con los resultados del piloto: errores que no encajan, frontera RANGO_FECHAS y CIFRAS, tolerancia de redondeo, regla de `otro_error`. Congelar la versión de la guía antes de la anotación completa.
+  - Cubre: VER-001, VER-008, TEMA-1 · Toca: `docs/guia_anotacion.md`, `configs/reglas.yaml` · Verifica: versión de la guía registrada en su tabla de cambios
+- [ ] **T03-19** [HUMANO] Anotar todas las descripciones con `analisis: true`, sin consultar la clave. Anotar también la limitación de que el estilo puede delatar al modelo.
+  - Cubre: VER-012, VER-017, TEMA-4 · Toca: `data/annotations/hojas/` · Verifica: `python -m ia5 merge-annotations`
+- [ ] **T03-20** [HUMANO] Segundo anotador sobre el 20 % indicado en `doble.json`.
+  - Cubre: VER-014, TEMA-4 · Toca: `data/annotations/hojas/` · Verifica: `python -m ia5 merge-annotations`
+- [ ] **T03-21** [HUMANO] Resolver los desacuerdos por consenso, escribir la `resolucion` y decidir quién desempata si no hay consenso.
+  - Cubre: VER-015 · Toca: `data/annotations/desacuerdos.csv` · Verifica: `python -m ia5 merge-annotations`
+- [ ] **T03-22** Ejecutar la fusión final y revisar `reporte_acuerdo.json` (kappa, acuerdo observado, ítems sin etiqueta).
+  - Cubre: VER-015, VER-018 · Toca: `data/annotations/anotaciones_finales.csv`, `data/annotations/reporte_acuerdo.json` · Verifica: `python -m ia5 merge-annotations`

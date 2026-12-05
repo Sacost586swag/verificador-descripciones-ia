@@ -1,0 +1,46 @@
+# Spec 04: Entrenamiento y evaluación. Tareas
+
+Depende de los specs 01, 02 y 03. Orden de ejecución sobre datos reales: `merge-annotations` → `split` → `rules --calibrar` (opcional) → `rules` → `features` → `augment` → `train` → `evaluate` → `figures`.
+
+- [ ] **T04-01** `configs/entrenamiento.yaml`: semilla, rejillas del árbol y del random forest, `B`, `n_repeats`, parámetros del aumento. Fijar los valores antes de mirar el test.
+  - Cubre: ENT-007, ENT-012, ENT-013 · Toca: `configs/entrenamiento.yaml`, `src/ia5/config.py`, `tests/test_entrenamiento_config.py` · Verifica: `python -m pytest tests/test_entrenamiento_config.py -q`
+- [ ] **T04-02** Partición por familias, pliegues y `split.yaml`, con la prueba de ausencia de familias compartidas.
+  - Cubre: ENT-003, ENT-004, ENT-005, ENT-009, ENT-022, MAT-05 · Toca: `src/ia5/particion.py`, `src/ia5/cli.py`, `tests/test_particion.py` · Verifica: `python -m pytest tests/test_particion.py -q`
+- [ ] **T04-03** [HUMANO] Revisar la partición propuesta (familias de test, pesos, positivos por pliegue), decidir si Vehículos Nuevos queda siempre en entrenamiento y congelar con `--congelar`. Registrar la decisión en `docs/decision_particion.md`.
+  - Cubre: ENT-003, ENT-009, MAT-05 · Toca: `configs/split.yaml`, `docs/decision_particion.md` · Verifica: `python -m ia5 split --congelar`
+- [ ] **T04-04** Carga unida de features, etiquetas finales y reglas con guardas (`fixture`, `--parcial`, clases mínimas) y sección `datos` del informe.
+  - Cubre: ENT-002, ENT-021, ENT-022, VER-018, MAT-03 · Toca: `src/ia5/entrenamiento.py`, `src/ia5/evaluacion.py`, `tests/test_guardas.py` · Verifica: `python -m pytest tests/test_guardas.py -q`
+- [ ] **T04-05** Líneas base: clase mayoritaria y verificador de reglas.
+  - Cubre: ENT-006, MAT-08 · Toca: `src/ia5/evaluacion.py`, `tests/test_baselines.py` · Verifica: `python -m pytest tests/test_baselines.py -q`
+- [ ] **T04-06** Entrenamiento de árbol y random forest con `GridSearchCV` sobre pliegues precalculados.
+  - Cubre: ENT-007, ENT-010, MAT-01, MAT-06 · Toca: `src/ia5/entrenamiento.py`, `tests/test_entrenamiento.py` · Verifica: `python -m pytest tests/test_entrenamiento.py -q`
+- [ ] **T04-07** Umbral por F1 de `con_error` sobre predicciones OOF, con desempate al menor umbral.
+  - Cubre: ENT-008, MAT-05 · Toca: `src/ia5/entrenamiento.py`, `tests/test_umbral.py` · Verifica: `python -m pytest tests/test_umbral.py -q`
+- [ ] **T04-08** Persistencia con `joblib`, `metadatos.json`, `mejor_modelo.json` y chequeo de versión.
+  - Cubre: ENT-019, ENT-024, MAT-06, MAT-11 · Toca: `src/ia5/entrenamiento.py`, `tests/test_persistencia.py` · Verifica: `python -m pytest tests/test_persistencia.py -q`
+- [ ] **T04-09** Métricas por clase y macro, y matriz absoluta y normalizada.
+  - Cubre: ENT-011, MAT-07, MAT-09 · Toca: `src/ia5/evaluacion.py`, `tests/test_metricas.py` · Verifica: `python -m pytest tests/test_metricas.py -q`
+- [ ] **T04-10** Bootstrap por columna con réplicas pareadas y diferencia frente a reglas.
+  - Cubre: ENT-012, ENT-018, MAT-07, MAT-08 · Toca: `src/ia5/evaluacion.py`, `tests/test_bootstrap.py` · Verifica: `python -m pytest tests/test_bootstrap.py -q`
+- [ ] **T04-11** Importancia por permutación sobre validación OOF y sobre test.
+  - Cubre: ENT-013, MAT-04 · Toca: `src/ia5/evaluacion.py`, `tests/test_importancia.py` · Verifica: `python -m pytest tests/test_importancia.py -q`
+- [ ] **T04-12** Tasas de error por modelo, por tipo y por modelo y tipo, con IC, desde etiquetas finales y desde reglas.
+  - Cubre: ENT-014, TEMA-5 · Toca: `src/ia5/evaluacion.py`, `tests/test_tasas.py` · Verifica: `python -m pytest tests/test_tasas.py -q`
+- [ ] **T04-13** Precisión y recall de las reglas por tipo y por `regla_id`, separando las no evaluables.
+  - Cubre: ENT-015, TEMA-4 · Toca: `src/ia5/evaluacion.py`, `tests/test_reglas_por_tipo.py` · Verifica: `python -m pytest tests/test_reglas_por_tipo.py -q`
+- [ ] **T04-14** Análisis de errores: FP, FN y errores humanos que las reglas no ven, en `reports/analisis_errores.csv`.
+  - Cubre: ENT-016 · Toca: `src/ia5/evaluacion.py`, `tests/test_analisis_errores.py` · Verifica: `python -m pytest tests/test_analisis_errores.py -q`
+- [ ] **T04-15** Comando `evaluate` integrado: `metrics.json`, `reports/tablas/`, `comparacion`, guardas.
+  - Cubre: ENT-001, ENT-002, ENT-011, ENT-018, ENT-021, ENT-025, MAT-02 · Toca: `src/ia5/evaluacion.py`, `src/ia5/cli.py`, `tests/test_evaluate_cli.py` · Verifica: `python -m pytest tests/test_evaluate_cli.py -q`
+- [ ] **T04-16** `augment`: errores sintéticos por tipo a partir de descripciones `sin_error` de familias de entrenamiento, con features recalculadas.
+  - Cubre: ENT-017 · Toca: `src/ia5/aumento.py`, `tests/test_aumento.py` · Verifica: `python -m pytest tests/test_aumento.py -q`
+- [ ] **T04-17** `train --con-aumento` y comparación sobre el mismo test real.
+  - Cubre: ENT-017 · Toca: `src/ia5/entrenamiento.py`, `src/ia5/evaluacion.py`, `tests/test_entrenamiento.py` · Verifica: `python -m pytest tests/test_entrenamiento.py -q -k aumento`
+- [ ] **T04-18** `figures`: las diez figuras de `reports/figures/`.
+  - Cubre: ENT-020, MAT-09 · Toca: `src/ia5/figuras.py`, `tests/test_figuras.py` · Verifica: `python -m pytest tests/test_figuras.py -q`
+- [ ] **T04-19** `reports/matriz_confusion.md` generado: matrices, definición y costo cualitativo de FP y FN, relación con precision, recall y F1.
+  - Cubre: ENT-023, MAT-09 · Toca: `src/ia5/evaluacion.py`, `tests/test_matriz_md.py` · Verifica: `python -m pytest tests/test_matriz_md.py -q`
+- [ ] **T04-20** [HUMANO] Ejecutar la cadena completa con los datos reales anotados y revisar el resultado. Si el clasificador no supera a las reglas, dejarlo como está.
+  - Cubre: ENT-007, ENT-011, ENT-018 · Toca: `models/`, `reports/` · Verifica: `python -m ia5 train`, luego `python -m ia5 evaluate`, luego `python -m ia5 figures`
+- [ ] **T04-21** [HUMANO] Completar «Mejoras propuestas» de `matriz_confusion.md` e interpretar confusiones, costo de FP y FN y su relación con las métricas. No se asigna un número al costo sin justificarlo.
+  - Cubre: ENT-023, MAT-09 · Toca: `reports/matriz_confusion.md` · Verifica: revisión del grupo

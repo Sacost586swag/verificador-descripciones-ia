@@ -1,0 +1,52 @@
+# Spec 01: Datos y perfil. Tareas
+
+Formato: `Cubre` lista requisitos de este spec y de la materia; `Toca` lista archivos; `Verifica` da el comando. Las tareas `[HUMANO]` solo las hace una persona.
+
+- [ ] **T01-01** Andamiaje del paquete: `pyproject.toml` mínimo, `src/ia5/__init__.py`, `__main__.py`, `cli.py` con los 15 subcomandos como stubs que dicen «no implementado», `tests/`, `.gitignore`, `.env.example`.
+  - Cubre: MAT-11, DAT-023 · Toca: `pyproject.toml`, `src/ia5/{__init__,__main__,cli}.py`, `tests/test_cli.py`, `.gitignore`, `.env.example` · Verifica: `python -m ia5 --help` y `python -m pytest tests/test_cli.py -q`
+- [ ] **T01-02** Carga de configuración y semilla global (`SEMILLA = 42`).
+  - Cubre: DAT-024, REP-003 · Toca: `src/ia5/config.py`, `src/ia5/azar.py`, `tests/test_config.py` · Verifica: `python -m pytest tests/test_config.py -q`
+- [ ] **T01-03** [HUMANO] Completar `configs/sources.yaml` con las familias del SRI: URL, archivo principal, diccionario XLSX, licencia, codificación, separador, columna temporal principal. Marcar como excluidas el catastro RUC y las empresas fantasmas.
+  - Cubre: DAT-001, DAT-002, DAT-003, DAT-004, DAT-022 · Toca: `configs/sources.yaml` · Verifica: `python -m ia5 profile --validar-config`
+- [ ] **T01-04** [HUMANO] Verificar y registrar la licencia, la estructura de los CSV y el año elegido de SERCOP (OCDS).
+  - Cubre: DAT-025, DAT-003 · Toca: `configs/sources.yaml`, `docs/hallazgos_datos.md` · Verifica: `python -m ia5 profile --validar-config`
+- [ ] **T01-05** Validador de `sources.yaml`: ID único, campos obligatorios, licencia, exclusiones, formatos de fecha declarados.
+  - Cubre: DAT-003, DAT-004, DAT-022 · Toca: `src/ia5/config.py`, `tests/test_sources.py` · Verifica: `python -m pytest tests/test_sources.py -q`
+- [ ] **T01-06** `download` con reintentos, manifiesto y rechazo de fuentes excluidas. Las pruebas usan un servidor local o `file://`, nunca la red real.
+  - Cubre: DAT-001, DAT-002, DAT-004 · Toca: `src/ia5/descarga.py`, `tests/test_descarga.py` · Verifica: `python -m pytest tests/test_descarga.py -q`
+- [ ] **T01-07** [HUMANO] Descargar a mano los archivos que no se puedan bajar por script y colocarlos en `data/raw/<familia_id>/`. Descargar Vehículos Nuevos 2017 a 2026.
+  - Cubre: DAT-001, DAT-002, DAT-013 · Toca: `data/raw/` (fuera de git) · Verifica: `python -m ia5 download` y revisar `data/profiles/manifiesto_fuentes.json`
+- [ ] **T01-08** Lectura de CSV con codificación y separador declarados; error ante U+FFFD.
+  - Cubre: DAT-007 · Toca: `src/ia5/normalizacion.py`, `tests/test_lectura.py` · Verifica: `python -m pytest tests/test_lectura.py -q`
+- [ ] **T01-09** Normalización de fechas a ISO con formato declarado y detección de contradicción. Prueba obligatoria.
+  - Cubre: DAT-009, DAT-010 · Toca: `src/ia5/normalizacion.py`, `tests/test_normalizacion_fechas.py`, `tests/fixtures/FIXTURE_fechas.csv` · Verifica: `python -m pytest tests/test_normalizacion_fechas.py -q`
+- [ ] **T01-10** Normalización de decimales con coma y separador de miles. Prueba obligatoria.
+  - Cubre: DAT-011 · Toca: `src/ia5/normalizacion.py`, `tests/test_normalizacion_decimales.py`, `tests/fixtures/FIXTURE_decimales.csv` · Verifica: `python -m pytest tests/test_normalizacion_decimales.py -q`
+- [ ] **T01-11** Alias de cabeceras y clave canónica.
+  - Cubre: DAT-012 · Toca: `src/ia5/normalizacion.py`, `tests/test_alias.py` · Verifica: `python -m pytest tests/test_alias.py -q`
+- [ ] **T01-12** Exclusión de columnas por lista, patrón de nombre y patrón de contenido.
+  - Cubre: DAT-005, DAT-006, DAT-018 · Toca: `src/ia5/exclusion.py`, `tests/test_exclusion.py` · Verifica: `python -m pytest tests/test_exclusion.py -q`
+- [ ] **T01-13** Integrar el comando `normalize` y escribir `data/processed/`.
+  - Cubre: DAT-007, DAT-008, DAT-009, DAT-010, DAT-011, DAT-012, MAT-03 · Toca: `src/ia5/cli.py`, `src/ia5/normalizacion.py` · Verifica: `python -m ia5 normalize --familia vehiculos_nuevos`
+- [ ] **T01-14** Diagnóstico de hipótesis H1 a H6 con estado y evidencia.
+  - Cubre: DAT-013 · Toca: `src/ia5/normalizacion.py`, `tests/test_diagnostico.py` · Verifica: `python -m pytest tests/test_diagnostico.py -q`
+- [ ] **T01-15** [HUMANO] Ejecutar el diagnóstico sobre los archivos reales, leer `diagnostico.json` y registrar en `docs/hallazgos_datos.md` qué hipótesis se confirman o refutan y qué cambia en `sources.yaml`.
+  - Cubre: DAT-013 · Toca: `docs/hallazgos_datos.md`, `configs/sources.yaml` · Verifica: `python -m ia5 normalize --diagnostico --familia vehiculos_nuevos`
+- [ ] **T01-16** Tipo lógico y `es_codigo` con configuración primero y heurística después.
+  - Cubre: DAT-016, MAT-03 · Toca: `src/ia5/tipos.py`, `tests/test_tipos.py` · Verifica: `python -m pytest tests/test_tipos.py -q`
+- [ ] **T01-17** [HUMANO] Revisar por familia las columnas con `tipo_origen = heuristica`, `es_codigo`, las exclusiones y permisos, y la columna temporal principal. Fijar `max_valores_unicos`, `umbral_identificador` y los umbrales de tipo.
+  - Cubre: DAT-005, DAT-006, DAT-016, DAT-017 · Toca: `configs/sources.yaml` · Verifica: `python -m ia5 profile --validar-config`
+- [ ] **T01-18** Perfil de verdad sobre el archivo completo, con serialización determinista. Incluye valores únicos acotados.
+  - Cubre: DAT-014, DAT-015, DAT-017, DAT-018, DAT-024 · Toca: `src/ia5/perfilado.py`, `tests/test_perfilado.py`, `tests/fixtures/FIXTURE_tabla_juguete.csv` · Verifica: `python -m pytest tests/test_perfilado.py -q`
+- [ ] **T01-19** [HUMANO] Confirmar en el diccionario oficial la unidad de cada columna con magnitud (USD, cilindrada y otras) y registrarla en `configs/units.yaml` con archivo, hoja y referencia. Dejar `no_documentada` si el diccionario no la dice.
+  - Cubre: DAT-019 · Toca: `configs/units.yaml` · Verifica: `python -m ia5 profile --validar-config`
+- [ ] **T01-20** Cargador de unidades y validación de estados.
+  - Cubre: DAT-019 · Toca: `src/ia5/config.py`, `tests/test_units.py` · Verifica: `python -m pytest tests/test_units.py -q`
+- [ ] **T01-21** Muestra de 20 filas con semilla 42.
+  - Cubre: DAT-020 · Toca: `src/ia5/muestreo.py`, `tests/test_muestreo.py` · Verifica: `python -m pytest tests/test_muestreo.py -q`
+- [ ] **T01-22** Comando `profile` completo, resumen del corpus y similitud entre familias. Si el corpus no llega a 15 familias o 150 columnas, la advertencia queda impresa y registrada.
+  - Cubre: DAT-014, DAT-021, DAT-022, MAT-03 · Toca: `src/ia5/corpus.py`, `src/ia5/cli.py`, `tests/test_corpus.py` · Verifica: `python -m ia5 profile --resumen`
+- [ ] **T01-23** [HUMANO] Verificación independiente del perfil de verdad: recalcular a mano o con otra herramienta (hoja de cálculo) una muestra de columnas de al menos 3 familias y registrar coincidencias y diferencias en `docs/hallazgos_datos.md`. El tamaño de la muestra de columnas es POR DECIDIR.
+  - Cubre: DAT-014 · Toca: `docs/hallazgos_datos.md` · Verifica: comparación manual con `data/profiles/<familia_id>/<archivo_id>.json`
+- [ ] **T01-24** Versionar perfiles, muestras y manifiesto; comprobar que `data/raw/` y `data/processed/` no entran a git.
+  - Cubre: DAT-023, MAT-11 · Toca: `.gitignore`, `data/profiles/`, `data/samples/` · Verifica: `git status --short data/` y `git check-ignore data/raw data/processed`

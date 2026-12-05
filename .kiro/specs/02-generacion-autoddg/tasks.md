@@ -1,0 +1,44 @@
+# Spec 02: Generación con AutoDDG. Tareas
+
+Depende del spec 01 (perfiles, muestras y tablas normalizadas).
+
+- [ ] **T02-01** [HUMANO] Instalar AutoDDG desde el commit fijado en un entorno limpio y anotar la versión de Python que funciona (3.11 o 3.12).
+  - Cubre: GEN-001, MAT-11 · Toca: `requirements.txt` (línea `autoddg @ git+...@f286ac6...`), `docs/autoddg_interfaz.md` · Verifica: `python -c "import autoddg; print(autoddg.__file__)"`
+- [ ] **T02-02** Prueba que compara el commit instalado con el fijado (lee los metadatos de instalación).
+  - Cubre: GEN-001 · Toca: `tests/test_autoddg_pin.py` · Verifica: `python -m pytest tests/test_autoddg_pin.py -q`
+- [ ] **T02-03** [HUMANO] Leer el código del commit y documentar en `docs/autoddg_interfaz.md`: firma de `describe_dataset`, formato de `dataset_sample`, uso de la temperatura, métodos del cliente OpenAI que AutoDDG invoca, interfaz de `ClaudeCodeClient`, umbral y detección del muestreo interno, y cómo obtener la versión del modelo en Claude Code y Ollama.
+  - Cubre: GEN-002, GEN-005, GEN-007 · Toca: `docs/autoddg_interfaz.md` · Verifica: revisión por pares del documento
+- [ ] **T02-04** Redactar `configs/prompts_es.yaml` con las cinco claves y el mensaje de sistema, y la nota sobre «Target length».
+  - Cubre: GEN-002, GEN-003 · Toca: `configs/prompts_es.yaml` · Verifica: `python -m pytest tests/test_prompts_es.py -q`
+- [ ] **T02-05** [HUMANO] Revisar la redacción de los prompts en español (fidelidad al original, una sola columna objetivo, sin pistas sobre errores).
+  - Cubre: GEN-002 · Toca: `configs/prompts_es.yaml` · Verifica: lectura y visto bueno del grupo; registrar en `docs/declaracion_uso_ia.md`
+- [ ] **T02-06** Módulo `prompts_es` con validación de claves, reemplazo y reescritura de `introduction` por columna. Prueba obligatoria de reemplazo.
+  - Cubre: GEN-002, GEN-003 · Toca: `src/ia5/prompts_es.py`, `tests/test_prompts_es.py`, `tests/fixtures/FIXTURE_cliente_falso.py` · Verifica: `python -m pytest tests/test_prompts_es.py -q`
+- [ ] **T02-07** Esquema y validador de `configs/models.yaml`.
+  - Cubre: GEN-006, GEN-010 · Toca: `configs/models.yaml`, `src/ia5/config.py`, `tests/test_models_config.py` · Verifica: `python -m pytest tests/test_models_config.py -q`
+- [ ] **T02-08** [HUMANO] Elegir el modelo de OpenRouter y el modelo pequeño de Ollama, instalar Ollama, bajar el modelo, iniciar sesión en Claude Code, crear la cuenta de OpenRouter y poner las claves en `.env`.
+  - Cubre: GEN-006, GEN-007 · Toca: `configs/models.yaml`, `.env` (local, sin versionar) · Verifica: `python -m ia5 generate --comprobar-clientes`
+- [ ] **T02-09** Fábrica de clientes y adaptadores (OpenRouter, Ollama, Claude Code) con registro de versión y temperatura efectiva.
+  - Cubre: GEN-006, GEN-007, GEN-010 · Toca: `src/ia5/clientes.py`, `tests/test_clientes.py` · Verifica: `python -m pytest tests/test_clientes.py -q`
+- [ ] **T02-10** Construcción de entradas: tabla normalizada sin columnas excluidas, muestra de 20 filas y perfil de AutoDDG con caché.
+  - Cubre: GEN-004, GEN-005 · Toca: `src/ia5/generacion.py`, `tests/test_entradas.py` · Verifica: `python -m pytest tests/test_entradas.py -q`
+- [ ] **T02-11** Verificación de datos personales previa a cada llamada.
+  - Cubre: GEN-013 · Toca: `src/ia5/generacion.py`, `src/ia5/exclusion.py`, `tests/test_datos_personales.py` · Verifica: `python -m pytest tests/test_datos_personales.py -q`
+- [ ] **T02-12** Registro `descriptions.jsonl`: esquema, escritura atómica, `id_descripcion`.
+  - Cubre: GEN-008, GEN-016 · Toca: `src/ia5/registro.py`, `tests/test_registro.py` · Verifica: `python -m pytest tests/test_registro.py -q`
+- [ ] **T02-13** Orquestador `generate` con reanudación, reintentos, comprobación de idioma y estados de fallo.
+  - Cubre: GEN-009, GEN-014, GEN-015 · Toca: `src/ia5/generacion.py`, `src/ia5/cli.py`, `tests/test_generacion.py` · Verifica: `python -m pytest tests/test_generacion.py -q`
+- [ ] **T02-14** Selección del piloto (20 columnas, semilla 42) y `generate --piloto`.
+  - Cubre: GEN-011 · Toca: `src/ia5/piloto.py`, `tests/test_piloto.py` · Verifica: `python -m pytest tests/test_piloto.py -q`
+- [ ] **T02-15** [HUMANO] Generar el piloto con los tres modelos reales y revisar `descriptions.jsonl` (60 líneas, estados).
+  - Cubre: GEN-011, GEN-008 · Toca: `data/descriptions/descriptions.jsonl`, `data/descriptions/piloto.json` · Verifica: `python -m ia5 generate --piloto` y luego `python -m ia5 generate --verificar`
+- [ ] **T02-16** Anotar el piloto: ver T03-16 (hoja del piloto). Medir el tiempo medio por ítem para dimensionar la anotación completa.
+  - Cubre: GEN-012, VER-016 · Toca: `data/annotations/` · Verifica: `python -m ia5 merge-annotations --piloto`
+- [ ] **T02-17** [HUMANO] Si la tasa de error del piloto es menor que 20 %: escribir el criterio de decisión en `docs/decision_piloto.md` antes de ver la tasa sin perfil, generar el piloto `sin_perfil`, decidir una sola vez, y congelar. Registrar `description_words`, `temperatura` y si el piloto cuenta en las 450.
+  - Cubre: GEN-012 · Toca: `docs/decision_piloto.md`, `configs/models.yaml` · Verifica: `python -m ia5 generate --piloto --condicion sin_perfil` y `python -m ia5 merge-annotations --piloto`
+- [ ] **T02-18** Guarda de congelado: `generate` rechaza una condición distinta de la congelada y `models.yaml` con `congelado: true` no se modifica sin `--forzar`.
+  - Cubre: GEN-012 · Toca: `src/ia5/generacion.py`, `tests/test_congelado.py` · Verifica: `python -m pytest tests/test_congelado.py -q`
+- [ ] **T02-19** [HUMANO] Ejecutar la generación completa y vigilar fallos y límites de uso.
+  - Cubre: GEN-009, GEN-015 · Toca: `data/descriptions/descriptions.jsonl` · Verifica: `python -m ia5 generate`
+- [ ] **T02-20** Comprobación de integridad: conteo por modelo y familia, duplicados, estados distintos de `ok`, líneas corruptas.
+  - Cubre: GEN-008, GEN-009, GEN-016 · Toca: `src/ia5/registro.py`, `src/ia5/cli.py` · Verifica: `python -m ia5 generate --verificar`

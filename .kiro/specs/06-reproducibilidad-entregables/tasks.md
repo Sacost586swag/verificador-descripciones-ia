@@ -1,0 +1,42 @@
+# Spec 06: Reproducibilidad y entregables. Tareas
+
+Las tareas T06-01 a T06-09 se pueden hacer con datos de juguete rotulados. Las que dependen de resultados reales (T06-10 en adelante) esperan al spec 04.
+
+- [ ] **T06-01** Fijar `requirements.txt` con `==` desde el entorno que ejecutó los experimentos y documentar la versión de Python. Incluir la línea de AutoDDG por commit, `openai==1.61.0` y `scikit-learn==1.6.1`.
+  - Cubre: REP-002, MAT-11 · Toca: `requirements.txt` · Verifica: `python -m pip install -r requirements.txt` en un entorno nuevo
+- [ ] **T06-02** Constante de semilla única y prueba que rechaza aleatoriedad sin semilla.
+  - Cubre: REP-003, MAT-11 · Toca: `src/ia5/azar.py`, `tests/test_semillas.py` · Verifica: `python -m pytest tests/test_semillas.py -q`
+- [ ] **T06-03** Comando `reproduce` con comparación y tolerancias, directorio temporal y `--actualizar`. Fijar la tolerancia de los valores reales.
+  - Cubre: REP-004, REP-012, MAT-12 · Toca: `src/ia5/reproducir.py`, `src/ia5/cli.py` · Verifica: `python -m ia5 reproduce`
+- [ ] **T06-04** Pruebas de `reproduce`: sin red, sin claves, sin AutoDDG y detección de métricas alteradas.
+  - Cubre: REP-004, MAT-12 · Toca: `tests/test_reproducir.py`, `tests/fixtures/FIXTURE_proyecto_juguete/` · Verifica: `python -m pytest tests/test_reproducir.py -q`
+- [ ] **T06-05** `reproduce --retrain`.
+  - Cubre: REP-017, MAT-12 · Toca: `src/ia5/reproducir.py`, `tests/test_reproducir.py` · Verifica: `python -m pytest tests/test_reproducir.py -q -k retrain`
+- [ ] **T06-06** `.env.example`, `.gitignore` y prueba de secretos.
+  - Cubre: REP-005, REP-006, MAT-11 · Toca: `.env.example`, `.gitignore`, `tests/test_secretos.py` · Verifica: `python -m pytest tests/test_secretos.py -q`
+- [ ] **T06-07** [HUMANO] Elegir la licencia del código del grupo; añadir `LICENSE` y la nota de atribución a AutoDDG (Apache-2.0).
+  - Cubre: REP-007, MAT-11 · Toca: `LICENSE`, `NOTICE.md` · Verifica: revisión del grupo
+- [ ] **T06-08** Tablas para el artículo y `reports/tablas/fuentes.md` generadas desde `metrics.json`, `sources.yaml` y el manifiesto.
+  - Cubre: REP-008, REP-014, MAT-11, MAT-13 · Toca: `src/ia5/evaluacion.py`, `src/ia5/reproducir.py`, `tests/test_tablas.py` · Verifica: `python -m pytest tests/test_tablas.py -q`
+- [ ] **T06-09** Plantilla vacía de `docs/mapa_numeros_articulo.md` con sus columnas.
+  - Cubre: REP-008, MAT-13 · Toca: `docs/mapa_numeros_articulo.md` · Verifica: abrir el archivo y comprobar las columnas
+- [ ] **T06-10** README completo con las secciones del diseño, el orden de comandos del pipeline y la forma de ver la matriz de confusión. No repite números de resultados.
+  - Cubre: REP-001, REP-012, MAT-11, MAT-12 · Toca: `README.md` · Verifica: seguir el README en un clon limpio (T06-13)
+- [ ] **T06-11** [HUMANO] Llenar «verificación por ejecución propia» y «aporte del grupo» de cada entrada de `docs/declaracion_uso_ia.md`, y añadir entradas por cada nuevo uso de IA.
+  - Cubre: REP-009, MAT-15 · Toca: `docs/declaracion_uso_ia.md` · Verifica: `python -m ia5 reproduce --check` avisa si queda alguna entrada con esos campos vacíos
+- [ ] **T06-12** `docs/guion_demo.md`: pasos de la demo en vivo, columnas a mostrar, orden de vistas, tiempo objetivo y recordatorio de subtítulos.
+  - Cubre: REP-010, MAT-16 · Toca: `docs/guion_demo.md` · Verifica: ensayo cronometrado del grupo
+- [ ] **T06-13** [HUMANO] Clonar el repositorio en una carpeta nueva, crear un entorno virtual limpio, seguir el README y registrar el resultado.
+  - Cubre: REP-013, MAT-12 · Toca: `docs/prueba_clon_limpio.md` · Verifica: `python -m ia5 reproduce` en el clon
+- [ ] **T06-14** `reproduce --check`: lista de entregables, datos `fixture`, `metrics.json` parcial, declaración y mapa de números vacíos, advertencias de tamaño.
+  - Cubre: REP-015, REP-006, MAT-11 · Toca: `src/ia5/reproducir.py`, `tests/test_reproducir.py` · Verifica: `python -m ia5 reproduce --check`
+- [ ] **T06-15** [HUMANO] Redactar el artículo en la plantilla Springer LNCS en español (6 a 8 páginas) con el anexo de declaración de uso de IA. Cada cifra con su fila en `docs/mapa_numeros_articulo.md`.
+  - Cubre: REP-011, REP-008, MAT-13, MAT-15 · Toca: `articulo/` · Verifica: conteo de páginas del PDF compilado
+- [ ] **T06-16** [HUMANO] Armar la bibliografía (10 o más referencias revisadas por pares con DOI o ISBN), comprobar cada DOI o ISBN en su fuente y verificar el DOI de AutoDDG. Ningún agente la escribe.
+  - Cubre: REP-011, MAT-14 · Toca: `articulo/referencias.bib` · Verifica: cada DOI o ISBN resuelto en su fuente por una persona
+- [ ] **T06-17** [HUMANO] Grabar el video de 5 minutos o menos con demo en vivo y subtítulos.
+  - Cubre: REP-010, MAT-16 · Toca: `docs/guion_demo.md` · Verifica: duración del video y presencia de subtítulos
+- [ ] **T06-18** [HUMANO] Copiar de la rúbrica oficial los criterios A1 a A8 y V1 a V6 (nombre exacto y peso) en `docs/trazabilidad.md` y asociarlos a requisitos y tareas.
+  - Cubre: REP-016 · Toca: `docs/trazabilidad.md` · Verifica: ningún criterio con «POR VERIFICAR» en `docs/trazabilidad.md`
+- [ ] **T06-19** [HUMANO] Revisión final del repositorio: tamaños, `git status`, que `data/raw/` y `.env` no estén versionados, que `reports/` no tenga datos `fixture`, que el README funcione.
+  - Cubre: REP-006, REP-015, MAT-11 · Toca: repositorio · Verifica: `python -m ia5 reproduce --check`
