@@ -2,10 +2,12 @@ import copy
 import shutil
 from pathlib import Path
 
+import pandas as pd
 import pytest
 import yaml
 
 from ia5.cli import main
+from ia5.exclusion import PATRONES_NOMBRE_DEFECTO, columnas_a_excluir
 from ia5.config import (
     FAMILIAS_EXCLUIDAS_OBLIGATORIAS,
     FORMATOS_FECHA,
@@ -189,3 +191,15 @@ def test_sources_real_valido():
     if not ruta.exists():
         pytest.skip("configs/sources.yaml no existe")
     assert validar_sources(cargar_yaml(ruta)) == []
+
+
+def test_patrones_globales_cubren_nombres_en_ingles():
+    ruta = Path("configs/sources.yaml")
+    if not ruta.exists():
+        pytest.skip("configs/sources.yaml no existe")
+    patrones = PATRONES_NOMBRE_DEFECTO + cargar_yaml(ruta)["patrones_nombre_sensible"]
+    sensibles = ["NAME", "BUYER_NAME", "LEGALNAME", "IDENTIFIER_LEGALNAME", "STREETADDRESS", "ADDRESS_STREETADDRESS", "EMAIL",
+                 "CONTACTPOINT_EMAIL", "TELEPHONE", "CONTACTPOINT_TELEPHONE", "FAXNUMBER", "CONTACTPOINT_NAME", "CONTACTPOINT"]
+    inocuas = ["ID", "CLASSIFICATION_ID", "TENDER_VALUE_AMOUNT", "COUNTRYNAME", "RENAME_COUNT", "BUYER_ID"]
+    df = pd.DataFrame({c: ["a"] for c in sensibles + inocuas})
+    assert [e["nombre_original"] for e in columnas_a_excluir(df, {}, patrones)] == sensibles

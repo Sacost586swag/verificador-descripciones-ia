@@ -2,7 +2,7 @@ import random
 
 import pandas as pd
 
-from ia5 import config, tipos
+from ia5 import tipos
 from ia5.azar import SEMILLA
 
 UMBRALES = {"max_unicos_discreto": 20, "max_cardinalidad_rel_discreto": 0.05, "max_cardinalidad_rel_codigo": 0.05}
@@ -15,10 +15,6 @@ def serie(valores):
 
 def asignar(valores, clave, max_valores_unicos=50, familia=FAMILIA):
     return tipos.asignar_tipo(serie(valores), clave, familia, max_valores_unicos)
-
-
-def test_tipos_logicos_es_el_mismo_objeto_que_en_config():
-    assert config._TIPOS_LOGICOS is tipos.TIPOS_LOGICOS
 
 
 def test_columna_codigo_declarada_es_categorica_con_es_codigo():
@@ -86,3 +82,9 @@ def test_columna_totalmente_nula_es_texto_libre_por_heuristica():
 
 def test_familia_sin_declaraciones_usa_solo_heuristica():
     assert asignar(["21701"] * 100, "CANTON", familia={"umbrales_tipo": UMBRALES}) == ("categorico", "heuristica", True)
+
+
+def test_claves_declaradas_con_tilde_o_minusculas_se_canonizan():
+    familia = {**FAMILIA, "columnas_codigo": ["Cantón"], "tipos_forzados": {"Año de registro": "texto_libre"}}
+    assert asignar(["21701"] * 5, "CANTON", familia=familia) == ("categorico", "config", True)
+    assert asignar(["1", "2", "3"], "ANO_DE_REGISTRO", familia=familia) == ("texto_libre", "config", False)

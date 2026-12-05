@@ -111,3 +111,37 @@ def test_muestra_descarta_dato_personal_embebido(tmp_path, monkeypatch, capsys):
     assert "0912345678001" not in texto and "@" not in texto
     assert "descartadas por dato personal" in err and "0912345678001" not in err
     assert len(pd.read_csv(ruta_muestra(FAMILIA, ARCHIVO), dtype=str)) < 20
+
+
+def test_profile_aborta_si_procesado_conserva_columna_ahora_excluida(tmp_path, monkeypatch, capsys):
+    _entorno(tmp_path, monkeypatch)
+    ruta = Path("configs/sources.yaml")
+    cfg = yaml.safe_load(ruta.read_text(encoding="utf-8"))
+    cfg["familias"][0]["columnas_excluidas"] = ["MARCA"]  # la persona excluye MARCA tras normalizar
+    ruta.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    capsys.readouterr()
+    assert main(["profile", "--familia", FAMILIA]) == 1
+    salida = capsys.readouterr()
+    assert f"normalize --familia {FAMILIA}" in salida.err and "MARCA" in salida.err
+    assert not ruta_perfil(FAMILIA, ARCHIVO).exists() and not ruta_muestra(FAMILIA, ARCHIVO).exists()
+
+
+def test_profile_aborta_si_patron_global_actual_alcanza_columna_procesada(tmp_path, monkeypatch, capsys):
+    _entorno(tmp_path, monkeypatch)
+    ruta = Path("configs/sources.yaml")
+    cfg = yaml.safe_load(ruta.read_text(encoding="utf-8"))
+    cfg["patrones_nombre_sensible"] = ["marca"]
+    ruta.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    assert main(["profile", "--familia", FAMILIA]) == 1
+    assert f"normalize --familia {FAMILIA}" in capsys.readouterr().err
+    assert not ruta_perfil(FAMILIA, ARCHIVO).exists()
+
+
+def test_profile_aborta_si_procesado_no_es_del_sha_del_manifiesto(tmp_path, monkeypatch, capsys):
+    _entorno(tmp_path, monkeypatch)
+    manifiesto = json.loads(RUTA_MANIFIESTO.read_text(encoding="utf-8"))
+    manifiesto[0]["sha256"] = "0" * 64  # el crudo cambió después de normalizar
+    RUTA_MANIFIESTO.write_text(json.dumps(manifiesto), encoding="utf-8")
+    assert main(["profile", "--familia", FAMILIA]) == 1
+    assert f"normalize --familia {FAMILIA}" in capsys.readouterr().err
+    assert not ruta_perfil(FAMILIA, ARCHIVO).exists()

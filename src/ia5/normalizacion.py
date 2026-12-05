@@ -177,7 +177,7 @@ def _escribir(ruta: Path, escribir) -> None:
 def normalizar_familia(cfg: dict, familia_id: str, aceptar_cambio: bool = False) -> Path:
     # config y descarga importan este módulo: mismo motivo que en normalizar_tabla.
     from ia5.config import familia as buscar_familia
-    from ia5.descarga import ErrorDescarga, FuenteExcluida, registrar_manifiesto, ruta_raw, sha256_archivo
+    from ia5.descarga import ErrorDescarga, FuenteExcluida, _leer_manifiesto, registrar_manifiesto, ruta_raw, sha256_archivo
 
     f = buscar_familia(cfg, familia_id)
     if f["excluida"]:
@@ -189,15 +189,21 @@ def normalizar_familia(cfg: dict, familia_id: str, aceptar_cambio: bool = False)
     if not crudo.exists():
         raise ErrorDescarga(f"{crudo}: no existe; " + ("colóquelo a mano (descarga manual)" if a["descarga"] == "manual"
                                                          else "ejecute download antes"))
+    sha = sha256_archivo(crudo)
     if a["descarga"] == "manual":
         entrada = {
             "familia_id": familia_id, "archivo_id": a["archivo_id"], "url": a.get("url"),
             "fecha_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "bytes": crudo.stat().st_size, "sha256": sha256_archivo(crudo), "codificacion": a["codificacion"],
+            "bytes": crudo.stat().st_size, "sha256": sha, "codificacion": a["codificacion"],
         }
-        if not registrar_manifiesto({**entrada, "sha256_esperado": a.get("sha256_esperado")}, aceptar_cambio):
+        previa = next((e for e in _leer_manifiesto() if (e["familia_id"], e["archivo_id"]) == (familia_id, a["archivo_id"])), None)
+        esperado = a.get("sha256_esperado")
+        # mismo SHA ya registrado (y de acuerdo con el esperado): no se reescribe, se conserva la fecha original
+        if not (previa and previa["sha256"] == sha and (not esperado or esperado.lower() == sha)) \
+                and not registrar_manifiesto({**entrada, "sha256_esperado": esperado}, aceptar_cambio):
             raise ErrorDescarga(f"{crudo}: SHA-256 distinto del registrado; no se normaliza (use --aceptar-cambio)")
     df, registro = normalizar_tabla(leer_csv(crudo, a["codificacion"], a["separador"]), familia, a)
+    registro["sha256_origen"] = sha  # profile compara con el manifiesto: procesado de otro crudo = obsoleto
     salida = ruta_procesado(familia_id, a["archivo_id"])
     _escribir(salida, lambda p: df.to_csv(p, index=False, encoding="utf-8", lineterminator="\n"))
     _escribir(ruta_registro(familia_id, a["archivo_id"]), lambda p: p.write_text(
@@ -404,9 +410,14 @@ def _h6(anios: list[dict], color_2: dict[int, float | None]) -> tuple[str, list[
 
 def diagnosticar(cfg: dict, familia_id: str = "vehiculos_nuevos") -> dict:
     from ia5.config import ErrorConfig, familia as buscar_familia
-    from ia5.descarga import ruta_raw
+    from ia5.descarga import FuenteExcluida, ruta_raw
 
     f = buscar_familia(cfg, familia_id)
+    if f["excluida"]:
+        raise FuenteExcluida(f"{familia_id}: fuente excluida ({f.get('motivo_exclusion') or 'sin motivo'}); no se diagnostica")
+    sin_anio = [a["archivo_id"] for a in f["archivos"] if a.get("anio") is None]
+    if sin_anio:
+        raise ErrorConfig(f"{familia_id}: archivos sin anio {sin_anio}; el diagnóstico los ordena por año")
     if "umbral_canton_codigo" not in cfg:
         raise ErrorConfig("umbral_canton_codigo: falta en configs/sources.yaml")
     for clave in ("umbrales_tipo", "max_valores_unicos"):

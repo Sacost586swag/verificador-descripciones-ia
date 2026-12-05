@@ -189,3 +189,10 @@ def test_un_fallo_no_aborta_el_resto(cfg, tmp_path, capsys, monkeypatch):
 def test_todas_avisa_excluidas(cfg, capsys):
     descargar(cfg, esperas=ESPERAS)
     assert "excluida: empresas_fantasmas omitida" in capsys.readouterr().err
+
+
+def test_manifiesto_se_escribe_con_lf(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    registrar_manifiesto({"familia_id": "a", "archivo_id": "x", "url": "u", "fecha_utc": "2026-12-04T00:00:00+00:00",
+                          "bytes": 1, "sha256": "1", "codificacion": "utf-8"})
+    assert b"\r" not in RUTA_MANIFIESTO.read_bytes()

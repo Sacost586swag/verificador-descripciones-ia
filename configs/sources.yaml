@@ -8,7 +8,10 @@ umbrales_tipo:  # POR DECIDIR: revisar en T01-17
   max_unicos_discreto: 20
   max_cardinalidad_rel_discreto: 0.05
   max_cardinalidad_rel_codigo: 0.05
-# patrones_nombre_sensible: se omite; los patrones por defecto (ruc, cedula, identificacion, nombre, apellido, razon_social) viven en el código.
+# Se suman a los patrones por defecto del código (ruc, cedula, identificacion, nombre, apellido, razon_social, en español).
+# Estos cubren los esquemas en inglés (OCDS de SERCOP). Coinciden por token de la clave canónica: «name» alcanza NAME y UNIT_NAME, no COUNTRYNAME;
+# «contactpoint» alcanza CONTACTPOINT_* (token prefijo). Un falso positivo se readmite con columnas_permitidas y motivo (datos.md, «Exclusiones»).
+patrones_nombre_sensible: [name, legalname, streetaddress, email, telephone, faxnumber, contactpoint]
 
 x-licencia-sri: &licencia_sri "Licencia Creative Commons CC BY: El crédito debe ser otorgado al creador. Esta licencia permite a los reutilizadores distribuir, remezclar, adaptar y construir sobre el material en cualquier medio o formato, siempre y cuando la atribución se de al creador. La licencia permite un uso comercial."
 

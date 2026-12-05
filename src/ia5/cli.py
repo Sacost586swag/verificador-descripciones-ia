@@ -67,7 +67,7 @@ def _descargar(familia_id: str | None, aceptar_cambio: bool) -> int:
 
 
 _ERRORES_DATOS = (ErrorConfig, ErrorDescarga, ErrorLectura, ErrorAlias, ErrorColumna,
-                       ErrorFecha, ErrorDecimal, ErrorIdentificador)
+                  ErrorFecha, ErrorDecimal, ErrorIdentificador)
 
 
 def _normalizar(familia_id: str | None, aceptar_cambio: bool) -> int:
@@ -111,9 +111,10 @@ def _perfilar(familia_id: str | None, resumen: bool) -> int:
         return 1
     admitidas = {f["familia_id"] for f in familias_admitidas(cfg)}
     ids = [familia_id] if familia_id else sorted(admitidas)
-    for f in cfg["familias"] if not familia_id else []:
-        if f["familia_id"] not in admitidas:
-            print(f"fuera del corpus: {f['familia_id']}: {motivo_fuera(f)}")
+    if not familia_id:
+        for f in cfg["familias"]:
+            if f["familia_id"] not in admitidas:
+                print(f"fuera del corpus: {f['familia_id']}: {motivo_fuera(f)}")
     perfiles, codigo = {}, 0
     for fid in ids:
         try:
@@ -136,6 +137,9 @@ def _perfilar(familia_id: str | None, resumen: bool) -> int:
 def _diagnosticar(familia_id: str) -> int:
     try:
         diag = diagnosticar(cargar_sources(), familia_id)
+    except FuenteExcluida as e:
+        print(e, file=sys.stderr)
+        return 2
     except ErrorConfig as e:
         print(e, file=sys.stderr)
         return 1

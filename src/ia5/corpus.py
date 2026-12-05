@@ -7,6 +7,7 @@ from pathlib import Path
 
 from ia5.config import ErrorConfig, familia as buscar_familia, familias_admitidas
 from ia5.descarga import ErrorDescarga, FuenteExcluida, _leer_manifiesto
+from ia5.exclusion import PATRONES_NOMBRE_DEFECTO, columnas_a_excluir
 from ia5.muestreo import ruta_muestra, sin_dato_personal, tomar_muestra
 from ia5.normalizacion import _escribir, leer_csv, ruta_procesado, ruta_registro
 from ia5.perfilado import dumps_determinista, perfilar, ruta_perfil
@@ -86,6 +87,13 @@ def perfilar_familia(cfg: dict, familia_id: str, units: dict) -> dict:
         raise ErrorDescarga(f"{familia_id}/{a['archivo_id']}: sin entrada en el manifiesto de fuentes; ejecute download o normalize")
     registro = json.loads(ruta_registro(familia_id, a["archivo_id"]).read_text(encoding="utf-8"))
     df = leer_csv(ruta, "utf-8", ",")  # todo str: el código 0101 conserva el cero
+    # el procesado puede ser anterior a un cambio de exclusiones o de crudo: no se perfila, se pide normalizar de nuevo
+    patrones = PATRONES_NOMBRE_DEFECTO + (cfg.get("patrones_nombre_sensible") or [])
+    obsoletas = [e["nombre_original"] for e in columnas_a_excluir(df, f, patrones)]
+    if obsoletas or registro.get("sha256_origen") != entrada["sha256"]:
+        raise ErrorDescarga(f"{familia_id}: el procesado está desactualizado"
+                            + (f" (columnas que la configuración actual excluye: {obsoletas})" if obsoletas else " (SHA-256 distinto del manifiesto)")
+                            + f"; re-ejecute normalize --familia {familia_id}")
     perfil = perfilar(df, f, a, units, entrada["sha256"], registro)
     _escribir_texto(ruta_perfil(familia_id, a["archivo_id"]), dumps_determinista(perfil))
     muestra, n_descartadas = sin_dato_personal(tomar_muestra(df))

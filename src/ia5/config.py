@@ -12,7 +12,6 @@ from ia5.tipos import TIPOS_LOGICOS
 ESTADOS_UNIDAD = ("confirmada", "no_documentada", "POR VERIFICAR")
 FORMATOS_FECHA = ("DD/MM/AAAA", "MM/DD/AAAA", "AAAA-MM-DD")
 FAMILIAS_EXCLUIDAS_OBLIGATORIAS = ("catastro_ruc_provincia", "empresas_fantasmas")
-_TIPOS_LOGICOS = TIPOS_LOGICOS
 _SIN_LICENCIA = ("", "POR VERIFICAR")
 
 
@@ -216,8 +215,8 @@ def validar_sources(cfg: dict) -> list[str]:
                     errores.append(f"{p}.columnas_permitidas[{j}].{campo}: es obligatorio")
         if isinstance(f.get("tipos_forzados"), dict):
             for col, tipo in f["tipos_forzados"].items():
-                if tipo not in _TIPOS_LOGICOS:
-                    errores.append(f"{p}.tipos_forzados.{col}: debe ser uno de {_TIPOS_LOGICOS}, no {tipo!r}")
+                if tipo not in TIPOS_LOGICOS:
+                    errores.append(f"{p}.tipos_forzados.{col}: debe ser uno de {TIPOS_LOGICOS}, no {tipo!r}")
     for fid in FAMILIAS_EXCLUIDAS_OBLIGATORIAS:
         if fid not in vistos:
             errores.append(f"familias: falta la familia excluida obligatoria {fid!r}")

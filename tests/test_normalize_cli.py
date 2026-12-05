@@ -187,3 +187,21 @@ def test_cabeceras_repetidas_abortan(tmp_path, monkeypatch, capsys, cabecera, me
     assert main(["normalize", "--familia", FAMILIA]) == 1
     assert mensaje in capsys.readouterr().err
     assert not Path("data/processed").exists()
+
+
+def test_manual_no_reescribe_manifiesto_si_el_sha_no_cambia(tmp_path, monkeypatch):
+    crudo = _entorno(tmp_path, monkeypatch)
+    assert main(["normalize", "--familia", FAMILIA]) == 0
+    manifiesto = json.loads(RUTA_MANIFIESTO.read_text(encoding="utf-8"))
+    manifiesto[0]["fecha_utc"] = "2020-01-01T00:00:00+00:00"
+    RUTA_MANIFIESTO.write_text(json.dumps(manifiesto), encoding="utf-8")
+    antes = RUTA_MANIFIESTO.read_bytes()
+    assert main(["normalize", "--familia", FAMILIA]) == 0
+    assert RUTA_MANIFIESTO.read_bytes() == antes
+
+
+def test_registro_guarda_sha_del_crudo(tmp_path, monkeypatch):
+    crudo = _entorno(tmp_path, monkeypatch)
+    assert main(["normalize", "--familia", FAMILIA]) == 0
+    registro = json.loads(ruta_registro(FAMILIA, ARCHIVO).read_text(encoding="utf-8"))
+    assert registro["sha256_origen"] == hashlib.sha256(crudo.read_bytes()).hexdigest()

@@ -21,7 +21,7 @@ def _archivo(anio, codificacion="latin-1", fechas=None):
 
 
 def _cfg(*archivos, max_unicos=50):
-    fam = {"familia_id": FAM, "alias_columnas": {}, "archivos": list(archivos), "max_valores_unicos": max_unicos}
+    fam = {"familia_id": FAM, "excluida": False, "alias_columnas": {}, "archivos": list(archivos), "max_valores_unicos": max_unicos}
     umbrales = {"max_unicos_discreto": 20, "max_cardinalidad_rel_discreto": 0.05, "max_cardinalidad_rel_codigo": 0.05}
     return {"umbral_canton_codigo": 0.95, "umbrales_tipo": umbrales, "familias": [fam]}
 
@@ -189,3 +189,32 @@ def test_cli_diagnostico(tmp_path, monkeypatch):
     assert [a["anio"] for a in d["anios"]] == [2024, 2025]  # 2026 ausente de data/raw
     assert any("2026" in e for e in _h(d, "H6")["evidencia"])
     assert [h["id"] for h in d["hipotesis"]] == ["H1", "H2", "H3", "H4", "H5", "H6"]
+
+
+def _config_fixture(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    cfg = yaml.safe_load((FIXTURES / "FIXTURE_sources.yaml").read_text(encoding="utf-8"))
+    (tmp_path / "configs").mkdir()
+    (tmp_path / "configs" / "sources.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+
+
+def test_diagnostico_rechaza_fuente_excluida_con_2(tmp_path, monkeypatch, capsys):
+    _config_fixture(tmp_path, monkeypatch)
+    raw = ruta_raw("catastro_ruc_provincia", "x")
+    raw.parent.mkdir(parents=True)
+    raw.write_bytes(b"A;B\n1;2\n")  # aunque alguien deje el archivo en data/raw, no se lee
+    assert main(["normalize", "--diagnostico", "--familia", "catastro_ruc_provincia"]) == 2
+    assert "excluida" in capsys.readouterr().err
+    assert not Path("data/profiles").exists()
+
+
+def test_diagnostico_familia_desconocida_y_anio_ausente_salen_con_1(tmp_path, monkeypatch, capsys):
+    _config_fixture(tmp_path, monkeypatch)
+    assert main(["normalize", "--diagnostico", "--familia", "no_existe"]) == 1
+    assert "no_existe" in capsys.readouterr().err
+    cfg = yaml.safe_load(Path("configs/sources.yaml").read_text(encoding="utf-8"))
+    del cfg["familias"][0]["archivos"][0]["anio"]
+    Path("configs/sources.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    assert main(["normalize", "--diagnostico", "--familia", "familia_demo"]) == 1
+    err = capsys.readouterr().err
+    assert "anio" in err and "demo_2025" in err and "Traceback" not in err

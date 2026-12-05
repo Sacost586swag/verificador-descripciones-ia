@@ -77,7 +77,7 @@ def registrar_manifiesto(entrada: dict, aceptar_cambio: bool = False) -> bool:
     manifiesto.sort(key=lambda e: (e["familia_id"], e["archivo_id"]))
     RUTA_MANIFIESTO.parent.mkdir(parents=True, exist_ok=True)
     temporal = RUTA_MANIFIESTO.with_name(RUTA_MANIFIESTO.name + ".part")
-    temporal.write_text(json.dumps(manifiesto, sort_keys=True, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporal.write_text(json.dumps(manifiesto, sort_keys=True, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     os.replace(temporal, RUTA_MANIFIESTO)
     return True
 
