@@ -2,12 +2,14 @@ import argparse
 import sys
 from pathlib import Path
 
-from ia5.config import ErrorConfig, cargar_sources, cargar_yaml, familias_admitidas, validar_sources
+from ia5.config import ErrorConfig, cargar_sources, cargar_units, cargar_yaml, familias_admitidas, validar_sources
+from ia5.corpus import escribir_resumen, motivo_fuera, perfilar_familia, resumen_corpus
 from ia5.descarga import ErrorDescarga, FuenteExcluida, descargar
 from ia5.exclusion import ErrorIdentificador
 from ia5.normalizacion import (
     ErrorAlias, ErrorColumna, ErrorDecimal, ErrorFecha, ErrorLectura, diagnosticar, escribir_diagnostico, normalizar_familia,
 )
+from ia5.perfilado import ruta_perfil
 
 SUBCOMANDOS = (
     "download", "normalize", "profile", "generate", "rules", "annotation-sheet",
@@ -47,9 +49,7 @@ def _validar_config(ruta: Path = Path("configs/sources.yaml")) -> int:
     admitidas = {f["familia_id"] for f in familias_admitidas(cfg)}
     for f in cfg["familias"]:
         if f["familia_id"] not in admitidas:
-            motivo = (f"excluida ({f.get('motivo_exclusion') or 'sin motivo'})" if f["excluida"]
-                      else f"licencia {f['licencia'].strip() or 'vacía'}")
-            print(f"fuera del corpus: {f['familia_id']}: {motivo}")
+            print(f"fuera del corpus: {f['familia_id']}: {motivo_fuera(f)}")
     print(f"{ruta}: válido, {len(admitidas)} familias admitidas")
     return 0
 
@@ -66,7 +66,7 @@ def _descargar(familia_id: str | None, aceptar_cambio: bool) -> int:
     return 0
 
 
-_ERRORES_NORMALIZAR = (ErrorConfig, ErrorDescarga, ErrorLectura, ErrorAlias, ErrorColumna,
+_ERRORES_DATOS = (ErrorConfig, ErrorDescarga, ErrorLectura, ErrorAlias, ErrorColumna,
                        ErrorFecha, ErrorDecimal, ErrorIdentificador)
 
 
@@ -89,9 +89,47 @@ def _normalizar(familia_id: str | None, aceptar_cambio: bool) -> int:
         except FuenteExcluida as e:
             print(e, file=sys.stderr)
             return 2
-        except _ERRORES_NORMALIZAR as e:
+        except _ERRORES_DATOS as e:
             print(f"{fid}: {e}", file=sys.stderr)
             codigo = 1
+    return codigo
+
+
+def _perfilar(familia_id: str | None, resumen: bool) -> int:
+    if resumen and familia_id:
+        print("--resumen cubre todo el corpus: no se combina con --familia", file=sys.stderr)
+        return 1
+    try:
+        cfg = cargar_sources()
+        if Path("configs/units.yaml").exists():
+            units = cargar_units()
+        else:
+            units = {}
+            print("aviso: configs/units.yaml no existe; ninguna unidad confirmada (unidad: null)", file=sys.stderr)
+    except ErrorConfig as e:
+        print(e, file=sys.stderr)
+        return 1
+    admitidas = {f["familia_id"] for f in familias_admitidas(cfg)}
+    ids = [familia_id] if familia_id else sorted(admitidas)
+    for f in cfg["familias"] if not familia_id else []:
+        if f["familia_id"] not in admitidas:
+            print(f"fuera del corpus: {f['familia_id']}: {motivo_fuera(f)}")
+    perfiles, codigo = {}, 0
+    for fid in ids:
+        try:
+            perfiles[fid] = perfilar_familia(cfg, fid, units)
+            print(f"perfilado: {fid} -> {ruta_perfil(fid, perfiles[fid]['archivo_id'])}")
+        except FuenteExcluida as e:
+            print(e, file=sys.stderr)
+            return 2
+        except _ERRORES_DATOS as e:
+            print(f"{fid}: {e}", file=sys.stderr)
+            codigo = 1
+    if resumen:
+        r = resumen_corpus(cfg, perfiles)
+        print(f"resumen: {r['n_familias']} familias, {r['n_columnas_descriptibles']} columnas descriptibles -> {escribir_resumen(r)}")
+        for a in r["advertencias"]:
+            print(f"ADVERTENCIA {a}")
     return codigo
 
 
@@ -120,6 +158,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if args.subcomando == "profile" and args.validar_config:
         return _validar_config()
+    if args.subcomando == "profile":
+        return _perfilar(args.familia, args.resumen)
     if args.subcomando == "download":
         return _descargar(args.familia, args.aceptar_cambio)
     if args.subcomando == "normalize":

@@ -44,7 +44,7 @@ Formato: `Cubre` lista requisitos de este spec y de la materia; `Toca` lista arc
   - Cubre: DAT-019 · Toca: `src/ia5/config.py`, `tests/test_units.py` · Verifica: `python -m pytest tests/test_units.py -q`
 - [x] **T01-21** Muestra de 20 filas con semilla 42.
   - Cubre: DAT-020 · Toca: `src/ia5/muestreo.py`, `tests/test_muestreo.py` · Verifica: `python -m pytest tests/test_muestreo.py -q`
-- [ ] **T01-22** Comando `profile` completo, resumen del corpus y similitud entre familias. Si el corpus no llega a 15 familias o 150 columnas, la advertencia queda impresa y registrada.
+- [x] **T01-22** Comando `profile` completo, resumen del corpus y similitud entre familias. Si el corpus no llega a 15 familias o 150 columnas, la advertencia queda impresa y registrada.
   - Cubre: DAT-014, DAT-021, DAT-022, MAT-03 · Toca: `src/ia5/corpus.py`, `src/ia5/cli.py`, `tests/test_corpus.py` · Verifica: `python -m ia5 profile --resumen`
 - [ ] **T01-23** [HUMANO] Verificación independiente del perfil de verdad: recalcular a mano o con otra herramienta (hoja de cálculo) una muestra de columnas de al menos 3 familias y registrar coincidencias y diferencias en `docs/hallazgos_datos.md`. El tamaño de la muestra de columnas es POR DECIDIR.
   - Cubre: DAT-014 · Toca: `docs/hallazgos_datos.md` · Verifica: comparación manual con `data/profiles/<familia_id>/<archivo_id>.json`
