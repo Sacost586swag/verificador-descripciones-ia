@@ -52,3 +52,11 @@ def test_decodificacion_imposible_aborta(tmp_path):
     with pytest.raises(ErrorLectura) as e:
         leer_csv(ruta, "utf-8", ";")
     assert str(ruta) in str(e.value) and "utf-8" in str(e.value)
+
+
+def test_cabecera_duplicada_en_csv(tmp_path):
+    # pandas renombraría PAIS;PAIS a PAIS.1 sin avisar.
+    ruta = tmp_path / "d.csv"
+    ruta.write_bytes("PAIS;PAIS;X\nA;B;1\n".encode("utf-8"))
+    with pytest.raises(ErrorLectura, match="duplicada"):
+        leer_csv(ruta, "utf-8", ";")

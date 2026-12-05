@@ -183,3 +183,12 @@ def test_columna_declarada_ausente():
     with pytest.raises(ErrorColumna, match="MONTO"):
         normalizar_tabla(pd.DataFrame({"A": ["1"]}), _familia(),
                          {"columnas_decimales": {"MONTO": {"decimal": ",", "miles": None}}})
+
+
+@pytest.mark.parametrize("cabecera, mensaje", [("AVALÚO;AVALÚO", "duplicada"), ("AVALÚO;AVALUO", "misma clave")])
+def test_cabeceras_repetidas_abortan(tmp_path, monkeypatch, capsys, cabecera, mensaje):
+    crudo = _entorno(tmp_path, monkeypatch)
+    crudo.write_bytes(f"RUC;FECHA COMPRA (DD/MM/AAAA);{cabecera}\r\n1;1/1/2025;1,0;2\r\n".encode("latin-1"))
+    assert main(["normalize", "--familia", FAMILIA]) == 1
+    assert mensaje in capsys.readouterr().err
+    assert not Path("data/processed").exists()

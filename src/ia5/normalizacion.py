@@ -1,3 +1,4 @@
+import csv
 import io
 import json
 import math
@@ -54,6 +55,11 @@ def leer_csv(ruta: Path, codificacion: str, separador: str) -> pd.DataFrame:
         texto = Path(ruta).read_bytes().decode(codec)
         if "\ufffd" in texto:
             raise ValueError("contiene U+FFFD")
+        # pandas renombra las cabeceras repetidas (PAIS.1) sin avisar: se mira la cabecera cruda.
+        cabecera = next(csv.reader(io.StringIO(texto), delimiter=separador), [])
+        repetidas = sorted({c for c in cabecera if cabecera.count(c) > 1})
+        if repetidas:
+            raise ErrorLectura(f"{ruta}: cabecera duplicada {repetidas}")
         df = pd.read_csv(io.StringIO(texto), sep=separador, dtype=str, keep_default_na=False)
     except (ValueError, pd.errors.ParserError) as e:  # UnicodeDecodeError y EmptyDataError son ValueError
         raise ErrorLectura(f"{ruta}: no se pudo leer con codificación {codificacion!r} ({e})") from e
