@@ -1,6 +1,7 @@
 import io
 import re
 import unicodedata
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -12,6 +13,22 @@ class ErrorLectura(Exception):
 
 class ErrorAlias(Exception):
     """Dos cabeceras de la misma tabla dan la misma clave canónica."""
+
+
+class ErrorFecha(Exception):
+    """Fechas sin interpretar sobre la tolerancia, o que contradicen el formato declarado."""
+
+    def __init__(self, mensaje: str, ejemplos: list[str]):
+        super().__init__(f"{mensaje}: {ejemplos}")
+        self.ejemplos = ejemplos
+
+
+# formato -> (regex, posiciones de dia, mes y anio en los grupos). Dia y mes aceptan 1-2 digitos (SRI).
+_FORMATOS_FECHA = {
+    "DD/MM/AAAA": (re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{4})$"), (1, 2, 3)),
+    "MM/DD/AAAA": (re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{4})$"), (2, 1, 3)),
+    "AAAA-MM-DD": (re.compile(r"^(\d{4})-(\d{2})-(\d{2})$"), (3, 2, 1)),
+}
 
 
 def clave_canonica(nombre: str) -> str:
@@ -41,3 +58,28 @@ def aplicar_alias(columnas: list[str], alias: dict[str, str]) -> tuple[list[str]
         originales[clave] = col
         claves.append(clave)
     return claves, originales
+
+
+def normalizar_fecha(serie: pd.Series, formato: str, tolerancia: int) -> pd.Series:
+    """Pasa a ISO con el formato declarado; nunca autodetecta DD/MM frente a MM/DD."""
+    patron, (i_dia, i_mes, i_anio) = _FORMATOS_FECHA[formato]
+    resultado, fallos, contradicen = [], [], []
+    for valor in serie:
+        iso = pd.NA
+        if not pd.isna(valor):
+            m = patron.match(str(valor))
+            if m and "/" in formato and int(m[i_mes]) > 12:
+                contradicen.append(str(valor))
+            else:
+                try:
+                    if not m:
+                        raise ValueError
+                    iso = date(int(m[i_anio]), int(m[i_mes]), int(m[i_dia])).isoformat()
+                except ValueError:
+                    fallos.append(str(valor))
+        resultado.append(iso)
+    if contradicen:
+        raise ErrorFecha(f"valores que contradicen el formato {formato}", contradicen[:10])
+    if len(fallos) > tolerancia:
+        raise ErrorFecha(f"{len(fallos)} fechas sin interpretar con {formato} (tolerancia {tolerancia})", fallos[:10])
+    return pd.Series(resultado, index=serie.index, dtype="string")
