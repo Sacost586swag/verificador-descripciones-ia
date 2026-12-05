@@ -52,15 +52,13 @@ def _validar_config(ruta: Path = Path("configs/sources.yaml")) -> int:
 
 def _descargar(familia_id: str | None, aceptar_cambio: bool) -> int:
     try:
-        entradas = descargar(cargar_sources(), familia_id, aceptar_cambio)
+        descargar(cargar_sources(), familia_id, aceptar_cambio)
     except FuenteExcluida as e:
         print(e, file=sys.stderr)
         return 2
     except (ErrorConfig, ErrorDescarga) as e:
         print(e, file=sys.stderr)
         return 1
-    for e in entradas:
-        print(f"descargado: {e['familia_id']}/{e['archivo_id']} ({e['bytes']} bytes, sha256 {e['sha256']})")
     return 0
 
 

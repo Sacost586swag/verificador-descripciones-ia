@@ -57,7 +57,7 @@ def test_descarga_y_manifiesto(cfg):
     assert list(destino.parent.iterdir()) == [destino]  # sin temporales
 
 
-def test_excluida_no_toca_red(cfg, monkeypatch, tmp_path, capsys):
+def test_excluida_no_toca_red(cfg, monkeypatch, tmp_path):
     monkeypatch.setattr("urllib.request.urlopen", _sin_red)
     with pytest.raises(FuenteExcluida):
         descargar(cfg, "empresas_fantasmas")
@@ -121,7 +121,9 @@ def test_sha_distinto(cfg, capsys, tmp_path):
     capsys.readouterr()
 
     assert descargar(cfg, "familia_demo", esperas=ESPERAS) == []
-    err = capsys.readouterr().err
+    salida = capsys.readouterr()
+    err = salida.err
+    assert "sin cambios: familia_demo/demo_2025" in salida.out
     assert primero in err and hashlib.sha256(nuevo).hexdigest() in err
     assert RUTA_MANIFIESTO.read_text(encoding="utf-8") == manifiesto_antes
     assert ruta_raw("familia_demo", "demo_2025").read_bytes() == CONTENIDO
@@ -165,3 +167,25 @@ def test_cli_download_ok_y_error(cfg, tmp_path, monkeypatch):
     ruta_raw("familia_demo", "demo_2025").unlink()
     RUTA_MANIFIESTO.unlink()
     assert main(["download", "--familia", "familia_demo"]) == 1
+
+
+def test_un_fallo_no_aborta_el_resto(cfg, tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    base = cfg["familias"][0]["archivos"][0]
+    roto = {**base, "archivo_id": "demo_2024", "url": (tmp_path / "no_existe.csv").as_uri()}
+    cfg["familias"][0]["archivos"].insert(0, roto)
+    (tmp_path / "configs").mkdir()
+    (tmp_path / "configs" / "sources.yaml").write_text(yaml.safe_dump(cfg), encoding="utf-8")
+
+    assert main(["download", "--familia", "familia_demo"]) == 1
+    salida = capsys.readouterr()
+    assert "demo_2024" in salida.err and "no_existe.csv" in salida.err
+    assert str(ruta_raw("familia_demo", "demo_2024")).replace("\\", "/") in salida.err.replace("\\", "/")
+    assert "descargado: familia_demo/demo_2025" in salida.out
+    assert [e["archivo_id"] for e in _manifiesto()] == ["demo_2025"]
+    assert ruta_raw("familia_demo", "demo_2025").read_bytes() == CONTENIDO
+
+
+def test_todas_avisa_excluidas(cfg, capsys):
+    descargar(cfg, esperas=ESPERAS)
+    assert "excluida: empresas_fantasmas omitida" in capsys.readouterr().err

@@ -85,13 +85,16 @@ def registrar_manifiesto(entrada: dict, aceptar_cambio: bool = False) -> bool:
 def descargar(cfg: dict, familia_id: str | None = None, aceptar_cambio: bool = False,
               esperas=(1, 2, 4)) -> list[dict]:
     if familia_id is None:
+        for f in cfg["familias"]:
+            if f["excluida"]:
+                print(f"excluida: {f['familia_id']} omitida", file=sys.stderr)
         familias = [f for f in cfg["familias"] if not f["excluida"]]
     else:
         f = buscar_familia(cfg, familia_id)
         if f["excluida"]:
             raise FuenteExcluida(f"{familia_id}: fuente excluida ({f.get('motivo_exclusion') or 'sin motivo'}); no se descarga")
         familias = [f]
-    entradas = []
+    entradas, fallos = [], []
     for f in familias:
         for a in f["archivos"]:
             destino = ruta_raw(f["familia_id"], a["archivo_id"])
@@ -110,6 +113,13 @@ def descargar(cfg: dict, familia_id: str | None = None, aceptar_cambio: bool = F
                 if registrar_manifiesto({**entrada, "sha256_esperado": a.get("sha256_esperado")}, aceptar_cambio):
                     os.replace(nuevo, destino)
                     entradas.append(entrada)
+                    print(f"descargado: {f['familia_id']}/{a['archivo_id']} ({entrada['bytes']} bytes, sha256 {entrada['sha256']})")
+                else:
+                    print(f"sin cambios: {f['familia_id']}/{a['archivo_id']} (SHA-256 distinto, no se sobrescribe)")
+            except ErrorDescarga as e:
+                fallos.append(f"{f['familia_id']}/{a['archivo_id']}: {e}; descargue a mano en {destino}")
             finally:
                 nuevo.unlink(missing_ok=True)
+    if fallos:
+        raise ErrorDescarga("\n".join(fallos))
     return entradas
