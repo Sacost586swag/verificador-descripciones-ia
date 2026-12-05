@@ -38,6 +38,7 @@ Antes de enviar muestras a un modelo externo se eliminan columnas con RUC, cédu
 | ID | Fecha | Herramienta | Artefactos | Verificación llena | Aporte llenó |
 |---|---|---|---|---|---|
 | UIA-001 | (llenar) | Kiro IDE | Steering, specs y docs iniciales | No | No |
+| UIA-002 | 2026-12-05 | Claude Code | Spec 01: plan, módulos, pruebas, configuración, perfiles y muestras | No | No |
 
 ## Entradas
 
@@ -55,6 +56,19 @@ Antes de enviar muestras a un modelo externo se eliminan columnas con RUC, cédu
 | Aporte del grupo | (vacío: lo llena el grupo) |
 
 Nota para quien llene esta entrada: los ejemplos de `docs/guia_anotacion.md` los escribió la IA como ilustraciones con valores inventados. La verificación debería incluir la lectura de la guía, la comprobación de que ningún ejemplo se confunde con datos reales y el registro de la versión congelada tras el piloto.
+
+### UIA-002
+
+| Campo | Contenido |
+|---|---|
+| Fecha | 2026-12-05 (fecha de registro de la entrada) |
+| Herramienta | Claude Code. Modelo orquestador: Claude Opus 5.5. Implementación y revisión con subagentes Claude Sonnet. Skills usadas: superpowers (writing-plans, subagent-driven-development), ponytail y caveman (esta última solo en la conversación) |
+| Sesión o enlace | (llenar) |
+| Rol | Asistente de desarrollo: plan, código, pruebas y documentación del spec 01 |
+| Prompt | El encargo del grupo pidió construir el repositorio según `.kiro/steering` y `.kiro/specs`. Para el spec 01 pidió descarga, normalización, exclusión de columnas sensibles, tipos, perfil de verdad, muestreo, diagnóstico H1 a H6, comando `profile` y resumen del corpus, con TDD, semilla 42 y sin inventar datos. Resumen fiel; el texto íntegro no está pegado aquí |
+| Resultado | Plan `docs/superpowers/plans/2026-12-04-01-datos-y-perfil.md`. Módulos `src/ia5/{azar,config,descarga,normalizacion,exclusion,tipos,perfilado,muestreo,corpus,cli}.py`. Pruebas en `tests/` (192 pasan). `configs/sources.yaml` (borrador con URLs leídas de las páginas oficiales del SRI; licencias por verificar), `docs/hallazgos_datos.md`, `data/profiles/` (36 perfiles, `diagnostico.json`, `resumen_corpus.json` y manifiesto) y `data/samples/`. Commits del rango 242ecb5..c77c5c6 en la rama `construccion`. Ninguna anotación, métrica ni referencia fue generada |
+| Verificación por ejecución propia | (vacío: lo llena el grupo) |
+| Aporte del grupo | (vacío: lo llena el grupo) |
 
 ## Plantilla de entrada
 
