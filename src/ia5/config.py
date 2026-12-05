@@ -1,10 +1,11 @@
 import math
 import re
-import unicodedata
 from datetime import date
 from pathlib import Path
 
 import yaml
+
+from ia5.normalizacion import clave_canonica
 
 ESTADOS_UNIDAD = ("confirmada", "no_documentada", "POR VERIFICAR")
 FORMATOS_FECHA = ("DD/MM/AAAA", "MM/DD/AAAA", "AAAA-MM-DD")
@@ -30,12 +31,6 @@ def cargar_yaml(ruta: Path) -> dict:
 
 def _texto(valor) -> bool:
     return isinstance(valor, str) and valor.strip() != ""
-
-
-def _clave(nombre: str) -> str:
-    # Provisional: Task 6 la sustituye por ia5.normalizacion.clave_canonica (misma regla).
-    sin_tildes = "".join(c for c in unicodedata.normalize("NFKD", nombre) if not unicodedata.combining(c))
-    return re.sub(r"[^A-Z0-9]+", "_", sin_tildes.upper()).strip("_")
 
 
 def cargar_units(ruta: Path = Path("configs/units.yaml")) -> dict[tuple[str, str], dict]:
@@ -64,7 +59,7 @@ def cargar_units(ruta: Path = Path("configs/units.yaml")) -> dict[tuple[str, str
             for campo in ("archivo", "hoja", "referencia"):
                 if not _texto(fuente.get(campo)):
                     raise ErrorConfig(f"{p}.fuente.{campo} es obligatorio si estado es confirmada")
-        clave = (u["familia_id"], _clave(u["columna"]))
+        clave = (u["familia_id"], clave_canonica(u["columna"]))
         if clave in units:
             raise ErrorConfig(f"{p} repite {clave}")
         units[clave] = {**u, "factor": float(factor)}
@@ -72,7 +67,7 @@ def cargar_units(ruta: Path = Path("configs/units.yaml")) -> dict[tuple[str, str
 
 
 def unidad_confirmada(units: dict, familia_id: str, columna: str) -> dict | None:
-    u = units.get((familia_id, _clave(columna)))
+    u = units.get((familia_id, clave_canonica(columna)))
     if u is None or u["estado"] != "confirmada":
         return None
     return {"unidad": u["unidad"], "factor": u["factor"]}

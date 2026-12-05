@@ -16,13 +16,13 @@ Formato: `Cubre` lista requisitos de este spec y de la materia; `Toca` lista arc
   - Cubre: DAT-001, DAT-002, DAT-004 · Toca: `src/ia5/descarga.py`, `tests/test_descarga.py` · Verifica: `python -m pytest tests/test_descarga.py -q`
 - [ ] **T01-07** [HUMANO] Descargar a mano los archivos que no se puedan bajar por script y colocarlos en `data/raw/<familia_id>/`. Descargar Vehículos Nuevos 2017 a 2026.
   - Cubre: DAT-001, DAT-002, DAT-013 · Toca: `data/raw/` (fuera de git) · Verifica: `python -m ia5 download` y revisar `data/profiles/manifiesto_fuentes.json`
-- [ ] **T01-08** Lectura de CSV con codificación y separador declarados; error ante U+FFFD.
+- [x] **T01-08** Lectura de CSV con codificación y separador declarados; error ante U+FFFD.
   - Cubre: DAT-007 · Toca: `src/ia5/normalizacion.py`, `tests/test_lectura.py` · Verifica: `python -m pytest tests/test_lectura.py -q`
 - [ ] **T01-09** Normalización de fechas a ISO con formato declarado y detección de contradicción. Prueba obligatoria.
   - Cubre: DAT-009, DAT-010 · Toca: `src/ia5/normalizacion.py`, `tests/test_normalizacion_fechas.py`, `tests/fixtures/FIXTURE_fechas.csv` · Verifica: `python -m pytest tests/test_normalizacion_fechas.py -q`
 - [ ] **T01-10** Normalización de decimales con coma y separador de miles. Prueba obligatoria.
   - Cubre: DAT-011 · Toca: `src/ia5/normalizacion.py`, `tests/test_normalizacion_decimales.py`, `tests/fixtures/FIXTURE_decimales.csv` · Verifica: `python -m pytest tests/test_normalizacion_decimales.py -q`
-- [ ] **T01-11** Alias de cabeceras y clave canónica.
+- [x] **T01-11** Alias de cabeceras y clave canónica.
   - Cubre: DAT-012 · Toca: `src/ia5/normalizacion.py`, `tests/test_alias.py` · Verifica: `python -m pytest tests/test_alias.py -q`
 - [ ] **T01-12** Exclusión de columnas por lista, patrón de nombre y patrón de contenido.
   - Cubre: DAT-005, DAT-006, DAT-018 · Toca: `src/ia5/exclusion.py`, `tests/test_exclusion.py` · Verifica: `python -m pytest tests/test_exclusion.py -q`
