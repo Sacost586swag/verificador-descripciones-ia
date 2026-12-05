@@ -20,7 +20,7 @@ Formato: `Cubre` lista requisitos de este spec y de la materia; `Toca` lista arc
   - Cubre: DAT-007 · Toca: `src/ia5/normalizacion.py`, `tests/test_lectura.py` · Verifica: `python -m pytest tests/test_lectura.py -q`
 - [x] **T01-09** Normalización de fechas a ISO con formato declarado y detección de contradicción. Prueba obligatoria.
   - Cubre: DAT-009, DAT-010 · Toca: `src/ia5/normalizacion.py`, `tests/test_normalizacion_fechas.py`, `tests/fixtures/FIXTURE_fechas.csv` · Verifica: `python -m pytest tests/test_normalizacion_fechas.py -q`
-- [ ] **T01-10** Normalización de decimales con coma y separador de miles. Prueba obligatoria.
+- [x] **T01-10** Normalización de decimales con coma y separador de miles. Prueba obligatoria.
   - Cubre: DAT-011 · Toca: `src/ia5/normalizacion.py`, `tests/test_normalizacion_decimales.py`, `tests/fixtures/FIXTURE_decimales.csv` · Verifica: `python -m pytest tests/test_normalizacion_decimales.py -q`
 - [x] **T01-11** Alias de cabeceras y clave canónica.
   - Cubre: DAT-012 · Toca: `src/ia5/normalizacion.py`, `tests/test_alias.py` · Verifica: `python -m pytest tests/test_alias.py -q`

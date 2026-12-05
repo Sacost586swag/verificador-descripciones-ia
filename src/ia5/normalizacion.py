@@ -11,6 +11,10 @@ class ErrorLectura(Exception):
     """El CSV no se pudo decodificar con la codificación declarada, o tiene U+FFFD."""
 
 
+class ErrorDecimal(Exception):
+    """Más valores no interpretables como decimal que la tolerancia (porcentaje)."""
+
+
 class ErrorAlias(Exception):
     """Dos cabeceras de la misma tabla dan la misma clave canónica."""
 
@@ -83,3 +87,19 @@ def normalizar_fecha(serie: pd.Series, formato: str, tolerancia: int) -> pd.Seri
     if len(fallos) > tolerancia:
         raise ErrorFecha(f"{len(fallos)} fechas sin interpretar con {formato} (tolerancia {tolerancia})", fallos[:10])
     return pd.Series(resultado, index=serie.index, dtype="string")
+
+
+def normalizar_decimal(serie: pd.Series, decimal: str, miles: str | None, tolerancia: float) -> pd.Series:
+    """Texto a float con separadores declarados. `tolerancia` es el porcentaje de fallos sobre no nulos."""
+    texto = serie.astype("string")
+    if miles:
+        texto = texto.str.replace(miles, "", regex=False)
+    if decimal != ".":
+        # Un "." suelto no es separador declarado: sin esto "1.234" se leería como 1.234 en silencio.
+        texto = texto.str.replace(".", "!", regex=False).str.replace(decimal, ".", regex=False)
+    numeros = pd.to_numeric(texto, errors="coerce").astype(float)
+    n_fallos = int((numeros.isna() & serie.notna()).sum())
+    pct = 100 * n_fallos / serie.notna().sum() if n_fallos else 0.0
+    if pct > tolerancia:
+        raise ErrorDecimal(f"{n_fallos} valores no interpretables ({pct:.2f} %) superan la tolerancia de {tolerancia} %")
+    return numeros
