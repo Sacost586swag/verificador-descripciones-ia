@@ -20,7 +20,7 @@ Investigación hecha el 2026-12-04 y 2026-12-05 sobre las páginas oficiales y s
 
 ## Recuento de familias
 
-- Las 39 familias admitidas cuentan cada tabla SERCOP como una familia (decisión del grupo, F2). Solo con el SRI hay 15.
+- Las 39 familias admitidas cuentan cada tabla SERCOP como una familia (decisión del grupo, F2). Solo con el SRI hay 15 admitidas, pero 14 perfiladas tras la ejecución real (`autorizados_oficio` no se pudo normalizar) y 13 si `cierres` e `inscripciones` son una sola.
 - Varias tablas SERCOP tienen cabeceras casi iguales (`tender_tenderers`, `awards_suppliers`, `bids_details_tenderers`; las dos `*_additionalclassifications`) y todas comparten `main_ocid`. En la partición (spec 04) todas las familias SERCOP irán en un solo grupo.
 
 ## Páginas leídas
@@ -217,3 +217,4 @@ H1 confirmada, H2 confirmada, H3 confirmada, H4 confirmada, H5 confirmada, H6 re
 - Guarda automática: `muestreo.sin_dato_personal` descarta de la muestra (después del muestreo con semilla 42) toda fila con 10 o 13 dígitos seguidos o un correo en cualquier celda y `profile` imprime en stderr cuántas descartó (sin mostrar valores). En la ejecución real descartó 0 filas en todas las familias.
 - Riesgo que sigue abierto: los nombres de personas o empresas sin dígitos dentro de texto libre no se detectan de forma automática (por ejemplo, `TENDER_TITLE`, `TENDER_DESCRIPTION`, `PLANNING_RATIONALE` de `sercop_main`, `TITLE` de `sercop_tender_lots`). Una persona revisa las muestras en T01-17 antes de enviarlas a un modelo externo.
 - `CLASSIFICATION_ID` (`sercop_awards_items`, `sercop_tender_items`) no se readmitió: la decisión es humana (T01-17). Esas 2 familias siguen sin perfil.
+- Revisión final del plan 01: `sources.yaml` lleva ahora `patrones_nombre_sensible` globales para esquemas en inglés (`name`, `legalname`, `streetaddress`, `email`, `telephone`, `faxnumber`, `contactpoint`, por token). Sobre los archivos reales solo alcanzan una columna aún no excluida: `UNIT_NAME` de `sercop_awards_items` y `sercop_tender_items` (unidad de medida del ítem, falso positivo probable; las dos familias ya no se normalizan por `CLASSIFICATION_ID`). Se readmite, si procede, con `columnas_permitidas` y `motivo` (T01-17). Tras volver a ejecutar `normalize` y `profile --resumen` los conteos no cambian (36 familias, 2179 columnas descriptibles, 43 advertencias, 32 columnas excluidas por lista) y perfiles y muestras salen idénticos. `profile` aborta ahora si el procesado conserva una columna que la configuración vigente excluye o si su SHA-256 no es el del manifiesto: hay que repetir `normalize --familia <f>`.
