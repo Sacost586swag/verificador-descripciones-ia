@@ -44,3 +44,23 @@ def test_units_duplicada_y_factor(tmp_path):
     ruta.write_text(yaml.safe_dump(datos), encoding="utf-8")
     with pytest.raises(ErrorConfig, match=r"unidades\[1\]"):
         cargar_units(ruta)
+
+
+@pytest.mark.parametrize("factor", [0, -1, float("nan"), float("inf")])
+def test_units_factor_finito_positivo(tmp_path, factor):
+    ruta = tmp_path / "units.yaml"
+    ruta.write_text(yaml.safe_dump({"unidades": [dict(_unidad(), factor=factor)]}), encoding="utf-8")
+    with pytest.raises(ErrorConfig, match=r"unidades\[0\]\.factor"):
+        cargar_units(ruta)
+
+
+def _unidad():
+    return yaml.safe_load(FIXTURE.read_text(encoding="utf-8"))["unidades"][0]
+
+
+def test_units_columna_canonica(tmp_path):
+    ruta = _escribir(tmp_path, columna="Avalúo (USD)")
+    u = cargar_units(ruta)
+    assert ("vehiculos_nuevos", "AVALUO_USD") in u
+    assert unidad_confirmada(u, "vehiculos_nuevos", "AVALUO USD") is not None
+    assert unidad_confirmada(u, "vehiculos_nuevos", "AVALÚO (usd)") is not None

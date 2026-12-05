@@ -10,7 +10,7 @@ Formato: `Cubre` lista requisitos de este spec y de la materia; `Toca` lista arc
   - Cubre: DAT-001, DAT-002, DAT-003, DAT-004, DAT-022 · Toca: `configs/sources.yaml` · Verifica: `python -m ia5 profile --validar-config`
 - [ ] **T01-04** [HUMANO] Verificar y registrar la licencia, la estructura de los CSV y el año elegido de SERCOP (OCDS).
   - Cubre: DAT-025, DAT-003 · Toca: `configs/sources.yaml`, `docs/hallazgos_datos.md` · Verifica: `python -m ia5 profile --validar-config`
-- [ ] **T01-05** Validador de `sources.yaml`: ID único, campos obligatorios, licencia, exclusiones, formatos de fecha declarados.
+- [x] **T01-05** Validador de `sources.yaml`: ID único, campos obligatorios, licencia, exclusiones, formatos de fecha declarados.
   - Cubre: DAT-003, DAT-004, DAT-022 · Toca: `src/ia5/config.py`, `tests/test_sources.py` · Verifica: `python -m pytest tests/test_sources.py -q`
 - [ ] **T01-06** `download` con reintentos, manifiesto y rechazo de fuentes excluidas. Las pruebas usan un servidor local o `file://`, nunca la red real.
   - Cubre: DAT-001, DAT-002, DAT-004 · Toca: `src/ia5/descarga.py`, `tests/test_descarga.py` · Verifica: `python -m pytest tests/test_descarga.py -q`

@@ -26,3 +26,10 @@ def test_cargar_yaml_ok_e_invalido(tmp_path):
     ruta.write_text("k: [\n", encoding="utf-8")
     with pytest.raises(ErrorConfig, match="a.yaml"):
         cargar_yaml(ruta)
+
+
+def test_cargar_yaml_no_utf8(tmp_path):
+    ruta = tmp_path / "l.yaml"
+    ruta.write_bytes("k: caf\xe9\n".encode("latin-1"))
+    with pytest.raises(ErrorConfig, match="l.yaml"):
+        cargar_yaml(ruta)

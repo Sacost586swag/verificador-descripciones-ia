@@ -1,0 +1,69 @@
+umbral_identificador: 0.05
+umbral_familia: 0.8
+umbral_canton_codigo: 0.95
+umbrales_tipo:
+  max_unicos_discreto: 20
+  max_cardinalidad_rel_discreto: 0.05
+  max_cardinalidad_rel_codigo: 0.05
+patrones_nombre_sensible: [ruc, cedula, nombre]
+familias:
+  - familia_id: familia_demo
+    nombre: FIXTURE familia admitida
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    licencia: FIXTURE licencia abierta
+    licencia_url: https://example.invalid/licencia
+    fecha_verificacion: 2026-12-04
+    url_diccionario: null
+    archivo_principal: demo_2025
+    columna_temporal_principal: FECHA
+    columnas_excluidas: [IDENT]
+    columnas_permitidas:
+      - {columna: REGION, motivo: FIXTURE no es dato personal}
+    columnas_codigo: [CANTON]
+    tipos_forzados: {CANTON: categorico}
+    alias_columnas: {AVALUO: AVALUO}
+    max_valores_unicos: 50
+    archivos:
+      - archivo_id: demo_2025
+        url: https://example.invalid/FIXTURE.csv
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        formato_fecha: {FECHA: DD/MM/AAAA}
+        columnas_decimales:
+          VALOR: {decimal: ",", miles: null}
+        tolerancia_fallos_fecha: 0
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: null
+        anio: 2025
+  - familia_id: familia_pendiente
+    nombre: FIXTURE licencia por verificar
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    licencia: POR VERIFICAR
+    licencia_url: https://example.invalid/licencia
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: pend_2024
+    max_valores_unicos: 50
+    archivos:
+      - archivo_id: pend_2024
+        url: null
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+  - familia_id: catastro_ruc_provincia
+    nombre: FIXTURE catastro RUC
+    origen: sri
+    excluida: true
+    motivo_exclusion: FIXTURE dato personal
+    licencia: POR VERIFICAR
+  - familia_id: empresas_fantasmas
+    nombre: FIXTURE empresas fantasmas
+    origen: sri
+    excluida: true
+    motivo_exclusion: FIXTURE dato personal
+    licencia: POR VERIFICAR
