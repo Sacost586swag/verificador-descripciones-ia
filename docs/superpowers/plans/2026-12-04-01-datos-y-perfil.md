@@ -28,7 +28,7 @@
 - Meta: 15 familias y 150 columnas descriptibles. Se reporta lo alcanzado y se advierte por debajo de la meta. Nunca se rellena.
 - Estado de las hipótesis H1 a H6: `confirmada`, `refutada` o `no_concluyente`.
 - Rutas: `data/raw/<familia_id>/`, `data/processed/<familia_id>/<archivo_id>.csv`, `data/profiles/<familia_id>/<archivo_id>.json`, `data/samples/<familia_id>/<archivo_id>_muestra.csv`, `data/profiles/manifiesto_fuentes.json`, `data/profiles/resumen_corpus.json`, `data/profiles/vehiculos_nuevos/diagnostico.json`.
-- Umbrales POR DECIDIR. Se dan valores iniciales en `configs/sources.yaml`, nunca en código, y los revisa una persona en T01-17: `umbral_identificador: 0.05`, `umbral_familia: 0.8`, `max_valores_unicos: 50` por familia, `tolerancia_fallos_decimal: 0.0` (porcentaje de 0 a 100), `umbrales_tipo: {max_unicos_discreto: 20, max_cardinalidad_rel_discreto: 0.05, max_cardinalidad_rel_codigo: 0.05}`. Cada uno lleva el comentario YAML `# POR DECIDIR: revisar en T01-17`.
+- Umbrales POR DECIDIR. Se dan valores iniciales en `configs/sources.yaml`, nunca en código, y los revisa una persona en T01-17: `umbral_identificador: 0.05`, `umbral_familia: 0.8`, `max_valores_unicos: 50` por familia, `tolerancia_fallos_decimal: 0.0` (porcentaje de 0 a 100), `umbrales_tipo: {max_unicos_discreto: 20, max_cardinalidad_rel_discreto: 0.05, max_cardinalidad_rel_codigo: 0.05}`, `umbral_canton_codigo: 0.95` (global, Task 11). `tolerancia_fallos_decimal` va por archivo, como en `design.md`. Cada uno lleva el comentario YAML `# POR DECIDIR: revisar en T01-17`.
 - Comandos: `.venv/Scripts/python -m pytest ...` y `.venv/Scripts/python -m ia5 ...`. Las pruebas no usan red ni claves. Fixtures en `tests/fixtures/FIXTURE_*`. Las pruebas trabajan con `monkeypatch.chdir(tmp_path)`.
 - Al cerrar cada tarea, marcar su casilla `T01-xx` en `.kiro/specs/01-datos-y-perfil/tasks.md`. Cada commit hace `git add` solo de los archivos de su tarea, nunca `git add -A`: hay sin rastrear `.claude/`, `.agents/` y `.remember/`.
 
@@ -45,7 +45,7 @@ Cinco fallos que la spec implica y que ninguna prueba de la spec cubre. Cada uno
 1. **El archivo grande se muestrea sin aviso (trampa 3).** El principal real pesa unos 79 MB. Prueba `test_perfil_archivo_grande_sin_muestreo` en la Task 13: genera en `tmp_path` una tabla de más de 5 MB con el valor máximo en la última fila. Comprueba que `n_filas` iguala el total y que `numerico.max` iguala ese último valor.
 2. **El BOM UTF-8 del archivo 2026 ensucia la primera cabecera.** Prueba `test_leer_csv_utf8_con_bom` en la Task 6: comprueba `df.columns[0] == "CATEGORÍA"` y `clave_canonica(df.columns[0]) == "CATEGORIA"`.
 3. **Los códigos con cero a la izquierda pierden el cero al pasar por `data/processed/`** (cantón `0101`). Prueba `test_codigo_conserva_ceros` en la Task 15: ejecuta normalize y profile de punta a punta. Comprueba que `{"valor": "0101", ...}` está en `valores_unicos`, que `es_codigo is True` y que `numerico is None`.
-4. **Un dato personal se filtra a un artefacto o a un mensaje.** Pruebas `test_error_identificador_sin_valores` en la Task 9 y `test_sin_fuga_de_excluidas` en la Task 15. El centinela `0912345678` se pone en una columna `RUC` y en otra retenida. El texto de `ErrorIdentificador` no lo contiene. El JSON del perfil y el CSV de la muestra tampoco.
+4. **Un dato personal se filtra a un artefacto o a un mensaje.** Pruebas `test_error_identificador_sin_valores` en la Task 9 y `test_sin_fuga_de_excluidas` en la Task 15. En la Task 9 el centinela `0912345678` va en una columna retenida `X` por encima del umbral: el texto de `ErrorIdentificador` no lo contiene. En la Task 15 el centinela va solo en la columna excluida `RUC`: el JSON del perfil y el CSV de la muestra no lo contienen.
 5. **El patrón de nombre excluye por subcadena** (`ruc` dentro de `CONSTRUCCION` o `ESTRUCTURA`). Prueba `test_patron_por_token` en la Task 9: `CONSTRUCCION` y `ESTRUCTURA` se retienen; `NOMBRES`, `RAZON SOCIAL` y `NUMERO_RUC` se excluyen.
 
 ---
@@ -130,7 +130,7 @@ Cinco fallos que la spec implica y que ninguna prueba de la spec cubre. Cada uno
   - `fecha_verificacion: null` siempre; lo llena una persona.
   - `catastro_ruc_provincia` y `empresas_fantasmas` con `excluida: true` y `motivo_exclusion`.
   - Los globales y `max_valores_unicos` con los valores iniciales de Global Constraints, con su comentario `# POR DECIDIR`.
-- [ ] SERCOP (DAT-025): registrar la licencia leída, las tablas y columnas de los CSV y el año usado. Por defecto se toma UNA familia con la tabla principal. Las demás tablas quedan listadas en `hallazgos_datos.md` para que una persona decida (ver Dudas).
+- [ ] SERCOP (DAT-025): registrar la licencia leída, las tablas y columnas de los CSV y el año usado. Decisión del usuario: cada tabla CSV es UNA familia (`origen: sercop`). Si la publicación solo ofrece un ZIP, cada tabla queda `descarga: manual` y el CSV extraído va a `ruta_raw(familia_id, archivo_id)`.
 - [ ] Crear `units.yaml` con las columnas de magnitud de Vehículos Nuevos (`AVALUO`, `CILINDRAJE`) y de las demás familias. Todas con `estado: POR VERIFICAR`, `fuente.archivo` igual a la URL del diccionario, y `verificado_por` y `fecha` en `null`.
 - [ ] Prueba `test_sources_real_valido`: `validar_sources(cargar_yaml(Path("configs/sources.yaml"))) == []`. Se salta con `pytest.skip` si el archivo no existe. Ejecutar `.venv/Scripts/python -m pytest tests/test_sources.py -q` y `.venv/Scripts/python -m ia5 profile --validar-config`; ambos PASAN.
 - [ ] En `hallazgos_datos.md`, escribir el conteo alcanzado de familias candidatas y columnas brutas. No rellenar hasta la meta de 15 y 150.
@@ -144,6 +144,7 @@ Cinco fallos que la spec implica y que ninguna prueba de la spec cubre. Cada uno
 - `class FuenteExcluida(Exception)` y `class ErrorDescarga(Exception)`.
 - `RUTA_MANIFIESTO = Path("data/profiles/manifiesto_fuentes.json")`.
 - `sha256_archivo(ruta: Path) -> str`.
+- `ruta_raw(familia_id: str, archivo_id: str) -> Path` = `data/raw/<familia_id>/<archivo_id>.csv`. Destino de `download` y ruta que leen `normalize` (Task 10) y el diagnóstico (Task 11); un archivo `descarga: manual` se coloca con ese nombre.
 - `descargar_archivo(url: str, destino: Path, esperas: tuple[float, ...] = (1, 2, 4)) -> None`.
 - `registrar_manifiesto(entrada: dict, aceptar_cambio: bool = False) -> bool`: devuelve `False` y advierte con ambos hashes si el SHA difiere y no se acepta el cambio. El manifiesto queda ordenado por `(familia_id, archivo_id)`.
 - `descargar(cfg: dict, familia_id: str | None = None, aceptar_cambio: bool = False, esperas=(1, 2, 4)) -> list[dict]`.
@@ -320,10 +321,11 @@ Cinco fallos que la spec implica y que ninguna prueba de la spec cubre. Cada uno
   - `test_codigo_no_numerico`: `CANTON` da `es_codigo True`, `numerico None` y `valores_unicos` con sus frecuencias.
   - `test_fecha`: `fecha.min` y `fecha.max` en ISO, con `formato_origen` tomado del registro.
   - `test_columna_vacia`: `VACIA` da `n_unicos 0` y estadísticos `None`. Además `json.loads(dumps_determinista(p), parse_constant=lambda c: pytest.fail(c))` no falla, porque no hay NaN.
-  - `test_unicos_acotados`: con `max_valores_unicos=3` y 4 valores, da `valores_unicos None` y `valores_unicos_completos False`. Una columna `texto_libre` nunca tiene lista.
+  - `test_unicos_acotados`: una columna en `columnas_codigo` (categórica por config, así la cota se prueba en el camino que guarda lista) con `max_valores_unicos=3` y 4 valores da `valores_unicos None` y `valores_unicos_completos False`. Una columna `texto_libre` nunca tiene lista.
   - `test_unidad`: con `AVALUO` confirmada da `"USD"`; si no está confirmada, `None`.
   - `test_determinismo`: dos llamadas dan `dumps_determinista` idénticos byte a byte, y la salida termina en `\n`.
   - `test_perfil_archivo_grande_sin_muestreo` (Review Focus 1).
+  - `test_cargar_perfil_y_columna`: tras escribir un perfil en `tmp_path`, `cargar_perfil(f, a)` lo devuelve igual y `columna_perfil(p, "NO_EXISTE")` lanza `KeyError` que nombra la clave.
 - [ ] `.venv/Scripts/python -m pytest tests/test_perfilado.py -q` FALLA.
 - [ ] Implementar. El redondeo es recursivo: todo float pasa a `round(x, 6)`, y `NaN` e `inf` pasan a `None`. Los tipos numpy se convierten a tipos nativos.
 - [ ] PASA. Marcar T01-18. Commit `feat(perfilado): perfil de verdad completo y determinista`.
@@ -369,7 +371,7 @@ Cinco fallos que la spec implica y que ninguna prueba de la spec cubre. Cada uno
 
 **Files:** `data/profiles/**`, `data/samples/**`, `data/profiles/manifiesto_fuentes.json`, `docs/hallazgos_datos.md`, `tests/test_versionado.py`.
 
-- [ ] Prueba de regresión `test_versionado`: `git check-ignore -q data/raw/x data/processed/x` devuelve 0, y `git check-ignore -q data/profiles/x.json data/samples/x.csv` devuelve 1. Se salta si `git` no está en PATH. `.gitignore` ya cubre las rutas, así que puede pasar a la primera.
+- [ ] Prueba de regresión `test_versionado`: `git check-ignore -q <ruta>`, llamado una vez por ruta, devuelve 0 para `data/raw/x` y para `data/processed/x`, y 1 para `data/profiles/x.json` y para `data/samples/x.csv`. Se salta si `git` no está en PATH. `.gitignore` ya cubre las rutas, así que puede pasar a la primera.
 - [ ] Ejecutar `.venv/Scripts/python -m ia5 download`, después `normalize` para cada familia admitida y después `normalize --diagnostico --familia vehiculos_nuevos`. Si una fuente automática falla dos veces, pedir al usuario la descarga manual a `data/raw/<familia_id>/`. Si `normalize` aborta (fecha, decimal o identificador), NO cambiar la tolerancia ni el umbral para que pase: anotar el caso en `hallazgos_datos.md` y dejarlo para T01-17.
 - [ ] Ejecutar `profile` y `profile --resumen`. Copiar a `hallazgos_datos.md` los conteos tal como salen de `resumen_corpus.json`, aunque no lleguen a 15 y 150.
 - [ ] `git status --short data/` muestra solo `profiles/` y `samples/`. Marcar T01-24. Commit `data: perfiles, muestras y manifiesto de fuentes`.
@@ -390,5 +392,5 @@ Cinco fallos que la spec implica y que ninguna prueba de la spec cubre. Cada uno
 ## Dudas abiertas para el usuario
 
 1. **H5 y el archivo principal.** En 2025 la Ñ se perdió como `?` literal (`IMPORTACI?N`), no como U+FFFD. DAT-007 no lo detecta y esos valores pasan tal cual a `valores_unicos`. El plan lo conserva (es la verdad del archivo) y solo lo cuenta en el diagnóstico.
-2. **La meta no cuadra en la spec.** `datos.md` lista 13 familias SRI además de Vehículos Nuevos y la tabla de riesgos dice «otras 12». ¿Cuentan las tablas de SERCOP como familias distintas (esquemas distintos) o solo una?
+2. **(Resuelta: una familia por tabla CSV de SERCOP.)** **La meta no cuadra en la spec.** `datos.md` lista 13 familias SRI además de Vehículos Nuevos y la tabla de riesgos dice «otras 12». ¿Cuentan las tablas de SERCOP como familias distintas (esquemas distintos) o solo una?
 3. **¿Debe `fecha_verificacion: null` bloquear la admisión al corpus?** El contrato solo bloquea por licencia vacía o `POR VERIFICAR`. El plan solo advierte.
