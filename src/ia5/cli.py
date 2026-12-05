@@ -2,7 +2,8 @@ import argparse
 import sys
 from pathlib import Path
 
-from ia5.config import ErrorConfig, cargar_yaml, familias_admitidas, validar_sources
+from ia5.config import ErrorConfig, cargar_sources, cargar_yaml, familias_admitidas, validar_sources
+from ia5.descarga import ErrorDescarga, FuenteExcluida, descargar
 
 SUBCOMANDOS = (
     "download", "normalize", "profile", "generate", "rules", "annotation-sheet",
@@ -49,6 +50,20 @@ def _validar_config(ruta: Path = Path("configs/sources.yaml")) -> int:
     return 0
 
 
+def _descargar(familia_id: str | None, aceptar_cambio: bool) -> int:
+    try:
+        entradas = descargar(cargar_sources(), familia_id, aceptar_cambio)
+    except FuenteExcluida as e:
+        print(e, file=sys.stderr)
+        return 2
+    except (ErrorConfig, ErrorDescarga) as e:
+        print(e, file=sys.stderr)
+        return 1
+    for e in entradas:
+        print(f"descargado: {e['familia_id']}/{e['archivo_id']} ({e['bytes']} bytes, sha256 {e['sha256']})")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _Parser(prog="ia5")
     sub = parser.add_subparsers(dest="subcomando", required=True)
@@ -62,5 +77,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if args.subcomando == "profile" and args.validar_config:
         return _validar_config()
+    if args.subcomando == "download":
+        return _descargar(args.familia, args.aceptar_cambio)
     print(f"{args.subcomando}: no implementado", file=sys.stderr)
     return 1
