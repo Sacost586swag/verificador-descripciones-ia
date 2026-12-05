@@ -2,7 +2,7 @@
 
 Formato: `Cubre` lista requisitos de este spec y de la materia; `Toca` lista archivos; `Verifica` da el comando. Las tareas `[HUMANO]` solo las hace una persona.
 
-- [ ] **T01-01** Andamiaje del paquete: `pyproject.toml` mínimo, `src/ia5/__init__.py`, `__main__.py`, `cli.py` con los 15 subcomandos como stubs que dicen «no implementado», `tests/`, `.gitignore`, `.env.example`.
+- [x] **T01-01** Andamiaje del paquete: `pyproject.toml` mínimo, `src/ia5/__init__.py`, `__main__.py`, `cli.py` con los 15 subcomandos como stubs que dicen «no implementado», `tests/`, `.gitignore`, `.env.example`.
   - Cubre: MAT-11, DAT-023 · Toca: `pyproject.toml`, `src/ia5/{__init__,__main__,cli}.py`, `tests/test_cli.py`, `.gitignore`, `.env.example` · Verifica: `python -m ia5 --help` y `python -m pytest tests/test_cli.py -q`
 - [ ] **T01-02** Carga de configuración y semilla global (`SEMILLA = 42`).
   - Cubre: DAT-024, REP-003 · Toca: `src/ia5/config.py`, `src/ia5/azar.py`, `tests/test_config.py` · Verifica: `python -m pytest tests/test_config.py -q`

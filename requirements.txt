@@ -1,0 +1,19 @@
+autoddg @ git+https://github.com/VIDA-NYU/AutoDDG@f286ac697bdb0a199eac1ce0778401f30341b4bb
+openai==1.61.0
+scikit-learn==1.6.1
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+joblib==1.6.0
+matplotlib==3.11.2
+fastapi==0.165.1
+uvicorn==0.55.0
+python-multipart==0.0.34
+pydantic==2.14.4
+pyyaml==6.0.2
+python-dotenv==1.2.4
+openpyxl==3.1.5
+charset-normalizer==3.5.3
+pytest==9.2.0
+httpx==0.29.0
+-e .
