@@ -3,6 +3,7 @@
     {
       "anio": 2017,
       "archivo_id": "vehiculos_nuevos_2017",
+      "bom_utf8": false,
       "cabeceras": [
         "Código Vehículo 1",
         "Sub Categoria 1",
@@ -27,13 +28,18 @@
       ],
       "canton_representacion": null,
       "codificacion": "latin-1",
+      "codificacion_observada": "no-utf-8",
+      "formas_corruptas_frecuentes": [],
       "formato_fecha": null,
       "n_caracteres_corruptos": 0,
-      "n_filas": 275320
+      "n_filas": 275320,
+      "n_mojibake": 0,
+      "utf8_estricto_valido": false
     },
     {
       "anio": 2018,
       "archivo_id": "vehiculos_nuevos_2018",
+      "bom_utf8": false,
       "cabeceras": [
         "CODIGO SUB CATEGORIA",
         "CODIGO VEHICULO",
@@ -57,13 +63,18 @@
       ],
       "canton_representacion": "codigo",
       "codificacion": "latin-1",
+      "codificacion_observada": "no-utf-8",
+      "formas_corruptas_frecuentes": [],
       "formato_fecha": null,
       "n_caracteres_corruptos": 0,
-      "n_filas": 366696
+      "n_filas": 366696,
+      "n_mojibake": 0,
+      "utf8_estricto_valido": false
     },
     {
       "anio": 2019,
       "archivo_id": "vehiculos_nuevos_2019",
+      "bom_utf8": false,
       "cabeceras": [
         "CATEGORÍA",
         "CÓDIGO DE VEHÍCULO",
@@ -87,13 +98,18 @@
       ],
       "canton_representacion": "codigo",
       "codificacion": "latin-1",
+      "codificacion_observada": "no-utf-8",
+      "formas_corruptas_frecuentes": [],
       "formato_fecha": null,
       "n_caracteres_corruptos": 0,
-      "n_filas": 366354
+      "n_filas": 366354,
+      "n_mojibake": 0,
+      "utf8_estricto_valido": false
     },
     {
       "anio": 2020,
       "archivo_id": "vehiculos_nuevos_2020",
+      "bom_utf8": false,
       "cabeceras": [
         "CATEGORÍA",
         "CÓDIGO DE VEHÍCULO",
@@ -117,13 +133,18 @@
       ],
       "canton_representacion": "codigo",
       "codificacion": "latin-1",
+      "codificacion_observada": "no-utf-8",
+      "formas_corruptas_frecuentes": [],
       "formato_fecha": null,
       "n_caracteres_corruptos": 0,
-      "n_filas": 322187
+      "n_filas": 322187,
+      "n_mojibake": 0,
+      "utf8_estricto_valido": false
     },
     {
       "anio": 2021,
       "archivo_id": "vehiculos_nuevos_2021",
+      "bom_utf8": false,
       "cabeceras": [
         "CATEGORÍA",
         "CÓDIGO DE VEHÍCULO",
@@ -149,13 +170,18 @@
       ],
       "canton_representacion": "codigo",
       "codificacion": "latin-1",
+      "codificacion_observada": "no-utf-8",
+      "formas_corruptas_frecuentes": [],
       "formato_fecha": null,
       "n_caracteres_corruptos": 0,
-      "n_filas": 661062
+      "n_filas": 661062,
+      "n_mojibake": 0,
+      "utf8_estricto_valido": false
     },
     {
       "anio": 2022,
       "archivo_id": "vehiculos_nuevos_2022",
+      "bom_utf8": false,
       "cabeceras": [
         "CATEGORÍA",
         "CÓDIGO DE VEHÍCULO",
@@ -181,13 +207,18 @@
       ],
       "canton_representacion": "codigo",
       "codificacion": "latin-1",
+      "codificacion_observada": "no-utf-8",
+      "formas_corruptas_frecuentes": [],
       "formato_fecha": null,
       "n_caracteres_corruptos": 0,
-      "n_filas": 629524
+      "n_filas": 629524,
+      "n_mojibake": 0,
+      "utf8_estricto_valido": false
     },
     {
       "anio": 2023,
       "archivo_id": "vehiculos_nuevos_2023",
+      "bom_utf8": false,
       "cabeceras": [
         "CATEGORÍA",
         "CÓDIGO DE VEHÍCULO",
@@ -213,13 +244,18 @@
       ],
       "canton_representacion": "codigo",
       "codificacion": "latin-1",
+      "codificacion_observada": "no-utf-8",
+      "formas_corruptas_frecuentes": [],
       "formato_fecha": null,
       "n_caracteres_corruptos": 0,
-      "n_filas": 555126
+      "n_filas": 555126,
+      "n_mojibake": 0,
+      "utf8_estricto_valido": false
     },
     {
       "anio": 2024,
       "archivo_id": "vehiculos_nuevos_2024",
+      "bom_utf8": false,
       "cabeceras": [
         "CATEGORÍA",
         "CÓDIGO DE VEHÍCULO",
@@ -245,16 +281,26 @@
       ],
       "canton_representacion": "codigo",
       "codificacion": "latin-1",
+      "codificacion_observada": "no-utf-8",
+      "formas_corruptas_frecuentes": [
+        {
+          "forma": "ESPA?A",
+          "n": 491
+        }
+      ],
       "formato_fecha": {
         "FECHA_COMPRA_DD_MM_AAAA": "DD/MM/AAAA",
         "FECHA_PROCESO_DD_MM_AAAA": "DD/MM/AAAA"
       },
       "n_caracteres_corruptos": 578,
-      "n_filas": 460550
+      "n_filas": 460550,
+      "n_mojibake": 0,
+      "utf8_estricto_valido": false
     },
     {
       "anio": 2025,
       "archivo_id": "vehiculos_nuevos_2025",
+      "bom_utf8": false,
       "cabeceras": [
         "CATEGORÍA",
         "CÓDIGO DE VEHÍCULO",
@@ -279,16 +325,30 @@
       ],
       "canton_representacion": "codigo",
       "codificacion": "latin-1",
+      "codificacion_observada": "no-utf-8",
+      "formas_corruptas_frecuentes": [
+        {
+          "forma": "IMPORTACI?N",
+          "n": 2483
+        },
+        {
+          "forma": "ESPA?A",
+          "n": 2265
+        }
+      ],
       "formato_fecha": {
         "FECHA_COMPRA_DD_MM_AAAA": "DD/MM/AAAA",
         "FECHA_PROCESO_DD_MM_AAAA": "DD/MM/AAAA"
       },
       "n_caracteres_corruptos": 6169,
-      "n_filas": 482754
+      "n_filas": 482754,
+      "n_mojibake": 0,
+      "utf8_estricto_valido": false
     },
     {
       "anio": 2026,
       "archivo_id": "vehiculos_nuevos_2026",
+      "bom_utf8": true,
       "cabeceras": [
         "CATEGORÍA",
         "CÓDIGO DE VEHÍCULO",
@@ -313,12 +373,16 @@
       ],
       "canton_representacion": "nombre",
       "codificacion": "utf-8",
+      "codificacion_observada": "utf-8",
+      "formas_corruptas_frecuentes": [],
       "formato_fecha": {
         "FECHA_COMPRA_DD_MM_AAAA": "DD/MM/AAAA",
         "FECHA_PROCESO_DD_MM_AAAA": "DD/MM/AAAA"
       },
       "n_caracteres_corruptos": 0,
-      "n_filas": 568425
+      "n_filas": 568425,
+      "n_mojibake": 0,
+      "utf8_estricto_valido": true
     }
   ],
   "hipotesis": [
@@ -370,8 +434,11 @@
       "enunciado": "Cambia la codificación entre años.",
       "estado": "confirmada",
       "evidencia": [
-        "latin-1: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025",
-        "utf-8: 2026"
+        "bytes no-utf-8: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025",
+        "bytes utf-8: 2026",
+        "BOM UTF-8 en: 2026",
+        "declarada latin-1: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025",
+        "declarada utf-8: 2026"
       ],
       "id": "H2"
     },
@@ -410,7 +477,11 @@
         "2023: 0 caracteres corruptos",
         "2024: 578 caracteres corruptos",
         "2025: 6169 caracteres corruptos",
-        "2026: 0 caracteres corruptos"
+        "2026: 0 caracteres corruptos",
+        "también afecta: 2024",
+        "2024: formas más frecuentes en columnas categóricas retenidas: ESPA?A (491)",
+        "2025: formas más frecuentes en columnas categóricas retenidas: IMPORTACI?N (2483), ESPA?A (2265)",
+        "el conteo total no distingue la Ñ de otras tildes perdidas; las formas frecuentes permiten a una persona distinguir Ñ (p. ej. ESPA?A) de otras tildes (p. ej. IMPORTACI?N)"
       ],
       "id": "H5"
     },
@@ -419,7 +490,7 @@
       "estado": "refutada",
       "evidencia": [
         "filas: 568425 observadas frente a 241363",
-        "codificación declarada: utf-8 frente a latin-1",
+        "codificación: bytes utf-8 (declarada utf-8) frente a latin-1",
         "COLOR_2: 10.2 % de nulos frente a 31.6"
       ],
       "id": "H6"

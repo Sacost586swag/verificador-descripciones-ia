@@ -20,9 +20,10 @@ def _archivo(anio, codificacion="latin-1", fechas=None):
     return a
 
 
-def _cfg(*archivos):
-    fam = {"familia_id": FAM, "alias_columnas": {}, "archivos": list(archivos)}
-    return {"umbral_canton_codigo": 0.95, "familias": [fam]}
+def _cfg(*archivos, max_unicos=50):
+    fam = {"familia_id": FAM, "alias_columnas": {}, "archivos": list(archivos), "max_valores_unicos": max_unicos}
+    umbrales = {"max_unicos_discreto": 20, "max_cardinalidad_rel_discreto": 0.05, "max_cardinalidad_rel_codigo": 0.05}
+    return {"umbral_canton_codigo": 0.95, "umbrales_tipo": umbrales, "familias": [fam]}
 
 
 def _poner(tmp_path, monkeypatch, **crudos):
@@ -62,13 +63,27 @@ def test_h1_cabeceras(tmp_path, monkeypatch):
 
 
 def test_h2_codificacion(tmp_path, monkeypatch):
-    u8 = "PAIS;CANTON\nECUADOR;QUITO\n".encode("utf-8-sig")
+    u8 = "PAIS;CANTON\nPERÚ;QUITO\n".encode("utf-8-sig")
     _poner(tmp_path, monkeypatch, a2024=FIXTURES / "FIXTURE_vn_2024.csv", a2025=u8)
     diag = diagnosticar(_cfg(_archivo(2024), _archivo(2025, "utf-8")), FAM)
-    assert _h(diag, "H2")["estado"] == "confirmada"
-    assert [a["codificacion"] for a in diag["anios"]] == ["latin-1", "utf-8"]
-    assert diag["anios"][1]["cabeceras"] == ["PAIS", "CANTON"]  # el BOM no entra en la cabecera
+    h2 = _h(diag, "H2")
+    assert h2["estado"] == "confirmada"
+    a24, a25 = diag["anios"]
+    assert (a24["codificacion_observada"], a24["bom_utf8"], a24["utf8_estricto_valido"]) == ("no-utf-8", False, False)
+    assert (a25["codificacion_observada"], a25["bom_utf8"], a25["utf8_estricto_valido"]) == ("utf-8", True, True)
+    assert a25["cabeceras"] == ["PAIS", "CANTON"]  # el BOM no entra en la cabecera
+    assert any("BOM" in e and "2025" in e for e in h2["evidencia"])
     assert _h(_dos_anios(tmp_path, monkeypatch), "H2")["estado"] == "refutada"
+
+
+def test_h2_sale_de_los_bytes_no_de_lo_declarado(tmp_path, monkeypatch):
+    # Ambos años declaran latin-1 (latin-1 decodifica cualquier byte), pero 2025 son bytes UTF-8.
+    _poner(tmp_path, monkeypatch, a2024=FIXTURES / "FIXTURE_vn_2024.csv", a2025="PAIS;X\nESPAÑA;a\n".encode("utf-8"))
+    diag = diagnosticar(_cfg(_archivo(2024), _archivo(2025)), FAM)
+    h2 = _h(diag, "H2")
+    assert h2["estado"] == "confirmada"
+    assert diag["anios"][1]["n_mojibake"] > 0 and diag["anios"][0]["n_mojibake"] == 0
+    assert any("discrepa" in e and "2025" in e for e in h2["evidencia"])
 
 
 def test_h3_fecha_y_contradiccion_con_cabecera(tmp_path, monkeypatch):
@@ -89,9 +104,34 @@ def test_h4_canton(tmp_path, monkeypatch):
 
 def test_h5_enie(tmp_path, monkeypatch):
     diag = _dos_anios(tmp_path, monkeypatch)
-    assert [a["n_caracteres_corruptos"] for a in diag["anios"]] == [0, 2]
-    assert _h(diag, "H5")["estado"] == "confirmada"
-    assert diag["anios"][1]["n_filas"] == 3
+    assert [a["n_caracteres_corruptos"] for a in diag["anios"]] == [0, 5]
+    h5 = _h(diag, "H5")
+    assert h5["estado"] == "confirmada"
+    assert diag["anios"][1]["n_filas"] == 4
+    assert diag["anios"][0]["formas_corruptas_frecuentes"] == []
+    assert diag["anios"][1]["formas_corruptas_frecuentes"] == [
+        {"forma": "IMPORTACI?N", "n": 2}, {"forma": "PEQUE?O", "n": 2}, {"forma": "ESPA?A", "n": 1}]
+    texto = " ".join(h5["evidencia"])
+    assert "ESPA?A" in texto and "Ñ" in texto and "también afecta" not in texto
+
+
+def test_h5_tambien_afecta_a_otros_anios(tmp_path, monkeypatch):
+    previo = "PAIS;ORIGEN\nECUADOR;ESPA?A\nPERU;X\nA;Y\n".encode("latin-1")
+    _poner(tmp_path, monkeypatch, a2024=previo, a2025=FIXTURES / "FIXTURE_vn_2025.csv")
+    h5 = _h(diagnosticar(_cfg(_archivo(2024), _archivo(2025)), FAM), "H5")
+    assert h5["estado"] == "confirmada" and "también afecta: 2024" in h5["evidencia"]
+    _poner(tmp_path, monkeypatch, a2025=FIXTURES / "FIXTURE_vn_2024.csv")  # 2025 sin corruptos
+    assert _h(diagnosticar(_cfg(_archivo(2024), _archivo(2025)), FAM), "H5")["estado"] == "refutada"
+
+
+def test_h5_formas_solo_de_columnas_categoricas_retenidas(tmp_path, monkeypatch):
+    # NOMBRE (excluida por patrón) y DETALLE (más de 3 únicos: texto libre) cuentan en el total, no en las formas; ORIGEN (2 valores) sí.
+    crudo = ("NOMBRE;PAIS;DETALLE;ORIGEN\nMU?OZ;ESPA?A;ab?c;IMPORTACI?N\nMU?OZ;ESPA?A;ad?e;IMPORTACI?N\nPE?A;PERU;af?g;IMPORTACI?N\n"
+             "PE?A;ECUADOR;ah?i;LOCAL\nSU?REZ;PERU;aj?k;LOCAL\n").encode("latin-1")
+    _poner(tmp_path, monkeypatch, a2025=crudo)
+    a = diagnosticar(_cfg(_archivo(2025), max_unicos=3), FAM)["anios"][0]
+    assert a["n_caracteres_corruptos"] == 15
+    assert a["formas_corruptas_frecuentes"] == [{"forma": "IMPORTACI?N", "n": 3}, {"forma": "ESPA?A", "n": 2}]
 
 
 def test_h5_y_lectura_fallida_no_aborta(tmp_path, monkeypatch):
@@ -113,9 +153,9 @@ def test_h6_ausente(tmp_path, monkeypatch):
     assert any("2026" in e for e in h6["evidencia"])
 
 
-def _tabla_2026(filas, nulos):
+def _tabla_2026(filas, nulos, codec="latin-1"):
     cuerpo = "".join(f"x;{'ROJO' if i >= nulos else ''}\n" for i in range(filas))
-    return ("X;COLOR 2\n" + cuerpo).encode("latin-1")
+    return ("AÑO;COLOR 2\n" + cuerpo).encode(codec)  # la Ñ hace que los bytes no sean ASCII
 
 
 def test_h6_comparacion_literal(tmp_path, monkeypatch):
@@ -126,7 +166,7 @@ def test_h6_comparacion_literal(tmp_path, monkeypatch):
     assert h6["estado"] == "confirmada"
     assert any("241363" in e for e in h6["evidencia"]) and any("31.6" in e for e in h6["evidencia"])
     # 2026 real observado: utf-8, otras filas y otros nulos: cada parte queda en la evidencia
-    _poner(tmp_path, monkeypatch, a2026=_tabla_2026(10, 0))
+    _poner(tmp_path, monkeypatch, a2026=_tabla_2026(10, 0, "utf-8"))
     h6 = _h(diagnosticar(_cfg(_archivo(2026, "utf-8")), FAM), "H6")
     assert h6["estado"] == "refutada"
     texto = " ".join(h6["evidencia"])
