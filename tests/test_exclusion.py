@@ -83,6 +83,10 @@ def test_contenido_ids_como_float():
     comprobar_contenido(pd.DataFrame({"X": [12345678.5] * 100}), 0.05)
 
 
+def test_contenido_columna_toda_nula():
+    comprobar_contenido(pd.DataFrame({"X": [float("nan")] * 5, "Y": [1, 2, 3, 4, 5]}), 0.05)
+
+
 def test_contenido_8_digitos_no_lanza():
     comprobar_contenido(pd.DataFrame({"X": ["12345678"] * 100}), 0.05)
 

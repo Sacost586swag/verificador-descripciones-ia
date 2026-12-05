@@ -46,7 +46,7 @@ def columnas_a_excluir(df: pd.DataFrame, familia: dict, patrones: list[str]) -> 
 def comprobar_contenido(df: pd.DataFrame, umbral: float) -> None:
     for col in df.columns:
         # ids leidos como float (912345678.0) se comparan como entero
-        valores = df[col].dropna().map(lambda v: str(int(v)) if isinstance(v, float) and v.is_integer() else str(v)).str.strip()
+        valores = df[col].dropna().map(lambda v: str(int(v)) if isinstance(v, float) and v.is_integer() else str(v)).astype(str).str.strip()
         if len(valores) and valores.str.fullmatch(_VALOR_IDENTIFICADOR).mean() > umbral:
             raise ErrorIdentificador(col)
 
