@@ -118,11 +118,6 @@ def test_aborta_fecha_contradice(tmp_path, monkeypatch, capsys):
     assert not Path("data/processed").exists()
 
 
-def test_diagnostico_aun_no_implementado(tmp_path, monkeypatch):
-    _entorno(tmp_path, monkeypatch)
-    assert main(["normalize", "--diagnostico", "--familia", FAMILIA]) == 1
-
-
 def test_sin_familia_omite_excluidas(tmp_path, monkeypatch, capsys):
     _entorno(tmp_path, monkeypatch)
     # familia_pendiente es manual y no tiene crudo: falla esa, pero la demo se procesa igual.

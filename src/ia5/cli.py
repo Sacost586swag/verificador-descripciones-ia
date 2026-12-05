@@ -6,7 +6,7 @@ from ia5.config import ErrorConfig, cargar_sources, cargar_yaml, familias_admiti
 from ia5.descarga import ErrorDescarga, FuenteExcluida, descargar
 from ia5.exclusion import ErrorIdentificador
 from ia5.normalizacion import (
-    ErrorAlias, ErrorColumna, ErrorDecimal, ErrorFecha, ErrorLectura, normalizar_familia,
+    ErrorAlias, ErrorColumna, ErrorDecimal, ErrorFecha, ErrorLectura, diagnosticar, escribir_diagnostico, normalizar_familia,
 )
 
 SUBCOMANDOS = (
@@ -95,6 +95,18 @@ def _normalizar(familia_id: str | None, aceptar_cambio: bool) -> int:
     return codigo
 
 
+def _diagnosticar(familia_id: str) -> int:
+    try:
+        diag = diagnosticar(cargar_sources(), familia_id)
+    except ErrorConfig as e:
+        print(e, file=sys.stderr)
+        return 1
+    print(f"diagnóstico: {familia_id} -> {escribir_diagnostico(diag, familia_id)} ({len(diag['anios'])} años)")
+    for h in diag["hipotesis"]:
+        print(f"{h['id']}: {h['estado']}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _Parser(prog="ia5")
     sub = parser.add_subparsers(dest="subcomando", required=True)
@@ -112,8 +124,7 @@ def main(argv: list[str] | None = None) -> int:
         return _descargar(args.familia, args.aceptar_cambio)
     if args.subcomando == "normalize":
         if args.diagnostico:
-            print("normalize --diagnostico: no implementado", file=sys.stderr)
-            return 1
+            return _diagnosticar(args.familia or "vehiculos_nuevos")
         return _normalizar(args.familia, args.aceptar_cambio)
     print(f"{args.subcomando}: no implementado", file=sys.stderr)
     return 1

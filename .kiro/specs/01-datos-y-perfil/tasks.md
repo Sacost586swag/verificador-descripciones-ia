@@ -28,7 +28,7 @@ Formato: `Cubre` lista requisitos de este spec y de la materia; `Toca` lista arc
   - Cubre: DAT-005, DAT-006, DAT-018 · Toca: `src/ia5/exclusion.py`, `tests/test_exclusion.py` · Verifica: `python -m pytest tests/test_exclusion.py -q`
 - [x] **T01-13** Integrar el comando `normalize` y escribir `data/processed/`.
   - Cubre: DAT-007, DAT-008, DAT-009, DAT-010, DAT-011, DAT-012, MAT-03 · Toca: `src/ia5/cli.py`, `src/ia5/normalizacion.py` · Verifica: `python -m ia5 normalize --familia vehiculos_nuevos`
-- [ ] **T01-14** Diagnóstico de hipótesis H1 a H6 con estado y evidencia.
+- [x] **T01-14** Diagnóstico de hipótesis H1 a H6 con estado y evidencia.
   - Cubre: DAT-013 · Toca: `src/ia5/normalizacion.py`, `tests/test_diagnostico.py` · Verifica: `python -m pytest tests/test_diagnostico.py -q`
 - [ ] **T01-15** [HUMANO] Ejecutar el diagnóstico sobre los archivos reales, leer `diagnostico.json` y registrar en `docs/hallazgos_datos.md` qué hipótesis se confirman o refutan y qué cambia en `sources.yaml`.
   - Cubre: DAT-013 · Toca: `docs/hallazgos_datos.md`, `configs/sources.yaml` · Verifica: `python -m ia5 normalize --diagnostico --familia vehiculos_nuevos`

@@ -48,11 +48,14 @@ def clave_canonica(nombre: str) -> str:
     return re.sub(r"[^A-Z0-9]+", "_", sin_tildes.upper()).strip("_")
 
 
-def leer_csv(ruta: Path, codificacion: str, separador: str) -> pd.DataFrame:
+def _codec(codificacion: str) -> str:
     # utf-8 se lee como utf-8-sig: el archivo SRI 2026 trae BOM.
-    codec = "utf-8-sig" if codificacion.lower().replace("_", "-") in ("utf-8", "utf8") else codificacion
+    return "utf-8-sig" if codificacion.lower().replace("_", "-") in ("utf-8", "utf8") else codificacion
+
+
+def leer_csv(ruta: Path, codificacion: str, separador: str) -> pd.DataFrame:
     try:
-        texto = Path(ruta).read_bytes().decode(codec)
+        texto = Path(ruta).read_bytes().decode(_codec(codificacion))
         if "\ufffd" in texto:
             raise ValueError("contiene U+FFFD")
         # pandas renombra las cabeceras repetidas (PAIS.1) sin avisar: se mira la cabecera cruda.
@@ -200,3 +203,159 @@ def normalizar_familia(cfg: dict, familia_id: str, aceptar_cambio: bool = False)
     _escribir(ruta_registro(familia_id, a["archivo_id"]), lambda p: p.write_text(
         json.dumps(registro, sort_keys=True, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"))
     return salida
+
+
+# --- Diagnóstico de hipótesis H1 a H6 (DAT-013): informa, no normaliza ni aborta por contradicción ---
+
+# \? primero: el motor busca el literal y solo entonces mira los vecinos (rápido en archivos de 100 MB).
+_INTERROGACION_EN_PALABRA = re.compile(r"\?(?<=[^\W\d_]\?)(?=[^\W\d_])")
+_SUFIJO_FECHA = re.compile(r"\(([DMA]{2}/[DMA]{2}/[DMA]{2,4})\)")
+# Las cifras de H6 son la hipótesis tal como la dio el encargo, no un umbral.
+H6_FILAS, H6_CODIFICACION, H6_PCT_NULOS_COLOR_2 = 241363, "latin-1", 31.6
+ENUNCIADOS = {
+    "H1": "Cambian las cabeceras entre años (AVALÚO/AVALUO, PAÍS/PAIS).",
+    "H2": "Cambia la codificación entre años.",
+    "H3": "Cambia el formato de fecha entre años.",
+    "H4": "El cantón es código o nombre según el año.",
+    "H5": "En 2025 se pierde la Ñ.",
+    "H6": "El archivo 2026 tiene 241.363 filas, codificación latin-1 y 31,6 % de nulos en COLOR 2.",
+}
+
+
+def contar_corruptos(texto: str) -> int:
+    """U+FFFD más los `?` con una letra a cada lado (IMPORTACI?N: la Ñ perdida como signo literal)."""
+    return texto.count("\ufffd") + len(_INTERROGACION_EN_PALABRA.findall(texto))
+
+
+def ruta_diagnostico(familia_id: str) -> Path:
+    return Path("data/profiles") / familia_id / "diagnostico.json"
+
+
+def _clave(cabecera: str, alias: dict) -> str:
+    return clave_canonica(alias.get(cabecera, cabecera))
+
+
+def _diagnosticar_anio(ruta: Path, a: dict, alias: dict, umbral_canton: float, notas: list[str]) -> tuple[dict, float | None]:
+    """Devuelve la entrada de `anios` y el % de nulos de COLOR_2 (solo lo usa H6)."""
+    # F7: se cuenta sobre el texto decodificado con errors="replace" aunque leer_csv rechace el archivo.
+    n_corruptos = contar_corruptos(ruta.read_bytes().decode(_codec(a["codificacion"]), errors="replace"))
+    entrada = {"anio": a["anio"], "archivo_id": a["archivo_id"], "cabeceras": None, "codificacion": a["codificacion"],
+               "formato_fecha": a.get("formato_fecha") or None, "canton_representacion": None,
+               "n_caracteres_corruptos": n_corruptos, "n_filas": None}
+    try:
+        df = leer_csv(ruta, a["codificacion"], a["separador"])
+    except ErrorLectura as e:
+        notas.append(f"{a['anio']}: lectura fallida, campos null: {e}")
+        return entrada, None
+    entrada["cabeceras"], entrada["n_filas"] = list(df.columns), len(df)
+    por_clave = {_clave(c, alias): c for c in df.columns}
+    if "CANTON" in por_clave:
+        valores = df[por_clave["CANTON"]].dropna().astype(str)
+        if len(valores):
+            entrada["canton_representacion"] = "codigo" if valores.str.fullmatch(r"\d+").mean() > umbral_canton else "nombre"
+    color_2 = 100 * float(df[por_clave["COLOR_2"]].isna().mean()) if "COLOR_2" in por_clave and len(df) else None
+    return entrada, color_2
+
+
+def _agrupar(anios: list[dict], valor) -> list[str]:
+    grupos: dict[str, list[int]] = {}
+    for a in anios:
+        grupos.setdefault(str(valor(a)), []).append(a["anio"])
+    return [f"{v}: {', '.join(map(str, ys))}" for v, ys in grupos.items()]
+
+
+def _estado_comparado(valores: list) -> str:
+    """Con menos de dos años con dato no concluye; con un solo valor refuta; con varios confirma."""
+    return "no_concluyente" if len(valores) < 2 else ("refutada" if len(set(valores)) == 1 else "confirmada")
+
+
+def _h1(anios: list[dict], alias: dict) -> tuple[str, list[str]]:
+    con = [a for a in anios if a["cabeceras"]]
+    claves: dict[str, dict[int, str]] = {}
+    for a in con:
+        for c in a["cabeceras"]:
+            claves.setdefault(_clave(c, alias), {})[a["anio"]] = c
+    evidencia = []
+    for k, v in claves.items():
+        if len(set(v.values())) > 1:
+            escritas: dict[str, list[int]] = {}
+            for y, raw in sorted(v.items()):
+                escritas.setdefault(raw, []).append(y)
+            evidencia.append(f"{k}: " + "; ".join(f"{raw!r} en {', '.join(map(str, ys))}" for raw, ys in escritas.items()))
+    evidencia += [f"{k}: solo en {', '.join(map(str, sorted(v)))}" for k, v in claves.items() if len(v) < len(con)]
+    return ("no_concluyente" if len(con) < 2 else "confirmada" if evidencia else "refutada",
+            evidencia or ["cabeceras iguales en los años leídos"])
+
+
+def _h3(anios: list[dict], alias: dict) -> tuple[str, list[str]]:
+    firmas, evidencia, sin_dato = {}, [], []
+    for a in anios:
+        sufijos = {c: m[1] for c in a["cabeceras"] or [] if (m := _SUFIJO_FECHA.search(c))}
+        declarado = a["formato_fecha"] or {}
+        for c, suf in sufijos.items():
+            f = declarado.get(_clave(c, alias))
+            if f and f != suf:
+                evidencia.append(f"{a['anio']}: la cabecera {c!r} dice ({suf}) y el formato declarado es {f}")
+        firma = sorted(set(declarado.values()) or set(sufijos.values()))
+        if firma:
+            firmas[a["anio"]] = ", ".join(firma)
+        elif a["cabeceras"]:
+            sin_dato.append(a["anio"])
+    resumen = _agrupar([{"anio": y, "f": f} for y, f in firmas.items()], lambda a: a["f"])
+    if sin_dato:
+        resumen.append(f"sin formato declarado ni sufijo en cabecera: {', '.join(map(str, sin_dato))}")
+    return _estado_comparado(list(firmas.values())), resumen + evidencia
+
+
+def _h6(anios: list[dict], color_2: dict[int, float | None]) -> tuple[str, list[str]]:
+    a = next((x for x in anios if x["anio"] == 2026), None)
+    if a is None or a["n_filas"] is None:
+        return "no_concluyente", ["2026: sin datos leídos para comparar"]
+    pct = color_2.get(2026)
+    codificacion = re.sub(r"[-_]", "", a["codificacion"].lower())
+    partes = [a["n_filas"] == H6_FILAS, codificacion == re.sub(r"[-_]", "", H6_CODIFICACION),
+              None if pct is None else round(pct, 1) == H6_PCT_NULOS_COLOR_2]
+    evidencia = [f"filas: {a['n_filas']} observadas frente a {H6_FILAS}",
+                 f"codificación declarada: {a['codificacion']} frente a {H6_CODIFICACION}",
+                 "COLOR_2: sin columna" if pct is None else f"COLOR_2: {pct:.1f} % de nulos frente a {H6_PCT_NULOS_COLOR_2}"]
+    return ("refutada" if False in partes else "no_concluyente" if None in partes else "confirmada"), evidencia
+
+
+def diagnosticar(cfg: dict, familia_id: str = "vehiculos_nuevos") -> dict:
+    from ia5.config import ErrorConfig, familia as buscar_familia
+    from ia5.descarga import ruta_raw
+
+    f = buscar_familia(cfg, familia_id)
+    if "umbral_canton_codigo" not in cfg:
+        raise ErrorConfig("umbral_canton_codigo: falta en configs/sources.yaml")
+    alias, notas, anios, color_2 = f.get("alias_columnas") or {}, [], [], {}
+    for a in sorted(f["archivos"], key=lambda x: x["anio"]):
+        ruta = ruta_raw(familia_id, a["archivo_id"])
+        if not ruta.exists():
+            notas.append(f"{a['anio']}: sin archivo en {ruta.as_posix()}; no aparece en anios")
+            continue
+        entrada, color_2[a["anio"]] = _diagnosticar_anio(ruta, a, alias, cfg["umbral_canton_codigo"], notas)
+        anios.append(entrada)
+    con_dato = [a for a in anios if a["cabeceras"] is not None]
+    h2 = _agrupar(anios, lambda a: a["codificacion"])
+    h4 = _agrupar([a for a in con_dato if a["canton_representacion"]], lambda a: a["canton_representacion"])
+    a2025 = next((a for a in anios if a["anio"] == 2025), None)
+    resultados = {
+        "H1": _h1(anios, alias),
+        "H2": (_estado_comparado([re.sub(r"[-_]", "", a["codificacion"].lower()) for a in anios]), h2),
+        "H3": _h3(anios, alias),
+        "H4": (_estado_comparado([a["canton_representacion"] for a in con_dato if a["canton_representacion"]]), h4),
+        "H5": ("no_concluyente" if a2025 is None else "confirmada" if a2025["n_caracteres_corruptos"] else "refutada",
+               [f"{a['anio']}: {a['n_caracteres_corruptos']} caracteres corruptos" for a in anios]),
+        "H6": _h6(anios, color_2),
+    }
+    return {"anios": anios,
+            "hipotesis": [{"id": i, "enunciado": ENUNCIADOS[i], "estado": e, "evidencia": ev + notas}
+                          for i, (e, ev) in resultados.items()]}
+
+
+def escribir_diagnostico(diag: dict, familia_id: str) -> Path:
+    ruta = ruta_diagnostico(familia_id)
+    _escribir(ruta, lambda p: p.write_text(json.dumps(diag, sort_keys=True, ensure_ascii=False, indent=2) + "\n",
+                                           encoding="utf-8", newline="\n"))
+    return ruta
