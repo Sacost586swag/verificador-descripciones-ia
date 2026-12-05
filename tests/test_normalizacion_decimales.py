@@ -52,3 +52,11 @@ def test_fixture():
     r = normalizar_decimal(df["MONTO"], ",", ".", 0.0)
     assert r.iloc[[0, 1, 2, 4]].tolist() == [1234.5, 240000.0, -12.5, 0.99]
     assert math.isnan(r.iloc[3])
+
+
+def test_no_finitos_son_fallo():
+    for texto in ("inf", "-inf", "nan", "1e999"):
+        with pytest.raises(ErrorDecimal):
+            _uno(texto, ".", None)
+    r = normalizar_decimal(pd.Series(["1.5", "inf"]), ".", None, 50.0)
+    assert r.iloc[0] == 1.5 and math.isnan(r.iloc[1])

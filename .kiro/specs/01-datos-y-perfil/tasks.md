@@ -26,7 +26,7 @@ Formato: `Cubre` lista requisitos de este spec y de la materia; `Toca` lista arc
   - Cubre: DAT-012 · Toca: `src/ia5/normalizacion.py`, `tests/test_alias.py` · Verifica: `python -m pytest tests/test_alias.py -q`
 - [x] **T01-12** Exclusión de columnas por lista, patrón de nombre y patrón de contenido.
   - Cubre: DAT-005, DAT-006, DAT-018 · Toca: `src/ia5/exclusion.py`, `tests/test_exclusion.py` · Verifica: `python -m pytest tests/test_exclusion.py -q`
-- [ ] **T01-13** Integrar el comando `normalize` y escribir `data/processed/`.
+- [x] **T01-13** Integrar el comando `normalize` y escribir `data/processed/`.
   - Cubre: DAT-007, DAT-008, DAT-009, DAT-010, DAT-011, DAT-012, MAT-03 · Toca: `src/ia5/cli.py`, `src/ia5/normalizacion.py` · Verifica: `python -m ia5 normalize --familia vehiculos_nuevos`
 - [ ] **T01-14** Diagnóstico de hipótesis H1 a H6 con estado y evidencia.
   - Cubre: DAT-013 · Toca: `src/ia5/normalizacion.py`, `tests/test_diagnostico.py` · Verifica: `python -m pytest tests/test_diagnostico.py -q`

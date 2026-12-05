@@ -4,6 +4,10 @@ from pathlib import Path
 
 from ia5.config import ErrorConfig, cargar_sources, cargar_yaml, familias_admitidas, validar_sources
 from ia5.descarga import ErrorDescarga, FuenteExcluida, descargar
+from ia5.exclusion import ErrorIdentificador
+from ia5.normalizacion import (
+    ErrorAlias, ErrorColumna, ErrorDecimal, ErrorFecha, ErrorLectura, normalizar_familia,
+)
 
 SUBCOMANDOS = (
     "download", "normalize", "profile", "generate", "rules", "annotation-sheet",
@@ -13,7 +17,7 @@ SUBCOMANDOS = (
 # Banderas por subcomando: (nombre, es_booleana)
 OPCIONES = {
     "profile": (("--validar-config", True), ("--resumen", True), ("--familia", False)),
-    "normalize": (("--familia", False), ("--diagnostico", True)),
+    "normalize": (("--familia", False), ("--diagnostico", True), ("--aceptar-cambio", True)),
     "download": (("--familia", False), ("--aceptar-cambio", True)),
 }
 
@@ -62,6 +66,35 @@ def _descargar(familia_id: str | None, aceptar_cambio: bool) -> int:
     return 0
 
 
+_ERRORES_NORMALIZAR = (ErrorConfig, ErrorDescarga, ErrorLectura, ErrorAlias, ErrorColumna,
+                       ErrorFecha, ErrorDecimal, ErrorIdentificador)
+
+
+def _normalizar(familia_id: str | None, aceptar_cambio: bool) -> int:
+    try:
+        cfg = cargar_sources()
+    except ErrorConfig as e:
+        print(e, file=sys.stderr)
+        return 1
+    ids = [familia_id]
+    if familia_id is None:
+        ids = [f["familia_id"] for f in cfg["familias"] if not f["excluida"]]
+        for f in cfg["familias"]:
+            if f["excluida"]:
+                print(f"excluida: {f['familia_id']} omitida", file=sys.stderr)
+    codigo = 0
+    for fid in ids:
+        try:
+            print(f"normalizado: {fid} -> {normalizar_familia(cfg, fid, aceptar_cambio)}")
+        except FuenteExcluida as e:
+            print(e, file=sys.stderr)
+            return 2
+        except _ERRORES_NORMALIZAR as e:
+            print(f"{fid}: {e}", file=sys.stderr)
+            codigo = 1
+    return codigo
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _Parser(prog="ia5")
     sub = parser.add_subparsers(dest="subcomando", required=True)
@@ -77,5 +110,10 @@ def main(argv: list[str] | None = None) -> int:
         return _validar_config()
     if args.subcomando == "download":
         return _descargar(args.familia, args.aceptar_cambio)
+    if args.subcomando == "normalize":
+        if args.diagnostico:
+            print("normalize --diagnostico: no implementado", file=sys.stderr)
+            return 1
+        return _normalizar(args.familia, args.aceptar_cambio)
     print(f"{args.subcomando}: no implementado", file=sys.stderr)
     return 1

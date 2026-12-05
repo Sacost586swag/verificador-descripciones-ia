@@ -65,3 +65,10 @@ def test_fixture():
     r = normalizar_fecha(df["FECHA"], DD_MM, 0)
     assert r.iloc[:4].tolist() == ["2023-03-01", "2025-09-17", "2024-12-05", "2023-12-31"]
     assert pd.isna(r.iloc[4])
+
+
+def test_salto_de_linea_final_es_fallo():
+    with pytest.raises(ErrorFecha):
+        _una("01/03/2023\n", DD_MM)
+    with pytest.raises(ErrorFecha):
+        _una("2023-03-01\n", "AAAA-MM-DD")

@@ -18,3 +18,13 @@ def test_alias_colision():
 def test_alias_a_valor_ya_canonico_colisiona():
     with pytest.raises(ErrorAlias):
         aplicar_alias(["PAÍS", "NACION"], {"NACION": "PAIS"})
+
+
+def test_alias_clave_vacia():
+    with pytest.raises(ErrorAlias, match="vacía"):
+        aplicar_alias(["PAIS", "(#)"], {})
+
+
+def test_alias_cabecera_duplicada():
+    with pytest.raises(ErrorAlias, match="duplicada"):
+        aplicar_alias(["PAIS", "PAIS"], {})
