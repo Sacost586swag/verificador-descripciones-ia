@@ -6,12 +6,12 @@ from pathlib import Path
 import yaml
 
 from ia5.normalizacion import clave_canonica
+from ia5.tipos import TIPOS_LOGICOS
 
 ESTADOS_UNIDAD = ("confirmada", "no_documentada", "POR VERIFICAR")
 FORMATOS_FECHA = ("DD/MM/AAAA", "MM/DD/AAAA", "AAAA-MM-DD")
 FAMILIAS_EXCLUIDAS_OBLIGATORIAS = ("catastro_ruc_provincia", "empresas_fantasmas")
-# Task 7 define ia5.tipos.TIPOS_LOGICOS; deben coincidir.
-_TIPOS_LOGICOS = ("numerico_continuo", "numerico_discreto", "categorico", "fecha", "texto_libre", "booleano")
+_TIPOS_LOGICOS = TIPOS_LOGICOS
 _SIN_LICENCIA = ("", "POR VERIFICAR")
 
 

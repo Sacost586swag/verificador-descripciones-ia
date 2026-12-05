@@ -32,7 +32,7 @@ Formato: `Cubre` lista requisitos de este spec y de la materia; `Toca` lista arc
   - Cubre: DAT-013 · Toca: `src/ia5/normalizacion.py`, `tests/test_diagnostico.py` · Verifica: `python -m pytest tests/test_diagnostico.py -q`
 - [ ] **T01-15** [HUMANO] Ejecutar el diagnóstico sobre los archivos reales, leer `diagnostico.json` y registrar en `docs/hallazgos_datos.md` qué hipótesis se confirman o refutan y qué cambia en `sources.yaml`.
   - Cubre: DAT-013 · Toca: `docs/hallazgos_datos.md`, `configs/sources.yaml` · Verifica: `python -m ia5 normalize --diagnostico --familia vehiculos_nuevos`
-- [ ] **T01-16** Tipo lógico y `es_codigo` con configuración primero y heurística después.
+- [x] **T01-16** Tipo lógico y `es_codigo` con configuración primero y heurística después.
   - Cubre: DAT-016, MAT-03 · Toca: `src/ia5/tipos.py`, `tests/test_tipos.py` · Verifica: `python -m pytest tests/test_tipos.py -q`
 - [ ] **T01-17** [HUMANO] Revisar por familia las columnas con `tipo_origen = heuristica`, `es_codigo`, las exclusiones y permisos, y la columna temporal principal. Fijar `max_valores_unicos`, `umbral_identificador` y los umbrales de tipo.
   - Cubre: DAT-005, DAT-006, DAT-016, DAT-017 · Toca: `configs/sources.yaml` · Verifica: `python -m ia5 profile --validar-config`
