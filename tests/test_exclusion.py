@@ -41,8 +41,20 @@ def test_patron_por_token():
     assert set(_motivos(df)) == {"NOMBRES_PROPIETARIO", "APELLIDO", "NUM_IDENTIFICACION"}
 
 
+@pytest.mark.parametrize("patron", ["ruc", "Ruc"])
+def test_patron_config_por_token(patron):
+    df = _df("CONSTRUCCION", "ESTRUCTURA", "RUC", "NUM_RUC", "PRECIO")
+    assert set(_motivos(df, patrones=[patron])) == {"RUC", "NUM_RUC"}
+
+
+def test_defecto_plurales():
+    assert set(_motivos(_df("NOMBRES", "APELLIDOS", "CEDULAS", "IDENTIFICACIONES", "MARCA"))) == {
+        "NOMBRES", "APELLIDOS", "CEDULAS", "IDENTIFICACIONES"
+    }
+
+
 def test_patron_de_configuracion():
-    assert _motivos(_df("PLACA", "PRECIO"), patrones=PATRONES_NOMBRE_DEFECTO + [r"(^|_)placa(_|$)"]) == {
+    assert _motivos(_df("PLACA", "PRECIO"), patrones=PATRONES_NOMBRE_DEFECTO + ["placa"]) == {
         "PLACA": "patron_nombre"
     }
 
@@ -61,6 +73,14 @@ def test_contenido_10_y_13(valor):
     with pytest.raises(ErrorIdentificador) as e:
         comprobar_contenido(pd.DataFrame({"X": _serie_con(valor, 6)}), 0.05)
     assert e.value.columna == "X"
+
+
+def test_contenido_ids_como_float():
+    df = pd.DataFrame({"X": [1234567890.0] * 6 + [12345678.5] * 94})
+    with pytest.raises(ErrorIdentificador):
+        comprobar_contenido(df, 0.05)
+    assert "1234567890" not in str(ErrorIdentificador("X"))
+    comprobar_contenido(pd.DataFrame({"X": [12345678.5] * 100}), 0.05)
 
 
 def test_contenido_8_digitos_no_lanza():

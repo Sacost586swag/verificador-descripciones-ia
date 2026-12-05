@@ -4,14 +4,15 @@ import pandas as pd
 
 from ia5.normalizacion import clave_canonica
 
-# Regex por token sobre clave_canonica(nombre).lower(): "construccion" no coincide con "ruc".
+# columnas_a_excluir envuelve cada patron (defecto y config) en (^|_)(?:p)(_|$) sobre la clave canonica:
+# por token, nunca por subcadena ("construccion" no coincide con "ruc").
 PATRONES_NOMBRE_DEFECTO = [
-    r"(^|_)ruc(_|$)",
-    r"(^|_)cedula(_|$)",
-    r"(^|_)identificacion(_|$)",
-    r"(^|_)nombres?(_|$)",
-    r"(^|_)apellidos?(_|$)",
-    r"(^|_)razon_social(_|$)",
+    r"ruc",
+    r"cedulas?",
+    r"identificacion(es)?",
+    r"nombres?",
+    r"apellidos?",
+    r"razon_social",
 ]
 
 _CORREO = r"[^@\s]+@[^@\s]+\.[^@\s]+"
@@ -37,14 +38,15 @@ def columnas_a_excluir(df: pd.DataFrame, familia: dict, patrones: list[str]) -> 
             continue
         if clave in lista:
             excluidas.append({"nombre_original": col, "motivo": "lista"})
-        elif any(re.search(p, clave.lower()) for p in patrones):
+        elif any(re.search(rf"(^|_)(?:{p})(_|$)", clave, re.IGNORECASE) for p in patrones):
             excluidas.append({"nombre_original": col, "motivo": "patron_nombre"})
     return excluidas
 
 
 def comprobar_contenido(df: pd.DataFrame, umbral: float) -> None:
     for col in df.columns:
-        valores = df[col].dropna().astype(str).str.strip()
+        # ids leidos como float (912345678.0) se comparan como entero
+        valores = df[col].dropna().map(lambda v: str(int(v)) if isinstance(v, float) and v.is_integer() else str(v)).str.strip()
         if len(valores) and valores.str.fullmatch(_VALOR_IDENTIFICADOR).mean() > umbral:
             raise ErrorIdentificador(col)
 
