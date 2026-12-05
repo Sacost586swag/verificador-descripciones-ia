@@ -16,6 +16,11 @@ Investigación hecha el 2026-12-04 y 2026-12-05 sobre las páginas oficiales y s
 - Meta 150 columnas: SRI solo llega a 121. Con SERCOP se supera. Ojo: `sercop_main` tiene 1922 columnas, de las cuales 1881 son `contracts_N_*` repetidas (209 contratos x 9 campos) casi vacías. Sin ellas `sercop_main` aporta 41 base (37 tras excluir 4). La cifra honesta es la última fila (322), sobre las primeras 1,5 millones de filas como máximo.
 - «Descriptible» está sin definir con precisión: la cifra es una estimación (columnas no excluidas con menos de 90 % de nulos). La define `resumen_corpus.json` en T01-16.
 
+## Recuento de familias
+
+- Las 39 familias admitidas cuentan cada tabla SERCOP como una familia (decisión del grupo, F2). Solo con el SRI hay 15.
+- Varias tablas SERCOP tienen cabeceras casi iguales (`tender_tenderers`, `awards_suppliers`, `bids_details_tenderers`; las dos `*_additionalclassifications`) y todas comparten `main_ocid`. En la partición (spec 04) todas las familias SERCOP irán en un solo grupo.
+
 ## Páginas leídas
 
 - https://www.sri.gob.ec/datasets (enlaces y diccionarios). No contiene texto de licencia.
@@ -159,7 +164,7 @@ Hechos y decisiones:
 
 ## Archivos auxiliares
 
-- `configs/units.yaml`: NO está creado todavía. El borrador (55 entradas, validado con `cargar_units`) está en `data/raw/units.yaml.borrador` y debe copiarse a `configs/units.yaml`: la escritura en `configs/units.yaml` quedó fuera del alcance de esta pasada. Todas las entradas son `POR VERIFICAR`, `fuente.archivo` igual a la URL del diccionario (o a la publicación OCDS para SERCOP), `verificado_por` y `fecha` en `null`. Las filas citadas son las observadas en el XLSX, no confirman la unidad.
+- `configs/units.yaml`: NO está creado todavía. El borrador (55 entradas, validado con `cargar_units`) está en `data/raw/units.yaml.borrador` y debe copiarse a `configs/units.yaml` (pendiente de aprobación del usuario): la escritura en `configs/units.yaml` quedó fuera del alcance de esta pasada. Todas las entradas son `POR VERIFICAR`, `fuente.archivo` igual a la URL del diccionario (o a la publicación OCDS para SERCOP), `verificado_por` y `fecha` en `null`. Las filas citadas son las observadas en el XLSX, no confirman la unidad.
 - Diccionarios XLSX descargados a `data/raw/_diccionarios/` (fuera de git).
 
 ## Lo que queda POR VERIFICAR
