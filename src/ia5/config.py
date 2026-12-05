@@ -1,3 +1,4 @@
+import copy
 import math
 import re
 from datetime import date
@@ -110,7 +111,7 @@ _GLOBALES = (
     ("umbral_familia", lambda v: _numero(v, 1), "un número entre 0 y 1", "siempre"),
     ("umbral_canton_codigo", lambda v: _numero(v, 1), "un número entre 0 y 1", "opcional"),
     ("patrones_nombre_sensible", _lista(_regex), "una lista de expresiones regulares", "opcional"),
-    ("umbrales_tipo", _es(dict), "un mapa", "opcional"),
+    ("umbrales_tipo", _es(dict), "un mapa", "siempre"),
 )
 _UMBRALES_TIPO = (
     ("max_unicos_discreto", lambda v: _entero(v, 1), "un entero >= 1", "siempre"),
@@ -123,7 +124,7 @@ _FAMILIA = (
     ("origen", lambda v: v in ("sri", "sercop"), "'sri' o 'sercop'", "siempre"),
     ("excluida", _es(bool), "true o false", "siempre"),
     ("motivo_exclusion", _nulo_o(_texto), "un texto o null", "opcional"),
-    ("licencia", _es(str), "un texto (vacío o POR VERIFICAR deja la familia fuera)", "activa"),
+    ("licencia", _nulo_o(_es(str)), "un texto (vacío o POR VERIFICAR deja la familia fuera)", "activa"),
     ("licencia_url", _nulo_o(_texto), "un texto o null", "opcional"),
     ("fecha_verificacion", _nulo_o(_es(date)), "una fecha AAAA-MM-DD o null", "opcional"),
     ("url_diccionario", _nulo_o(_texto), "un texto o null", "opcional"),
@@ -193,6 +194,8 @@ def validar_sources(cfg: dict) -> list[str]:
             continue
         excluida = f.get("excluida") is True
         _revisar(errores, p, f, _FAMILIA, excluida)
+        if "licencia" in f and f["licencia"] is None and not excluida:  # solo las excluidas pueden no tener licencia
+            errores.append(f"{p}.licencia: no puede ser null en una familia no excluida")
         fid = f.get("familia_id")
         if isinstance(fid, str):
             if fid in vistos:
@@ -230,14 +233,13 @@ def cargar_sources(ruta: Path = Path("configs/sources.yaml")) -> dict:
         raise ErrorConfig("\n".join(f"{ruta}: {e}" for e in errores))
     for f in cfg["familias"]:
         for clave in ("umbrales_tipo", "umbral_identificador"):
-            if clave in cfg:
-                f.setdefault(clave, cfg[clave])
+            f.setdefault(clave, copy.deepcopy(cfg[clave]))
     return cfg
 
 
 def familias_admitidas(cfg: dict) -> list[dict]:
     return [f for f in cfg["familias"]
-            if not f["excluida"] and str(f["licencia"]).strip() not in _SIN_LICENCIA]
+            if not f["excluida"] and f["licencia"].strip() not in _SIN_LICENCIA]
 
 
 def familia(cfg: dict, familia_id: str) -> dict:

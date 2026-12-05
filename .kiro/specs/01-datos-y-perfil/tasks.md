@@ -6,9 +6,9 @@ Formato: `Cubre` lista requisitos de este spec y de la materia; `Toca` lista arc
   - Cubre: MAT-11, DAT-023 · Toca: `pyproject.toml`, `src/ia5/{__init__,__main__,cli}.py`, `tests/test_cli.py`, `.gitignore`, `.env.example` · Verifica: `python -m ia5 --help` y `python -m pytest tests/test_cli.py -q`
 - [x] **T01-02** Carga de configuración y semilla global (`SEMILLA = 42`).
   - Cubre: DAT-024, REP-003 · Toca: `src/ia5/config.py`, `src/ia5/azar.py`, `tests/test_config.py` · Verifica: `python -m pytest tests/test_config.py -q`
-- [ ] **T01-03** [HUMANO] Completar `configs/sources.yaml` con las familias del SRI: URL, archivo principal, diccionario XLSX, licencia, codificación, separador, columna temporal principal. Marcar como excluidas el catastro RUC y las empresas fantasmas.
+- [x] **T01-03** [HUMANO] Completar `configs/sources.yaml` con las familias del SRI: URL, archivo principal, diccionario XLSX, licencia, codificación, separador, columna temporal principal. Marcar como excluidas el catastro RUC y las empresas fantasmas.
   - Cubre: DAT-001, DAT-002, DAT-003, DAT-004, DAT-022 · Toca: `configs/sources.yaml` · Verifica: `python -m ia5 profile --validar-config`
-- [ ] **T01-04** [HUMANO] Verificar y registrar la licencia, la estructura de los CSV y el año elegido de SERCOP (OCDS).
+- [x] **T01-04** [HUMANO] Verificar y registrar la licencia, la estructura de los CSV y el año elegido de SERCOP (OCDS).
   - Cubre: DAT-025, DAT-003 · Toca: `configs/sources.yaml`, `docs/hallazgos_datos.md` · Verifica: `python -m ia5 profile --validar-config`
 - [x] **T01-05** Validador de `sources.yaml`: ID único, campos obligatorios, licencia, exclusiones, formatos de fecha declarados.
   - Cubre: DAT-003, DAT-004, DAT-022 · Toca: `src/ia5/config.py`, `tests/test_sources.py` · Verifica: `python -m pytest tests/test_sources.py -q`

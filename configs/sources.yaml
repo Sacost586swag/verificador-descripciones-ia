@@ -1,0 +1,1297 @@
+# Fuentes de datos (T01-03 y T01-04). Generado a partir de la inspección real de los archivos en data/raw/ (2026-12-04/05).
+# Claves de columna en formato canónico (clave_canonica: sin tildes, mayúsculas, _). Los alias llevan la cabecera original como clave.
+# Todo lo que dice POR VERIFICAR lo decide una persona en T01-17. fecha_verificacion queda en null hasta que una persona confirme la licencia.
+umbral_identificador: 0.05  # POR DECIDIR: revisar en T01-17
+umbral_familia: 0.8  # POR DECIDIR: revisar en T01-17
+umbral_canton_codigo: 0.95  # POR DECIDIR: revisar en T01-17
+umbrales_tipo:  # POR DECIDIR: revisar en T01-17
+  max_unicos_discreto: 20
+  max_cardinalidad_rel_discreto: 0.05
+  max_cardinalidad_rel_codigo: 0.05
+# patrones_nombre_sensible: se omite; los patrones por defecto (ruc, cedula, identificacion, nombre, apellido, razon_social) viven en el código.
+
+x-licencia-sri: &licencia_sri "Licencia Creative Commons CC BY: El crédito debe ser otorgado al creador. Esta licencia permite a los reutilizadores distribuir, remezclar, adaptar y construir sobre el material en cualquier medio o formato, siempre y cuando la atribución se de al creador. La licencia permite un uso comercial."
+
+familias:
+  - familia_id: vehiculos_nuevos
+    nombre: "Vehículos Nuevos (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/c7c98ccd-b0af-486a-b6d9-5ca1ea887e20/SRI_Vehiculos_DD.xlsx"
+    archivo_principal: vehiculos_nuevos_2025
+    columna_temporal_principal: FECHA_COMPRA_DD_MM_AAAA
+    # alias: AVALÚO/AVALUO y PAÍS/PAIS ya los iguala clave_canonica; aquí solo diferencias de texto entre años. PERSONA NATURAL - SOCIEDAD (2021) y las cabeceras de 2017 no se igualan: POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: [CATEGORIA, CODIGO_DE_VEHICULO, CANTON, COLOR_1, COLOR_2]
+    tipos_forzados: {}
+    alias_columnas:
+      "FECHA PROCESO (DD/MM/AA)": FECHA_PROCESO_DD_MM_AAAA
+      "FECHA PROCESO (MM/DD/AA)": FECHA_PROCESO_DD_MM_AAAA
+      "FECHA COMPRA (DD/MM/AA)": FECHA_COMPRA_DD_MM_AAAA
+      "FECHA COMPRA (MM/DD/AA)": FECHA_COMPRA_DD_MM_AAAA
+      "CODIGO SUB CATEGORIA": CATEGORIA
+      "CODIGO VEHICULO": CODIGO_DE_VEHICULO
+      "Valor Avaluo": AVALUO
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: vehiculos_nuevos_2017
+        # bytes: 40975085; filas leídas: 275320; columnas: 20; fin de línea CRLF
+        # cabeceras distintas (Código Vehículo 1, Sub Categoria 1, Mes Adquisición...); sin columnas de fecha completa
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2017.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        columnas_decimales:
+          AVALUO: {decimal: ",", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "addb221d2acdbad251848d50facf822ee1a86420c0c917e3b31114fc610a8dd3"
+        anio: 2017
+      - archivo_id: vehiculos_nuevos_2018
+        # bytes: 61050411; filas leídas: 366696; columnas: 19; fin de línea CRLF
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2018.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        # formato_fecha omitido. FECHA_*: datos DD/MM/AAAA HH:MM(:SS) y cabecera dice (MM/DD/AA); patrón con hora no soportado, POR VERIFICAR (T01-17)
+        columnas_decimales:
+          AVALUO: {decimal: ".", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "22f8cfc8fe94c9f9938fdb6e1a344f4158bdbf69e6146f7a06fd7f51e5d3f181"
+        anio: 2018
+      - archivo_id: vehiculos_nuevos_2019
+        # bytes: 64399472; filas leídas: 366354; columnas: 19; fin de línea CRLF
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2019.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        # formato_fecha omitido. FECHA_*: datos DD/MM/AAAA HH:MM:SS y cabecera dice (MM/DD/AA); patrón con hora no soportado, POR VERIFICAR (T01-17)
+        columnas_decimales:
+          AVALUO: {decimal: ",", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "d6e5ef40379a07f384cd9d8f5793d750e4a2c3ca825a044825ff0f3550a2d9ad"
+        anio: 2019
+      - archivo_id: vehiculos_nuevos_2020
+        # bytes: 50238321; filas leídas: 322187; columnas: 19; fin de línea CRLF
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2020.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        # formato_fecha omitido. FECHA_*: datos D-Mmm-AA (p. ej. 27-Nov-20), mes en español y año de dos dígitos; no soportado, POR VERIFICAR (T01-17)
+        columnas_decimales:
+          AVALUO: {decimal: ",", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "4eba1f74c402ace8789d1d68249cefd83ae1d6e903e873842ed50f7e3c0a179a"
+        anio: 2020
+      - archivo_id: vehiculos_nuevos_2021
+        # bytes: 112289200; filas leídas: 661062; columnas: 21; fin de línea CRLF
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2021.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        # formato_fecha omitido. FECHA_*: datos D-mmm-AA (p. ej. 2-dic-21), mes en español y año de dos dígitos; no soportado, POR VERIFICAR (T01-17)
+        columnas_decimales:
+          AVALUO: {decimal: ",", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "46356e45ab52284ab24a5e3922eb24748b9fa8a6fd811e0301c3350d74432096"
+        anio: 2021
+      - archivo_id: vehiculos_nuevos_2022
+        # bytes: 105486924; filas leídas: 629524; columnas: 21; fin de línea CRLF
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2022.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        # formato_fecha omitido. FECHA_*: datos D-mmm-AA (p. ej. 28-dic-22), año de dos dígitos; no soportado, POR VERIFICAR (T01-17)
+        columnas_decimales:
+          AVALUO: {decimal: ",", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "5c26bab80367e1f0b05e087f09545ca914c4a2bca7d4d71820fe29affac64cc6"
+        anio: 2022
+      - archivo_id: vehiculos_nuevos_2023
+        # bytes: 91106215; filas leídas: 555126; columnas: 21; fin de línea CRLF
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2023.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        # formato_fecha omitido. FECHA_*: datos D-mmm-AA (p. ej. 2-nov-23), año de dos dígitos; no soportado, POR VERIFICAR (T01-17)
+        columnas_decimales:
+          AVALUO: {decimal: ",", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "8fc5d1ee8e84ee318f832e561d335782a1142bd7b18bc370356746a4eadd8478"
+        anio: 2023
+      - archivo_id: vehiculos_nuevos_2024
+        # bytes: 75645106; filas leídas: 460550; columnas: 21; fin de línea CRLF
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2024.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        formato_fecha:
+          FECHA_PROCESO_DD_MM_AAAA: DD/MM/AAAA
+          FECHA_COMPRA_DD_MM_AAAA: DD/MM/AAAA
+        tolerancia_fallos_fecha: 0
+        columnas_decimales:
+          AVALUO: {decimal: ",", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "e1d8996049ba63ac04709c49a251df9943491025816319d3b1ab8c1e09565d3f"
+        anio: 2024
+      - archivo_id: vehiculos_nuevos_2025
+        # bytes: 78667373; filas leídas: 482754; columnas: 20; fin de línea CRLF
+        # ARCHIVO PRINCIPAL propuesto (año completo más reciente); IMPORTACI?N: la Ñ se perdió como '?' literal; CANTÓN es código
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2025.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        formato_fecha:
+          FECHA_PROCESO_DD_MM_AAAA: DD/MM/AAAA
+          FECHA_COMPRA_DD_MM_AAAA: DD/MM/AAAA
+        tolerancia_fallos_fecha: 0
+        columnas_decimales:
+          AVALUO: {decimal: ",", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "5d288127ce9a47a3dd6582b9d3be4d7bd8553c5e8acb2ad9fa5df4ee891b0273"
+        anio: 2025
+      - archivo_id: vehiculos_nuevos_2026
+        # bytes: 98248153; filas leídas: 568425; columnas: 20; BOM UTF-8: sí; fin de línea LF
+        # UTF-8 con BOM, LF; CANTÓN es nombre; mes máximo visto en FECHA PROCESO: 11 (año quizá incompleto, POR VERIFICAR)
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2026.csv"
+        descarga: auto
+        codificacion: utf-8
+        separador: ";"
+        formato_fecha:
+          FECHA_PROCESO_DD_MM_AAAA: DD/MM/AAAA
+          FECHA_COMPRA_DD_MM_AAAA: DD/MM/AAAA
+        tolerancia_fallos_fecha: 0
+        columnas_decimales:
+          AVALUO: {decimal: ",", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "58847e23b3950de19e14349bae382015306f29636ab6b5ff46f46cc252f94d4b"
+        anio: 2026
+  - familia_id: recaudacion
+    nombre: "Recaudación de impuestos (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/273431da-4de8-44db-aee1-3a6cf73e7f39/SRI_Diccionario_Recaudacion.xlsx"
+    archivo_principal: recaudacion_2025
+    columna_temporal_principal: null
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: [CODIGO_OPERA_FAMILIA]
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: recaudacion_2025
+        # bytes: 100563014; filas leídas: 696289; columnas: 11; fin de línea LF
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/sri_recaudacion_2025.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: "|"
+        columnas_decimales:
+          VALOR_RECAUDADO: {decimal: ",", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "d6ec28197b6b85f2ce05cf12c076d34556e7c99cff49e4ad6d0995639fed1c4d"
+        anio: 2025
+  - familia_id: ventas_compras
+    nombre: "Ventas y compras, formulario 104 (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/1e06937a-4286-4835-bc5c-69c266713530/SRI_Diccionario_Ventas.xlsx"
+    archivo_principal: ventas_compras_2025
+    columna_temporal_principal: null
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: [CODIGO_SECTOR_N1]
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: ventas_compras_2025
+        # bytes: 5173713; filas leídas: 47784; columnas: 16; BOM UTF-8: sí; fin de línea CRLF
+        url: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/41a94fef-2f40-46b3-8b8b-8a1621467b6a/sri_ventas_2025.csv"
+        descarga: auto
+        codificacion: utf-8
+        separador: ","
+        columnas_decimales:
+          VENTAS_NETAS_TARIFA_GRAVADA: {decimal: ",", miles: null}
+          VENTAS_NETAS_TARIFA_0: {decimal: ",", miles: null}
+          VENTAS_NETAS_TARIFA_VARIABLE: {decimal: ",", miles: null}
+          VENTAS_NETAS_TARIFA_5: {decimal: ",", miles: null}
+          EXPORTACIONES: {decimal: ",", miles: null}
+          COMPRAS_NETAS_TARIFA_GRAVADA: {decimal: ",", miles: null}
+          COMPRAS_NETAS_TARIFA_0: {decimal: ",", miles: null}
+          IMPORTACIONES: {decimal: ",", miles: null}
+          COMPRAS_RISE: {decimal: ",", miles: null}
+          TOTAL_VENTAS: {decimal: ",", miles: null}
+          TOTAL_COMPRAS: {decimal: ",", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "bc4cf153ffe2372e09dac417ecb7746be2f7773d78f1e5463fdec39b59498c7f"
+        anio: 2025
+  - familia_id: iaenp_mensual
+    nombre: "IAENP serie mensual (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/32948590-5282-463b-a271-180914ba7414/SRI_Diccionario_IAENP.xlsx"
+    archivo_principal: iaenp_mensual
+    columna_temporal_principal: null
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: iaenp_mensual
+        # bytes: 12230; filas leídas: 280; columnas: 7; fin de línea CRLF
+        url: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/b517acd4-15c5-43a3-8338-466a4638933d/SRI_IAENP_Mensual.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        columnas_decimales:
+          INDICE_MANUFACTURAS_MENSUAL: {decimal: ".", miles: null}
+          INDICE_COMERCIO_MENSUAL: {decimal: ".", miles: null}
+          INDICE_CONSTRUCCION_MENSUAL: {decimal: ".", miles: null}
+          INDICE_SERVICIOS_MENSUAL: {decimal: ".", miles: null}
+          INDICE_DE_ACTIVIDAD_EMPRESARIAL_NO_PETROLERA_TOTAL_MENSUAL: {decimal: ".", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "56fb6b6a803b3bdc6079951f761958be7478bded3fedfe705044d74eb67f11aa"
+        anio: null
+  - familia_id: iaenp_trimestral
+    nombre: "IAENP serie trimestral (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/32948590-5282-463b-a271-180914ba7414/SRI_Diccionario_IAENP.xlsx"
+    archivo_principal: iaenp_trimestral
+    columna_temporal_principal: null
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: iaenp_trimestral
+        # bytes: 4170; filas leídas: 93; columnas: 7; fin de línea CRLF
+        url: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/93a266d2-352a-4c93-84bb-ff3c48f99867/SRI_IAENP_Trimestral.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        columnas_decimales:
+          INDICE_MANUFACTURAS_TRIMESTRAL: {decimal: ".", miles: null}
+          INDICE_COMERCIO_TRIMESTRAL: {decimal: ".", miles: null}
+          INDICE_CONSTRUCCION_TRIMESTRAL: {decimal: ".", miles: null}
+          INDICE_SERVICIOS_TRIMESTRAL: {decimal: ".", miles: null}
+          INDICE_DE_ACTIVIDAD_EMPRESARIAL_NO_PETROLERA_TOTAL: {decimal: ".", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "dda73d2b67cbe9d2b65b76323b0fdcd1abed6abb7210366cc6bfe09fbe19a67c"
+        anio: null
+  - familia_id: presion_fiscal
+    nombre: "Presión fiscal (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/7c235830-15fc-44bb-9f6b-2ed3db21a5fb/SRI_Diccionario_Presion.xlsx"
+    archivo_principal: presion_fiscal
+    columna_temporal_principal: null
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: presion_fiscal
+        # bytes: 230865; filas leídas: 3364; columnas: 5; fin de línea CRLF
+        # 2 valores con notación científica (9,39E-03) en %_Presion
+        url: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/7e45627e-1f7e-4e21-ae59-d520634fc63f/SRI_Presion_Fiscal.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        columnas_decimales:
+          PRESION: {decimal: ",", miles: null}
+        tolerancia_fallos_decimal: 0.1
+        sha256_esperado: "00e993504eb7f395e689557ecb88c14d3aac16a13c5c215e26c5969cbc257faa"
+        anio: null
+  - familia_id: contribuyentes_activos
+    nombre: "Contribuyentes activos (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/b7b22e05-84cc-4de0-8ec7-6b0537b0a1e2/SRI_RUC_DD.xlsx"
+    archivo_principal: contribuyentes_activos_2024
+    columna_temporal_principal: null
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: [CODIGO_OPERA_FAMILIA, CODIGO_OPERA_TIPO, CODIGO_OPERA_SUBTIPO]
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: contribuyentes_activos_2024
+        # bytes: 50192668; filas leídas: 398682; columnas: 12; fin de línea LF
+        # 2025 y 2026 solo se publican como .tar.gz; se propone 2024 (último CSV plano)
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/sri_activos_2024.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: "|"
+        sha256_esperado: "9cda964aa173a939c6923c664fccdc0665c6e94fce18279ac67c2a31f19dcdda"
+        anio: 2024
+  - familia_id: inscripciones
+    nombre: "Inscripciones al RUC, estadística (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/b7b22e05-84cc-4de0-8ec7-6b0537b0a1e2/SRI_RUC_DD.xlsx"
+    archivo_principal: inscripciones_2024
+    columna_temporal_principal: null
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: [CODIGO_OPERA_FAMILIA]
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: inscripciones_2024
+        # bytes: 339162; filas leídas: 4502; columnas: 6; fin de línea LF
+        # 2025 y 2026 solo se publican como .tar.gz; se propone 2024 (último CSV plano)
+        url: "https://www.sri.gob.ec/DocumentosAlfrescoPortlet/descargar/9cc2f57e-5fc7-4e69-baaf-0eba4bd91680/sri_inscripciones_2024.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: "|"
+        sha256_esperado: "1a10fbba2117b90d6c5b6a6a3e422a77b1da9d5877462a8f5eb147e7353a8568"
+        anio: 2024
+  - familia_id: cierres
+    nombre: "Cierres de RUC, estadística (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/b7b22e05-84cc-4de0-8ec7-6b0537b0a1e2/SRI_RUC_DD.xlsx"
+    archivo_principal: cierres_2024
+    columna_temporal_principal: null
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: [CODIGO_OPERA_FAMILIA]
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: cierres_2024
+        # bytes: 375885; filas leídas: 4959; columnas: 6; fin de línea LF
+        # 2025 y 2026 solo se publican como .tar.gz; se propone 2024 (último CSV plano)
+        url: "https://www.sri.gob.ec/DocumentosAlfrescoPortlet/descargar/030e0347-fce4-4a19-a5ba-f1756952dd5b/sri_cierres_2024.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: "|"
+        sha256_esperado: "a65c3670c96f0af84dd3426b50772f277726cfe8ef7bb793aa0fe394e33532b6"
+        anio: 2024
+  - familia_id: emisores_cel
+    nombre: "Contribuyentes emisores de comprobantes electrónicos (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/27433042-e227-4ffb-bf0e-250fa11a95cb/SRI_CEL_DD.xlsx"
+    archivo_principal: emisores_cel_2024
+    columna_temporal_principal: null
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: emisores_cel_2024
+        # bytes: 34854482; filas leídas: 152932; columnas: 8; BOM UTF-8: sí; fin de línea CRLF
+        # 2025 y 2026 solo se publican como .zip; se propone 2024 (último CSV plano)
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/EMISORES_CEL_2024.csv"
+        descarga: auto
+        codificacion: utf-8
+        separador: "\t"
+        sha256_esperado: "8925346c249385ed379a3eb2331f7b58827c15b80f508a9ded472c66d1397c8d"
+        anio: 2024
+  - familia_id: comprobantes_cel
+    nombre: "Comprobantes electrónicos emitidos (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/27433042-e227-4ffb-bf0e-250fa11a95cb/SRI_CEL_DD.xlsx"
+    archivo_principal: comprobantes_cel_2025
+    columna_temporal_principal: null
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: comprobantes_cel_2025
+        # bytes: 625559351; filas leídas: 1500000 (tope 1.500.000; archivo más largo); columnas: 9; fin de línea CRLF
+        # solo .zip; CSV extraído a mano a data/raw/comprobantes_cel/comprobantes_cel_2025.csv (Comprobantes_CEL_2025.csv dentro del ZIP)
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/COMPROBANTES_CEL_2025.zip"
+        descarga: manual
+        codificacion: utf-8
+        separador: "|"
+        sha256_esperado: "b9b7d79e64493eb91172aede20cf71ed516c58a7319938d63ecf34ef719c9408"
+        anio: 2025
+  - familia_id: facturacion_fisica
+    nombre: "Autorizaciones de facturación física (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/49176c9a-d738-49cb-aa00-d3d49f5e6ec6/SRI_autorizaciones_f%c3%adsicas.xlsx"
+    archivo_principal: facturacion_fisica_2025
+    columna_temporal_principal: null
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: facturacion_fisica_2025
+        # bytes: 5487546; filas leídas: 26519; columnas: 9; fin de línea CRLF
+        # solo .zip; CSV extraído a mano a data/raw/facturacion_fisica/facturacion_fisica_2025.csv (SRI_autorizaciones_fisicas_2025.csv dentro del ZIP)
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/FACTURACION_FISICA_2025.zip"
+        descarga: manual
+        codificacion: utf-8
+        separador: "|"
+        sha256_esperado: "a51e76ac5e7a0af81742d915ca2b1fcd942bc3b95c731ab0a6ca11fc91c388a7"
+        anio: 2025
+  - familia_id: autorizados_oficio
+    nombre: "Contribuyentes autorizados de oficio, comprobantes electrónicos (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/bfd55391-6198-4c28-97c3-3e66e6930508/SRI_CONTRI_AUTO_OFICIO_COMP_ELECT_DD.xlsx"
+    archivo_principal: autorizados_oficio_2025
+    columna_temporal_principal: null
+    # columna temporal FECHA_CERTIFICACION sin fijar: formato con hora no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: [NUMERO_RUC, RAZON_SOCIAL]
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: autorizados_oficio_2025
+        # bytes: 16329680; filas leídas: 250920; columnas: 3; fin de línea CRLF
+        # 256 filas con comas sin comillas en RAZON_SOCIAL: no tienen 3 campos; el lector debe decidir qué hacer, POR VERIFICAR (T01-17); bytes 0x80-0x9F presentes, tal vez cp1252
+        url: "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_CONTRI_AUTO_OFICIO_COMP_ELECT_2025.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ","
+        # formato_fecha omitido. FECHA_CERTIFICACION: DD/MM/AAAA HH:MM:SS (campo > 12 en día); patrón con hora no soportado, POR VERIFICAR (T01-17)
+        sha256_esperado: "380d3d541199abf2f7049c5d082e77c734fb8076824c4c1eb58bfa5ad8ceea15"
+        anio: 2025
+  - familia_id: agregadores_pago
+    nombre: "Agregadores de pago (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/9768dd21-ce8c-48eb-b94a-af86b5762e60/SRI_Agregadorespago_DD.xlsx"
+    archivo_principal: agregadores_pago
+    columna_temporal_principal: null
+    # columna temporal FECHA_DESDE sin fijar: formato de fecha ambiguo, POR VERIFICAR (T01-17)
+    columnas_excluidas: [NUMERO_DE_RUC, RAZON_SOCIAL]
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: agregadores_pago
+        # bytes: 619; filas leídas: 12; columnas: 4; fin de línea CRLF
+        url: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/c0bd362d-7cee-45d7-9d5f-b360ed112a0a/SRI_AGREGADORESPAGO.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        # formato_fecha omitido. FECHA_DESDE: valores 1/8/2022, 1/10/2022...; ningún campo > 12 en la primera posición, DD/MM frente a MM/DD sin desambiguar, POR VERIFICAR (T01-17)
+        sha256_esperado: "4153626dff748e8fb483596572d1067ad7dab6bc45dbc98b6cc8f44318e7d45e"
+        anio: null
+  - familia_id: mercados_en_linea
+    nombre: "Mercados en línea (SRI)"
+    origen: sri
+    excluida: false
+    motivo_exclusion: null
+    # licencia: texto de https://www.sri.gob.ec/datos-abiertos (sección «Clasificación y licenciamiento»); aplica al portal, no se nombra por dataset; una persona debe confirmarla
+    licencia: *licencia_sri
+    licencia_url: "https://www.sri.gob.ec/datos-abiertos"
+    fecha_verificacion: null
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/37d46ff0-29dc-402f-86b7-c78e84b1c4c1/SRI_Mercadosenlinea_DD.xlsx"
+    archivo_principal: mercados_en_linea
+    columna_temporal_principal: FECHA_DESDE
+    columnas_excluidas: [NUMERO_DE_RUC, RAZON_SOCIAL]
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: mercados_en_linea
+        # bytes: 1341; filas leídas: 24; columnas: 4; fin de línea CRLF
+        url: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/4fd0da0f-6873-4505-9461-9b4271b4cb23/SRI_MERCADOSENLINEA.csv"
+        descarga: auto
+        codificacion: latin-1
+        separador: ";"
+        formato_fecha:
+          FECHA_DESDE: DD/MM/AAAA
+        tolerancia_fallos_fecha: 0
+        sha256_esperado: "956a2a4c5920d4a5964f8a9012e2b6c88dbfea5bcc6eb735fe481c4e8710e20b"
+        anio: null
+  - familia_id: sercop_auctions
+    nombre: "SERCOP OCDS 2025, tabla auctions"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_auctions_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_auctions_2025
+        # bytes: 3078924; filas leídas: 13545; columnas: 6; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "5bacc043889dd9105de74f9467d9fad746f921cb919d9fb622d7973a539f14f5"
+        anio: 2025
+  - familia_id: sercop_auctions_stages
+    nombre: "SERCOP OCDS 2025, tabla auctions_stages"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_auctions_stages_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_auctions_stages_2025
+        # bytes: 3138981; filas leídas: 13545; columnas: 5; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "de9881a210e9d731f8eb48875a4371edb986ca5f52f58cdbee91e20266ad18f0"
+        anio: 2025
+  - familia_id: sercop_auctions_stages_bids
+    nombre: "SERCOP OCDS 2025, tabla auctions_stages_bids"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_auctions_stages_bids_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_auctions_stages_bids_2025
+        # bytes: 40013796; filas leídas: 112120; columnas: 9; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        columnas_decimales:
+          VALUE_AMOUNT: {decimal: ".", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "2aa937927bd5bb35693442180d22811923a7d2230707c41d9274f5c49193c9f3"
+        anio: 2025
+  - familia_id: sercop_auctions_stages_bids_tenderers
+    nombre: "SERCOP OCDS 2025, tabla auctions_stages_bids_tenderers"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_auctions_stages_bids_tenderers_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: [ID, NAME]
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_auctions_stages_bids_tenderers_2025
+        # bytes: 35883485; filas leídas: 112120; columnas: 7; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "5a77439f714421e0b1310d82afb1ceb586be104b793f27a93a2d0e3a4f92c255"
+        anio: 2025
+  - familia_id: sercop_auctions_stages_rounds
+    nombre: "SERCOP OCDS 2025, tabla auctions_stages_rounds"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_auctions_stages_rounds_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_auctions_stages_rounds_2025
+        # bytes: 4540059; filas leídas: 13545; columnas: 7; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "c57ae5388cff9bbd62428ee221a95bfe5841f78e67193404ba4a322f9a6147da"
+        anio: 2025
+  - familia_id: sercop_auctions_winningbids
+    nombre: "SERCOP OCDS 2025, tabla auctions_winningbids"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_auctions_winningbids_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_auctions_winningbids_2025
+        # bytes: 4026147; filas leídas: 13545; columnas: 8; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        columnas_decimales:
+          VALUE_AMOUNT: {decimal: ".", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "b856a0b201d270d4f12a23c73d5517c67fca25937f7d79b33cefea75614b2c63"
+        anio: 2025
+  - familia_id: sercop_auctions_winningbids_tenderers
+    nombre: "SERCOP OCDS 2025, tabla auctions_winningbids_tenderers"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_auctions_winningbids_tenderers_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: [ID, NAME]
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_auctions_winningbids_tenderers_2025
+        # bytes: 3517256; filas leídas: 13545; columnas: 6; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "978078b9f2abc757d27a05705604f7fd8d134ddaae599f9182db11aa09a27f5b"
+        anio: 2025
+  - familia_id: sercop_awards
+    nombre: "SERCOP OCDS 2025, tabla awards"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_awards_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_awards_2025
+        # bytes: 20380892; filas leídas: 109580; columnas: 15; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        columnas_decimales:
+          VALUE_AMOUNT: {decimal: ".", miles: null}
+          ENTEREDVALUE_AMOUNT: {decimal: ".", miles: null}
+          CORRECTEDVALUE_AMOUNT: {decimal: ".", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "54da4cd67dda05db4ff36c27e917a1d4becaf199423f66785d11d7efb3affd3e"
+        anio: 2025
+  - familia_id: sercop_awards_items
+    nombre: "SERCOP OCDS 2025, tabla awards_items"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_awards_items_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: [UNIT_ID, CLASSIFICATION_ID]
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_awards_items_2025
+        # bytes: 49024127; filas leídas: 173763; columnas: 18; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        columnas_decimales:
+          QUANTITY: {decimal: ".", miles: null}
+          UNIT_VALUE_AMOUNT: {decimal: ".", miles: null}
+          UNIT_ENTEREDVALUE_AMOUNT: {decimal: ".", miles: null}
+          UNIT_CORRECTEDVALUE_AMOUNT: {decimal: ".", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "8998211b333c72e234b30d820726fa874d1ac67971543421dff1db9a00df0d69"
+        anio: 2025
+  - familia_id: sercop_awards_items_additionalclassifications
+    nombre: "SERCOP OCDS 2025, tabla awards_items_additionalclassifications"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_awards_items_additionalclassifications_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_awards_items_additionalclassifications_2025
+        # bytes: 63166092; filas leídas: 172158; columnas: 8; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "9df9dd0a76ba65e92c63ac1c15692c2e7641ebd3cac55d0fd5310c28f54463cc"
+        anio: 2025
+  - familia_id: sercop_awards_items_valuebreakdown
+    nombre: "SERCOP OCDS 2025, tabla awards_items_valuebreakdown"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_awards_items_valuebreakdown_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_awards_items_valuebreakdown_2025
+        # bytes: 62299753; filas leídas: 352052; columnas: 8; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        columnas_decimales:
+          VALUE_AMOUNT: {decimal: ".", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "c79e84fe3a85068017d99210771e6dc51b50135003535b2ccef1d9126122b6b1"
+        anio: 2025
+  - familia_id: sercop_awards_suppliers
+    nombre: "SERCOP OCDS 2025, tabla awards_suppliers"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_awards_suppliers_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: [ID, NAME]
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_awards_suppliers_2025
+        # bytes: 20505047; filas leídas: 109580; columnas: 5; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "f23f7ef13dccf13cae0df5b51db7aef2c172d6c68c49fcad3532f265f704ef7e"
+        anio: 2025
+  - familia_id: sercop_bids_details
+    nombre: "SERCOP OCDS 2025, tabla bids_details"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_bids_details_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_bids_details_2025
+        # bytes: 327995; filas leídas: 1963; columnas: 5; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "e8095bae498afd313b37265d080369b1c889f147b64378d68c7d1ec124edc714"
+        anio: 2025
+  - familia_id: sercop_bids_details_tenderers
+    nombre: "SERCOP OCDS 2025, tabla bids_details_tenderers"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_bids_details_tenderers_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: [ID, NAME]
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_bids_details_tenderers_2025
+        # bytes: 380809; filas leídas: 1963; columnas: 5; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "680fe56aa6e60c420d2e668cd0eede3a64a52a0a79d466c9819822f2e6b75bca"
+        anio: 2025
+  - familia_id: sercop_bids_statistics
+    nombre: "SERCOP OCDS 2025, tabla bids_statistics"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_bids_statistics_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_bids_statistics_2025
+        # bytes: 1061533; filas leídas: 4069; columnas: 7; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "fda673844edc343b6c0c25669ebe4c9b74ee3432b5f8388546c1e0f04e9fbd98"
+        anio: 2025
+  - familia_id: sercop_contracts
+    nombre: "SERCOP OCDS 2025, tabla contracts"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_contracts_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_contracts_2025
+        # bytes: 19728151; filas leídas: 107539; columnas: 11; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        columnas_decimales:
+          VALUE_AMOUNT: {decimal: ".", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "093032ed8a2a28c01adac70ffc6a7a525c0e380517657faa1511586bc18a7e38"
+        anio: 2025
+  - familia_id: sercop_main
+    nombre: "SERCOP OCDS 2025, tabla main"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_main_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: [BUYER_ID, BUYER_NAME, TENDER_PROCURINGENTITY_ID, TENDER_PROCURINGENTITY_NAME]
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_main_2025
+        # bytes: 296114112; filas leídas: 111983; columnas: 1922; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        columnas_decimales:
+          PLANNING_BUDGET_AMOUNT_AMOUNT: {decimal: ".", miles: null}
+          TENDER_VALUE_AMOUNT: {decimal: ".", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "f0046d56bd0bec0d1a11c72f5255a624dd60e70ca6295e890f2bd4a4c2aefe65"
+        anio: 2025
+  - familia_id: sercop_parties
+    nombre: "SERCOP OCDS 2025, tabla parties"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_parties_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: [ID, NAME, ADDRESS_STREETADDRESS, IDENTIFIER_ID, IDENTIFIER_SCHEME, IDENTIFIER_LEGALNAME, CONTACTPOINT_NAME]
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_parties_2025
+        # bytes: 132251129; filas leídas: 338460; columnas: 15; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "e445d1989c472247218abc6721fc4ec0d0c0918429258f38b3a3c8ef074dce32"
+        anio: 2025
+  - familia_id: sercop_relatedprocesses
+    nombre: "SERCOP OCDS 2025, tabla relatedprocesses"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_relatedprocesses_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_relatedprocesses_2025
+        # bytes: 20633111; filas leídas: 83279; columnas: 7; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "6ab3252168b1b87d51b50849c3e1c6fe28103cf7a893c8f59350a74abed99ae1"
+        anio: 2025
+  - familia_id: sercop_tender_enquiries
+    nombre: "SERCOP OCDS 2025, tabla tender_enquiries"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_tender_enquiries_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: [AUTHOR_ID, AUTHOR_NAME]
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_tender_enquiries_2025
+        # bytes: 170680692; filas leídas: 222064; columnas: 10; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "85e65ac1c666b33558fa6067b65eaffee89862f7025777c7211bea5415b5a4e2"
+        anio: 2025
+  - familia_id: sercop_tender_items
+    nombre: "SERCOP OCDS 2025, tabla tender_items"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_tender_items_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: [UNIT_ID, CLASSIFICATION_ID]
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_tender_items_2025
+        # bytes: 29281341; filas leídas: 92686; columnas: 15; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        columnas_decimales:
+          QUANTITY: {decimal: ".", miles: null}
+          UNIT_VALUE_AMOUNT: {decimal: ".", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "bbb111c4c2f92f9ed62a3dafaf8ea634f827c7e4dece4528de61044222535023"
+        anio: 2025
+  - familia_id: sercop_tender_items_additionalclassifications
+    nombre: "SERCOP OCDS 2025, tabla tender_items_additionalclassifications"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_tender_items_additionalclassifications_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_tender_items_additionalclassifications_2025
+        # bytes: 36552575; filas leídas: 91628; columnas: 8; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "e12f7b0b15b442ca45ed6ca3b088a1d83fdeb5c6a03246ddece5c67f1dbf347e"
+        anio: 2025
+  - familia_id: sercop_tender_lots
+    nombre: "SERCOP OCDS 2025, tabla tender_lots"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_tender_lots_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: []
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_tender_lots_2025
+        # bytes: 4228456; filas leídas: 16968; columnas: 8; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        columnas_decimales:
+          VALUE_AMOUNT: {decimal: ".", miles: null}
+        tolerancia_fallos_decimal: 0.0
+        sha256_esperado: "d72d8fe49c187967aaae2aabc6b6d7dcd8d59e562f4c2d7e4249b66b23197571"
+        anio: 2025
+  - familia_id: sercop_tender_tenderers
+    nombre: "SERCOP OCDS 2025, tabla tender_tenderers"
+    origen: sercop
+    excluida: false
+    motivo_exclusion: null
+    # licencia leída en https://data.open-contracting.org/en/publication/110 ('Publisher's license'); url_diccionario null: no hay XLSX, solo el estándar OCDS; una persona debe confirmarla
+    licencia: "Creative Commons Attribution 3.0 Ecuador (CC BY 3.0 EC)"
+    licencia_url: "https://creativecommons.org/licenses/by/3.0/ec/"
+    fecha_verificacion: null
+    url_diccionario: null
+    archivo_principal: sercop_tender_tenderers_2025
+    columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
+    columnas_excluidas: [ID, NAME]
+    columnas_permitidas: []
+    columnas_codigo: []
+    tipos_forzados: {}
+    alias_columnas: {}
+    max_valores_unicos: 50  # POR DECIDIR: revisar en T01-17
+    archivos:
+      - archivo_id: sercop_tender_tenderers_2025
+        # bytes: 27004279; filas leídas: 143217; columnas: 5; fin de línea LF
+        url: "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+        descarga: manual
+        codificacion: utf-8
+        separador: ","
+        sha256_esperado: "069fd3a47508675d8d29ba0223e34550511844ff8741316434d0ca2420bb07e3"
+        anio: 2025
+  - familia_id: catastro_ruc_provincia
+    nombre: "Catastro RUC por provincia (SRI)"
+    origen: sri
+    excluida: true
+    motivo_exclusion: "Contiene número de RUC, razón social y nombre comercial de contribuyentes; excluida siempre por política del proyecto (datos.md)."
+    licencia: POR VERIFICAR  # no se evalúa, familia excluida
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/a425b664-828d-4ef4-a103-fe689237d25f/SRI_Diccionario_Catastro.xlsx"
+    # 24 ZIP provinciales listados en https://www.sri.gob.ec/datasets (SRI_RUC_<Provincia>.zip); no se descargan.
+  - familia_id: empresas_fantasmas
+    nombre: "Catastro de empresas fantasmas (SRI)"
+    origen: sri
+    excluida: true
+    motivo_exclusion: "Listado nominal de contribuyentes (RUC y razón social) con señalamiento de inexistencia; excluida siempre por política del proyecto (datos.md)."
+    licencia: POR VERIFICAR  # no se evalúa, familia excluida
+    url_diccionario: "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/3ba85ea0-69b3-48d6-b77d-e286966e4107/SRI_CATASTRO_EMPRESAS_FANTASMAS_DD.xlsx"
+    # CSV listado en la página del SRI (SRI_Catastro_Empresas_Fantasmas.csv); no se descarga.

@@ -11,6 +11,7 @@ from ia5.config import (
     FORMATOS_FECHA,
     ErrorConfig,
     cargar_sources,
+    cargar_yaml,
     familia,
     familias_admitidas,
     validar_sources,
@@ -110,6 +111,34 @@ def test_excluida_sin_archivos_valida(cfg):
     assert any("familias[0].archivos" in e for e in validar_sources(cfg))
 
 
+def test_umbrales_tipo_obligatorio(cfg):
+    del cfg["umbrales_tipo"]
+    assert any(e.startswith("sources.umbrales_tipo") for e in validar_sources(cfg))
+
+
+def test_umbrales_tipo_no_compartido():
+    f = cargar_sources(FIXTURE)
+    a, b = f["familias"][0], f["familias"][1]
+    assert a["umbrales_tipo"] == b["umbrales_tipo"] == f["umbrales_tipo"]
+    assert a["umbrales_tipo"] is not f["umbrales_tipo"] and a["umbrales_tipo"] is not b["umbrales_tipo"]
+    a["umbrales_tipo"]["max_unicos_discreto"] = 1
+    assert b["umbrales_tipo"]["max_unicos_discreto"] == 20 and f["umbrales_tipo"]["max_unicos_discreto"] == 20
+
+
+def test_excluida_con_licencia_valida_sigue_excluida(cfg):
+    cfg["familias"][2]["licencia"] = "FIXTURE licencia abierta"
+    assert validar_sources(cfg) == []
+    assert "catastro_ruc_provincia" not in _ids(cfg)
+
+
+def test_licencia_null_solo_en_excluida(cfg):
+    cfg["familias"][2]["licencia"] = None
+    assert validar_sources(cfg) == []
+    cfg["familias"][0]["licencia"] = None
+    assert [e for e in validar_sources(cfg) if "licencia" in e] == [
+        "familias[0].licencia: no puede ser null en una familia no excluida"]
+
+
 def test_cargar_sources_y_familia(tmp_path, cfg):
     f = cargar_sources(FIXTURE)
     demo = familia(f, "familia_demo")
@@ -134,13 +163,15 @@ def test_cli_validar_config(tmp_path, monkeypatch, capsys, cfg):
     shutil.copy(FIXTURE, ruta)
     assert main(["profile", "--validar-config"]) == 0
     salida = capsys.readouterr().out
-    assert "familia_pendiente" in salida  # motivo de quedar fuera del corpus
+    assert salida.count("fuera del corpus: familia_pendiente: licencia POR VERIFICAR") == 1
+    assert salida.count("fuera del corpus:") == 3  # pendiente y las dos excluidas
+    assert "1 familias admitidas" in salida
     cfg["familias"][0]["origen"] = "x"
     cfg["familias"][1]["origen"] = "y"
     ruta.write_text(yaml.safe_dump(cfg), encoding="utf-8")
     assert main(["profile", "--validar-config"]) == 1
     err = capsys.readouterr().err
-    assert "familias[0].origen" in err and "familias[1].origen" in err
+    assert err.count("familias[0].origen") == 1 and err.count("familias[1].origen") == 1
     ruta.unlink()
     assert main(["profile", "--validar-config"]) == 1
 
@@ -151,3 +182,10 @@ def test_cli_sin_subcomando_sale_1(capsys):
     assert main(["profile", "--resumen", "--familia", "x"]) == 1  # stub, no implementado
     main(["normalize", "--familia", "x", "--diagnostico"])
     main(["download", "--familia", "x", "--aceptar-cambio"])
+
+
+def test_sources_real_valido():
+    ruta = Path("configs/sources.yaml")
+    if not ruta.exists():
+        pytest.skip("configs/sources.yaml no existe")
+    assert validar_sources(cargar_yaml(ruta)) == []
