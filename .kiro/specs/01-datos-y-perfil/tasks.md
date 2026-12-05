@@ -36,7 +36,7 @@ Formato: `Cubre` lista requisitos de este spec y de la materia; `Toca` lista arc
   - Cubre: DAT-016, MAT-03 · Toca: `src/ia5/tipos.py`, `tests/test_tipos.py` · Verifica: `python -m pytest tests/test_tipos.py -q`
 - [ ] **T01-17** [HUMANO] Revisar por familia las columnas con `tipo_origen = heuristica`, `es_codigo`, las exclusiones y permisos, y la columna temporal principal. Fijar `max_valores_unicos`, `umbral_identificador` y los umbrales de tipo.
   - Cubre: DAT-005, DAT-006, DAT-016, DAT-017 · Toca: `configs/sources.yaml` · Verifica: `python -m ia5 profile --validar-config`
-- [ ] **T01-18** Perfil de verdad sobre el archivo completo, con serialización determinista. Incluye valores únicos acotados.
+- [x] **T01-18** Perfil de verdad sobre el archivo completo, con serialización determinista. Incluye valores únicos acotados.
   - Cubre: DAT-014, DAT-015, DAT-017, DAT-018, DAT-024 · Toca: `src/ia5/perfilado.py`, `tests/test_perfilado.py`, `tests/fixtures/FIXTURE_tabla_juguete.csv` · Verifica: `python -m pytest tests/test_perfilado.py -q`
 - [ ] **T01-19** [HUMANO] Confirmar en el diccionario oficial la unidad de cada columna con magnitud (USD, cilindrada y otras) y registrarla en `configs/units.yaml` con archivo, hoja y referencia. Dejar `no_documentada` si el diccionario no la dice.
   - Cubre: DAT-019 · Toca: `configs/units.yaml` · Verifica: `python -m ia5 profile --validar-config`
