@@ -1,0 +1,23 @@
+unidades:
+  - familia_id: vehiculos_nuevos
+    columna: AVALUO
+    unidad: USD
+    factor: 1
+    estado: confirmada
+    fuente:
+      archivo: FIXTURE_diccionario.xlsx
+      hoja: Diccionario
+      referencia: fila 7
+    verificado_por: FIXTURE
+    fecha: 2026-12-04
+  - familia_id: vehiculos_nuevos
+    columna: CILINDRAJE
+    unidad: null
+    factor: 1
+    estado: POR VERIFICAR
+    fuente:
+      archivo: FIXTURE_diccionario.xlsx
+      hoja: Diccionario
+      referencia: ""
+    verificado_por: null
+    fecha: null

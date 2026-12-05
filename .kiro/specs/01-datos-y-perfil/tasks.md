@@ -4,7 +4,7 @@ Formato: `Cubre` lista requisitos de este spec y de la materia; `Toca` lista arc
 
 - [x] **T01-01** Andamiaje del paquete: `pyproject.toml` mínimo, `src/ia5/__init__.py`, `__main__.py`, `cli.py` con los 15 subcomandos como stubs que dicen «no implementado», `tests/`, `.gitignore`, `.env.example`.
   - Cubre: MAT-11, DAT-023 · Toca: `pyproject.toml`, `src/ia5/{__init__,__main__,cli}.py`, `tests/test_cli.py`, `.gitignore`, `.env.example` · Verifica: `python -m ia5 --help` y `python -m pytest tests/test_cli.py -q`
-- [ ] **T01-02** Carga de configuración y semilla global (`SEMILLA = 42`).
+- [x] **T01-02** Carga de configuración y semilla global (`SEMILLA = 42`).
   - Cubre: DAT-024, REP-003 · Toca: `src/ia5/config.py`, `src/ia5/azar.py`, `tests/test_config.py` · Verifica: `python -m pytest tests/test_config.py -q`
 - [ ] **T01-03** [HUMANO] Completar `configs/sources.yaml` con las familias del SRI: URL, archivo principal, diccionario XLSX, licencia, codificación, separador, columna temporal principal. Marcar como excluidas el catastro RUC y las empresas fantasmas.
   - Cubre: DAT-001, DAT-002, DAT-003, DAT-004, DAT-022 · Toca: `configs/sources.yaml` · Verifica: `python -m ia5 profile --validar-config`
@@ -40,7 +40,7 @@ Formato: `Cubre` lista requisitos de este spec y de la materia; `Toca` lista arc
   - Cubre: DAT-014, DAT-015, DAT-017, DAT-018, DAT-024 · Toca: `src/ia5/perfilado.py`, `tests/test_perfilado.py`, `tests/fixtures/FIXTURE_tabla_juguete.csv` · Verifica: `python -m pytest tests/test_perfilado.py -q`
 - [ ] **T01-19** [HUMANO] Confirmar en el diccionario oficial la unidad de cada columna con magnitud (USD, cilindrada y otras) y registrarla en `configs/units.yaml` con archivo, hoja y referencia. Dejar `no_documentada` si el diccionario no la dice.
   - Cubre: DAT-019 · Toca: `configs/units.yaml` · Verifica: `python -m ia5 profile --validar-config`
-- [ ] **T01-20** Cargador de unidades y validación de estados.
+- [x] **T01-20** Cargador de unidades y validación de estados.
   - Cubre: DAT-019 · Toca: `src/ia5/config.py`, `tests/test_units.py` · Verifica: `python -m pytest tests/test_units.py -q`
 - [ ] **T01-21** Muestra de 20 filas con semilla 42.
   - Cubre: DAT-020 · Toca: `src/ia5/muestreo.py`, `tests/test_muestreo.py` · Verifica: `python -m pytest tests/test_muestreo.py -q`
