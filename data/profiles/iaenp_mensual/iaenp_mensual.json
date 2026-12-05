@@ -1,0 +1,262 @@
+{
+  "archivo_id": "iaenp_mensual",
+  "codificacion": "latin-1",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 0.085714,
+      "clave": "ANO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 24,
+      "nombre_original": "año",
+      "numerico": {
+        "cuantiles": {
+          "p05": 2004.0,
+          "p25": 2008.0,
+          "p50": 2014.0,
+          "p75": 2020.0,
+          "p95": 2025.0
+        },
+        "desv": 6.749956,
+        "max": 2026,
+        "media": 2014.171429,
+        "mediana": 2014.0,
+        "min": 2003
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.042857,
+      "clave": "MES",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 12,
+      "nombre_original": "mes",
+      "numerico": {
+        "cuantiles": {
+          "p05": 1.0,
+          "p25": 3.0,
+          "p50": 6.0,
+          "p75": 9.0,
+          "p95": 12.0
+        },
+        "desv": 3.468799,
+        "max": 12,
+        "media": 6.442857,
+        "mediana": 6.0,
+        "min": 1
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.978571,
+      "clave": "INDICE_MANUFACTURAS_MENSUAL",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 274,
+      "nombre_original": "Indice manufacturas mensual",
+      "numerico": {
+        "cuantiles": {
+          "p05": 106.5435,
+          "p25": 169.9,
+          "p50": 216.88,
+          "p75": 223.1975,
+          "p95": 229.0915
+        },
+        "desv": 41.05538,
+        "max": 231.18,
+        "media": 194.211964,
+        "mediana": 216.88,
+        "min": 98.25
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.964286,
+      "clave": "INDICE_COMERCIO_MENSUAL",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 270,
+      "nombre_original": "Indice comercio mensual",
+      "numerico": {
+        "cuantiles": {
+          "p05": 105.32,
+          "p25": 131.63,
+          "p50": 145.6,
+          "p75": 149.9375,
+          "p95": 153.372
+        },
+        "desv": 15.199793,
+        "max": 157.45,
+        "media": 139.192429,
+        "mediana": 145.6,
+        "min": 98.06
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.935714,
+      "clave": "INDICE_CONSTRUCCION_MENSUAL",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 262,
+      "nombre_original": "Indice construccion mensual",
+      "numerico": {
+        "cuantiles": {
+          "p05": 97.837,
+          "p25": 107.37,
+          "p50": 112.305,
+          "p75": 114.7625,
+          "p95": 119.404
+        },
+        "desv": 6.345672,
+        "max": 120.99,
+        "media": 110.608893,
+        "mediana": 112.305,
+        "min": 94.16
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.967857,
+      "clave": "INDICE_SERVICIOS_MENSUAL",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 271,
+      "nombre_original": "Indice servicios mensual",
+      "numerico": {
+        "cuantiles": {
+          "p05": 106.9865,
+          "p25": 135.0425,
+          "p50": 144.835,
+          "p75": 147.4975,
+          "p95": 155.0235
+        },
+        "desv": 13.841205,
+        "max": 158.07,
+        "media": 139.513821,
+        "mediana": 144.835,
+        "min": 100.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.939286,
+      "clave": "INDICE_DE_ACTIVIDAD_EMPRESARIAL_NO_PETROLERA_TOTAL_MENSUAL",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 263,
+      "nombre_original": "Indice de Actividad Empresarial No Petrolera Total mensual",
+      "numerico": {
+        "cuantiles": {
+          "p05": 103.951,
+          "p25": 133.84,
+          "p50": 149.885,
+          "p75": 152.8325,
+          "p95": 155.7805
+        },
+        "desv": 16.704102,
+        "max": 157.98,
+        "media": 141.273536,
+        "mediana": 149.885,
+        "min": 98.59
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "iaenp_mensual",
+  "n_columnas": 7,
+  "n_filas": 280,
+  "normalizacion": {
+    "alias_aplicados": {
+      "ANO": "año",
+      "INDICE_COMERCIO_MENSUAL": "Indice comercio mensual",
+      "INDICE_CONSTRUCCION_MENSUAL": "Indice construccion mensual",
+      "INDICE_DE_ACTIVIDAD_EMPRESARIAL_NO_PETROLERA_TOTAL_MENSUAL": "Indice de Actividad Empresarial No Petrolera Total mensual",
+      "INDICE_MANUFACTURAS_MENSUAL": "Indice manufacturas mensual",
+      "INDICE_SERVICIOS_MENSUAL": "Indice servicios mensual",
+      "MES": "mes"
+    },
+    "decimales": {
+      "INDICE_COMERCIO_MENSUAL": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "INDICE_CONSTRUCCION_MENSUAL": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "INDICE_DE_ACTIVIDAD_EMPRESARIAL_NO_PETROLERA_TOTAL_MENSUAL": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "INDICE_MANUFACTURAS_MENSUAL": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "INDICE_SERVICIOS_MENSUAL": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      }
+    },
+    "fechas": {}
+  },
+  "separador": ";",
+  "sha256_origen": "56fb6b6a803b3bdc6079951f761958be7478bded3fedfe705044d74eb67f11aa"
+}

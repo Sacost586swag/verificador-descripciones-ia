@@ -1,0 +1,719 @@
+{
+  "archivo_id": "ventas_compras_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 2.1e-05,
+      "clave": "ANO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1,
+      "nombre_original": "AÑO",
+      "numerico": {
+        "cuantiles": {
+          "p05": 2025.0,
+          "p25": 2025.0,
+          "p50": 2025.0,
+          "p75": 2025.0,
+          "p95": 2025.0
+        },
+        "desv": 0.0,
+        "max": 2025,
+        "media": 2025.0,
+        "mediana": 2025.0,
+        "min": 2025
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.000251,
+      "clave": "MES",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 12,
+      "nombre_original": "MES",
+      "numerico": {
+        "cuantiles": {
+          "p05": 1.0,
+          "p25": 4.0,
+          "p50": 6.0,
+          "p75": 9.0,
+          "p95": 12.0
+        },
+        "desv": 3.449948,
+        "max": 12,
+        "media": 6.500063,
+        "mediana": 6.0,
+        "min": 1
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.000524,
+      "clave": "CODIGO_SECTOR_N1",
+      "es_codigo": true,
+      "fecha": null,
+      "n_nulos": 96,
+      "n_unicos": 25,
+      "nombre_original": "CODIGO_SECTOR_N1",
+      "numerico": null,
+      "pct_nulos": 0.200904,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "config",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 2664,
+          "valor": "G"
+        },
+        {
+          "frecuencia": 2652,
+          "valor": "M"
+        },
+        {
+          "frecuencia": 2652,
+          "valor": "O"
+        },
+        {
+          "frecuencia": 2651,
+          "valor": "A"
+        },
+        {
+          "frecuencia": 2650,
+          "valor": "F"
+        },
+        {
+          "frecuencia": 2650,
+          "valor": "S"
+        },
+        {
+          "frecuencia": 2646,
+          "valor": "H"
+        },
+        {
+          "frecuencia": 2643,
+          "valor": "C"
+        },
+        {
+          "frecuencia": 2636,
+          "valor": "I"
+        },
+        {
+          "frecuencia": 2610,
+          "valor": "L"
+        },
+        {
+          "frecuencia": 2594,
+          "valor": "N"
+        },
+        {
+          "frecuencia": 2542,
+          "valor": "Q"
+        },
+        {
+          "frecuencia": 2465,
+          "valor": "J"
+        },
+        {
+          "frecuencia": 2437,
+          "valor": "R"
+        },
+        {
+          "frecuencia": 2331,
+          "valor": "P"
+        },
+        {
+          "frecuencia": 2177,
+          "valor": "E"
+        },
+        {
+          "frecuencia": 1536,
+          "valor": "K"
+        },
+        {
+          "frecuencia": 1468,
+          "valor": "B"
+        },
+        {
+          "frecuencia": 1142,
+          "valor": "D"
+        },
+        {
+          "frecuencia": 934,
+          "valor": "T"
+        },
+        {
+          "frecuencia": 508,
+          "valor": "W"
+        },
+        {
+          "frecuencia": 476,
+          "valor": "X"
+        },
+        {
+          "frecuencia": 399,
+          "valor": "V"
+        },
+        {
+          "frecuencia": 213,
+          "valor": "U"
+        },
+        {
+          "frecuencia": 12,
+          "valor": "9"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.000502,
+      "clave": "PROVINCIA",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 24,
+      "nombre_original": "PROVINCIA",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 5570,
+          "valor": "GUAYAS"
+        },
+        {
+          "frecuencia": 4759,
+          "valor": "MANABI"
+        },
+        {
+          "frecuencia": 3325,
+          "valor": "LOJA"
+        },
+        {
+          "frecuencia": 3066,
+          "valor": "AZUAY"
+        },
+        {
+          "frecuencia": 3040,
+          "valor": "EL ORO"
+        },
+        {
+          "frecuencia": 2808,
+          "valor": "LOS RIOS"
+        },
+        {
+          "frecuencia": 2328,
+          "valor": "MORONA SANTIAGO"
+        },
+        {
+          "frecuencia": 2103,
+          "valor": "CHIMBORAZO"
+        },
+        {
+          "frecuencia": 2090,
+          "valor": "TUNGURAHUA"
+        },
+        {
+          "frecuencia": 1952,
+          "valor": "PICHINCHA"
+        },
+        {
+          "frecuencia": 1828,
+          "valor": "ZAMORA CHINCHIPE"
+        },
+        {
+          "frecuencia": 1644,
+          "valor": "COTOPAXI"
+        },
+        {
+          "frecuencia": 1524,
+          "valor": "ESMERALDAS"
+        },
+        {
+          "frecuencia": 1502,
+          "valor": "CAÑAR"
+        },
+        {
+          "frecuencia": 1489,
+          "valor": "BOLIVAR"
+        },
+        {
+          "frecuencia": 1435,
+          "valor": "SUCUMBIOS"
+        },
+        {
+          "frecuencia": 1380,
+          "valor": "IMBABURA"
+        },
+        {
+          "frecuencia": 1260,
+          "valor": "CARCHI"
+        },
+        {
+          "frecuencia": 1126,
+          "valor": "NAPO"
+        },
+        {
+          "frecuencia": 850,
+          "valor": "ORELLANA"
+        },
+        {
+          "frecuencia": 770,
+          "valor": "PASTAZA"
+        },
+        {
+          "frecuencia": 742,
+          "valor": "SANTA ELENA"
+        },
+        {
+          "frecuencia": 678,
+          "valor": "GALAPAGOS"
+        },
+        {
+          "frecuencia": 515,
+          "valor": "SANTO DOMINGO DE LOS TSACHILAS"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.004583,
+      "clave": "CANTON",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 219,
+      "nombre_original": "CANTON",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 27,
+        "long_media": 8.919576,
+        "long_min": 3
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.848841,
+      "clave": "VENTAS_NETAS_TARIFA_GRAVADA",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 40561,
+      "nombre_original": "VENTAS_NETAS_TARIFA_GRAVADA",
+      "numerico": {
+        "cuantiles": {
+          "p05": 0.0,
+          "p25": 1851.015,
+          "p50": 19883.48,
+          "p75": 162954.525,
+          "p95": 2890699.363
+        },
+        "desv": 49896551.664667,
+        "max": 3161966566.02,
+        "media": 2801856.904751,
+        "mediana": 19883.48,
+        "min": 0.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.783986,
+      "clave": "VENTAS_NETAS_TARIFA_0",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 37462,
+      "nombre_original": "VENTAS_NETAS_TARIFA_0",
+      "numerico": {
+        "cuantiles": {
+          "p05": 0.0,
+          "p25": 993.0,
+          "p50": 18818.895,
+          "p75": 190590.825,
+          "p95": 5135092.803
+        },
+        "desv": 18630527.932052,
+        "max": 1069480878.43,
+        "media": 1979935.290964,
+        "mediana": 18818.895,
+        "min": 0.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.020216,
+      "clave": "VENTAS_NETAS_TARIFA_VARIABLE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 966,
+      "nombre_original": "VENTAS_NETAS_TARIFA_VARIABLE",
+      "numerico": {
+        "cuantiles": {
+          "p05": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p95": 0.0
+        },
+        "desv": 94840.928686,
+        "max": 11006539.72,
+        "media": 1785.840551,
+        "mediana": 0.0,
+        "min": 0.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.184643,
+      "clave": "VENTAS_NETAS_TARIFA_5",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 8823,
+      "nombre_original": "VENTAS_NETAS_TARIFA_5",
+      "numerico": {
+        "cuantiles": {
+          "p05": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p95": 81737.9815
+        },
+        "desv": 1179856.250314,
+        "max": 56546542.42,
+        "media": 71437.478539,
+        "mediana": 0.0,
+        "min": 0.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.097187,
+      "clave": "EXPORTACIONES",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 4644,
+      "nombre_original": "EXPORTACIONES",
+      "numerico": {
+        "cuantiles": {
+          "p05": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p95": 154856.845
+        },
+        "desv": 13321290.369645,
+        "max": 687103471.24,
+        "media": 784443.231916,
+        "mediana": 0.0,
+        "min": 0.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.953436,
+      "clave": "COMPRAS_NETAS_TARIFA_GRAVADA",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 45559,
+      "nombre_original": "COMPRAS_NETAS_TARIFA_GRAVADA",
+      "numerico": {
+        "cuantiles": {
+          "p05": 62.735,
+          "p25": 4969.285,
+          "p50": 40369.655,
+          "p75": 261619.4725,
+          "p95": 3657838.2355
+        },
+        "desv": 30567238.477804,
+        "max": 1844994627.68,
+        "media": 2184249.880088,
+        "mediana": 40369.655,
+        "min": 0.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.883392,
+      "clave": "COMPRAS_NETAS_TARIFA_0",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 42212,
+      "nombre_original": "COMPRAS_NETAS_TARIFA_0",
+      "numerico": {
+        "cuantiles": {
+          "p05": 0.0,
+          "p25": 917.185,
+          "p50": 12534.925,
+          "p75": 116443.99,
+          "p95": 3395064.4425
+        },
+        "desv": 25884437.437402,
+        "max": 4343893120.46,
+        "media": 1669049.04916,
+        "mediana": 12534.925,
+        "min": 0.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.226394,
+      "clave": "IMPORTACIONES",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 10818,
+      "nombre_original": "IMPORTACIONES",
+      "numerico": {
+        "cuantiles": {
+          "p05": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p95": 126501.5175
+        },
+        "desv": 13532323.809449,
+        "max": 743120843.36,
+        "media": 583712.871308,
+        "mediana": 0.0,
+        "min": 0.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.496589,
+      "clave": "COMPRAS_RISE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 23729,
+      "nombre_original": "COMPRAS_RISE",
+      "numerico": {
+        "cuantiles": {
+          "p05": 0.0,
+          "p25": 0.0,
+          "p50": 416.925,
+          "p75": 9038.305,
+          "p95": 168705.916
+        },
+        "desv": 684978.744026,
+        "max": 103108280.37,
+        "media": 59980.009897,
+        "mediana": 416.925,
+        "min": 0.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.92328,
+      "clave": "TOTAL_VENTAS",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 44118,
+      "nombre_original": "TOTAL_VENTAS",
+      "numerico": {
+        "cuantiles": {
+          "p05": 30.025,
+          "p25": 8257.905,
+          "p50": 68038.49,
+          "p75": 477483.375,
+          "p95": 9464131.9375
+        },
+        "desv": 77449070.456697,
+        "max": 4467568472.7,
+        "media": 5566235.411548,
+        "mediana": 68038.49,
+        "min": 0.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.96141,
+      "clave": "TOTAL_COMPRAS",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 45940,
+      "nombre_original": "TOTAL_COMPRAS",
+      "numerico": {
+        "cuantiles": {
+          "p05": 120.0,
+          "p25": 8466.5775,
+          "p50": 69338.925,
+          "p75": 458188.0925,
+          "p95": 7970748.3425
+        },
+        "desv": 62436624.635698,
+        "max": 4347116096.09,
+        "media": 4547696.760675,
+        "mediana": 69338.925,
+        "min": 0.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "ventas_compras",
+  "n_columnas": 16,
+  "n_filas": 47784,
+  "normalizacion": {
+    "alias_aplicados": {
+      "ANO": "AÑO"
+    },
+    "decimales": {
+      "COMPRAS_NETAS_TARIFA_0": {
+        "decimal": ",",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "COMPRAS_NETAS_TARIFA_GRAVADA": {
+        "decimal": ",",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "COMPRAS_RISE": {
+        "decimal": ",",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "EXPORTACIONES": {
+        "decimal": ",",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "IMPORTACIONES": {
+        "decimal": ",",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "TOTAL_COMPRAS": {
+        "decimal": ",",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "TOTAL_VENTAS": {
+        "decimal": ",",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "VENTAS_NETAS_TARIFA_0": {
+        "decimal": ",",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "VENTAS_NETAS_TARIFA_5": {
+        "decimal": ",",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "VENTAS_NETAS_TARIFA_GRAVADA": {
+        "decimal": ",",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "VENTAS_NETAS_TARIFA_VARIABLE": {
+        "decimal": ",",
+        "miles": null,
+        "n_fallos": 0
+      }
+    },
+    "fechas": {}
+  },
+  "separador": ",",
+  "sha256_origen": "bc4cf153ffe2372e09dac417ecb7746be2f7773d78f1e5463fdec39b59498c7f"
+}

@@ -1,0 +1,337 @@
+{
+  "archivo_id": "sercop_parties_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 1.8e-05,
+      "clave": "ROLES",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 6,
+      "nombre_original": "roles",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 118421,
+          "valor": "tenderer"
+        },
+        {
+          "frecuencia": 109807,
+          "valor": "buyer,procuringEntity"
+        },
+        {
+          "frecuencia": 83288,
+          "valor": "supplier"
+        },
+        {
+          "frecuencia": 23587,
+          "valor": "tenderer,supplier"
+        },
+        {
+          "frecuencia": 2148,
+          "valor": "buyer"
+        },
+        {
+          "frecuencia": 1209,
+          "valor": "supplier,tenderer"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 7.3e-05,
+      "clave": "ADDRESS_REGION",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 9489,
+      "n_unicos": 24,
+      "nombre_original": "address_region",
+      "numerico": null,
+      "pct_nulos": 2.803581,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 137578,
+          "valor": "PICHINCHA"
+        },
+        {
+          "frecuencia": 36062,
+          "valor": "AZUAY"
+        },
+        {
+          "frecuencia": 34881,
+          "valor": "GUAYAS"
+        },
+        {
+          "frecuencia": 14696,
+          "valor": "TUNGURAHUA"
+        },
+        {
+          "frecuencia": 11123,
+          "valor": "MANABI"
+        },
+        {
+          "frecuencia": 10765,
+          "valor": "LOJA"
+        },
+        {
+          "frecuencia": 8953,
+          "valor": "CHIMBORAZO"
+        },
+        {
+          "frecuencia": 8733,
+          "valor": "IMBABURA"
+        },
+        {
+          "frecuencia": 7651,
+          "valor": "EL ORO"
+        },
+        {
+          "frecuencia": 7633,
+          "valor": "COTOPAXI"
+        },
+        {
+          "frecuencia": 6194,
+          "valor": "CAÑAR"
+        },
+        {
+          "frecuencia": 5672,
+          "valor": "MORONA SANTIAGO"
+        },
+        {
+          "frecuencia": 5324,
+          "valor": "LOS RIOS"
+        },
+        {
+          "frecuencia": 5147,
+          "valor": "PASTAZA"
+        },
+        {
+          "frecuencia": 4399,
+          "valor": "SUCUMBIOS"
+        },
+        {
+          "frecuencia": 4253,
+          "valor": "ORELLANA"
+        },
+        {
+          "frecuencia": 4191,
+          "valor": "NAPO"
+        },
+        {
+          "frecuencia": 3826,
+          "valor": "CARCHI"
+        },
+        {
+          "frecuencia": 3787,
+          "valor": "ZAMORA CHINCHIPE"
+        },
+        {
+          "frecuencia": 3290,
+          "valor": "ESMERALDAS"
+        },
+        {
+          "frecuencia": 2722,
+          "valor": "BOLIVAR"
+        },
+        {
+          "frecuencia": 1360,
+          "valor": "SANTA ELENA"
+        },
+        {
+          "frecuencia": 636,
+          "valor": "GALAPAGOS"
+        },
+        {
+          "frecuencia": 95,
+          "valor": "SANTO DOMINGO DE LOS TSACHILAS"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.000666,
+      "clave": "ADDRESS_LOCALITY",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 9489,
+      "n_unicos": 219,
+      "nombre_original": "address_locality",
+      "numerico": null,
+      "pct_nulos": 2.803581,
+      "texto": {
+        "long_max": 32,
+        "long_media": 6.804527,
+        "long_min": 3
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 9e-06,
+      "clave": "ADDRESS_COUNTRYNAME",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 98,
+      "n_unicos": 3,
+      "nombre_original": "address_countryName",
+      "numerico": null,
+      "pct_nulos": 0.028955,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 338358,
+          "valor": "ECUADOR"
+        },
+        {
+          "frecuencia": 2,
+          "valor": "COLOMBIA"
+        },
+        {
+          "frecuencia": 2,
+          "valor": "ESPAÑA"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.33086,
+      "clave": "MAIN_OCID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 111983,
+      "nombre_original": "main_ocid",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 68,
+        "long_media": 36.539464,
+        "long_min": 20
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.33086,
+      "clave": "MAIN_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 111983,
+      "nombre_original": "main_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 94,
+        "long_media": 62.539464,
+        "long_min": 46
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.019407,
+      "clave": "ADDRESS_POSTALCODE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 222059,
+      "n_unicos": 2259,
+      "nombre_original": "address_postalCode",
+      "numerico": null,
+      "pct_nulos": 65.608639,
+      "texto": {
+        "long_max": 20,
+        "long_media": 5.821857,
+        "long_min": 1
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [
+    {
+      "motivo": "lista",
+      "nombre_original": "id"
+    },
+    {
+      "motivo": "lista",
+      "nombre_original": "name"
+    },
+    {
+      "motivo": "lista",
+      "nombre_original": "address_streetAddress"
+    },
+    {
+      "motivo": "lista",
+      "nombre_original": "identifier_id"
+    },
+    {
+      "motivo": "lista",
+      "nombre_original": "identifier_scheme"
+    },
+    {
+      "motivo": "lista",
+      "nombre_original": "identifier_legalName"
+    },
+    {
+      "motivo": "lista",
+      "nombre_original": "contactPoint_name"
+    },
+    {
+      "motivo": "lista",
+      "nombre_original": "contactPoint_url"
+    }
+  ],
+  "familia_id": "sercop_parties",
+  "n_columnas": 7,
+  "n_filas": 338460,
+  "normalizacion": {
+    "alias_aplicados": {
+      "ADDRESS_COUNTRYNAME": "address_countryName",
+      "ADDRESS_LOCALITY": "address_locality",
+      "ADDRESS_POSTALCODE": "address_postalCode",
+      "ADDRESS_REGION": "address_region",
+      "ADDRESS_STREETADDRESS": "address_streetAddress",
+      "CONTACTPOINT_NAME": "contactPoint_name",
+      "CONTACTPOINT_URL": "contactPoint_url",
+      "ID": "id",
+      "IDENTIFIER_ID": "identifier_id",
+      "IDENTIFIER_LEGALNAME": "identifier_legalName",
+      "IDENTIFIER_SCHEME": "identifier_scheme",
+      "MAIN_ID": "main_id",
+      "MAIN_OCID": "main_ocid",
+      "NAME": "name",
+      "ROLES": "roles"
+    },
+    "decimales": {},
+    "fechas": {}
+  },
+  "separador": ",",
+  "sha256_origen": "e445d1989c472247218abc6721fc4ec0d0c0918429258f38b3a3c8ef074dce32"
+}

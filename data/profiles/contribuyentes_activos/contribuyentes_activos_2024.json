@@ -1,0 +1,647 @@
+{
+  "archivo_id": "contribuyentes_activos_2024",
+  "codificacion": "latin-1",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 3e-06,
+      "clave": "DFC_ANIO_PK",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1,
+      "nombre_original": "DFC_ANIO_PK",
+      "numerico": {
+        "cuantiles": {
+          "p05": 2024.0,
+          "p25": 2024.0,
+          "p50": 2024.0,
+          "p75": 2024.0,
+          "p95": 2024.0
+        },
+        "desv": 0.0,
+        "max": 2024,
+        "media": 2024.0,
+        "mediana": 2024.0,
+        "min": 2024
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 2.8e-05,
+      "clave": "DFC_DESCRIPCION_MES",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 11,
+      "nombre_original": "DFC_DESCRIPCION_MES",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 36568,
+          "valor": "12 Diciembre"
+        },
+        {
+          "frecuencia": 36450,
+          "valor": "10 Octubre"
+        },
+        {
+          "frecuencia": 36382,
+          "valor": "09 Septiembre"
+        },
+        {
+          "frecuencia": 36324,
+          "valor": "08 Agosto"
+        },
+        {
+          "frecuencia": 36311,
+          "valor": "07 Julio"
+        },
+        {
+          "frecuencia": 36202,
+          "valor": "02 Febrero"
+        },
+        {
+          "frecuencia": 36179,
+          "valor": "06 Junio"
+        },
+        {
+          "frecuencia": 36089,
+          "valor": "01 Enero"
+        },
+        {
+          "frecuencia": 36084,
+          "valor": "05 Mayo"
+        },
+        {
+          "frecuencia": 36082,
+          "valor": "04 Abril"
+        },
+        {
+          "frecuencia": 36011,
+          "valor": "03 Marzo"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 6.5e-05,
+      "clave": "CODIGO_OPERA_FAMILIA",
+      "es_codigo": true,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 26,
+      "nombre_original": "CODIGO_OPERA_FAMILIA",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "config",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 33714,
+          "valor": "S"
+        },
+        {
+          "frecuencia": 32015,
+          "valor": "A"
+        },
+        {
+          "frecuencia": 28236,
+          "valor": "H"
+        },
+        {
+          "frecuencia": 27166,
+          "valor": "C"
+        },
+        {
+          "frecuencia": 25740,
+          "valor": "G"
+        },
+        {
+          "frecuencia": 24358,
+          "valor": "N"
+        },
+        {
+          "frecuencia": 22949,
+          "valor": "F"
+        },
+        {
+          "frecuencia": 22414,
+          "valor": "I"
+        },
+        {
+          "frecuencia": 21367,
+          "valor": "M"
+        },
+        {
+          "frecuencia": 21339,
+          "valor": "Q"
+        },
+        {
+          "frecuencia": 18433,
+          "valor": "O"
+        },
+        {
+          "frecuencia": 18219,
+          "valor": "R"
+        },
+        {
+          "frecuencia": 16671,
+          "valor": "L"
+        },
+        {
+          "frecuencia": 16503,
+          "valor": "P"
+        },
+        {
+          "frecuencia": 13870,
+          "valor": "J"
+        },
+        {
+          "frecuencia": 12896,
+          "valor": "E"
+        },
+        {
+          "frecuencia": 9167,
+          "valor": "K"
+        },
+        {
+          "frecuencia": 8047,
+          "valor": "B"
+        },
+        {
+          "frecuencia": 6299,
+          "valor": "T"
+        },
+        {
+          "frecuencia": 5362,
+          "valor": "D"
+        },
+        {
+          "frecuencia": 4843,
+          "valor": "X"
+        },
+        {
+          "frecuencia": 4290,
+          "valor": "W"
+        },
+        {
+          "frecuencia": 3635,
+          "valor": "V"
+        },
+        {
+          "frecuencia": 1028,
+          "valor": "U"
+        },
+        {
+          "frecuencia": 77,
+          "valor": "9"
+        },
+        {
+          "frecuencia": 44,
+          "valor": "NO TIENE"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 6.3e-05,
+      "clave": "DESCRIPCION_FAMILIA",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 44,
+      "n_unicos": 25,
+      "nombre_original": "DESCRIPCION_FAMILIA",
+      "numerico": null,
+      "pct_nulos": 0.011036,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 33714,
+          "valor": "OTRAS ACTIVIDADES DE SERVICIOS."
+        },
+        {
+          "frecuencia": 32015,
+          "valor": "AGRICULTURA, GANADERÍA,  SILVICULTURA Y PESCA."
+        },
+        {
+          "frecuencia": 28236,
+          "valor": "TRANSPORTE Y ALMACENAMIENTO."
+        },
+        {
+          "frecuencia": 27166,
+          "valor": "INDUSTRIAS MANUFACTURERAS."
+        },
+        {
+          "frecuencia": 25740,
+          "valor": "COMERCIO AL POR MAYOR Y AL POR MENOR; REPARACIÓN DE VEHÍCULOS AUTOMOTORES Y MOTOCICLETAS."
+        },
+        {
+          "frecuencia": 24358,
+          "valor": "ACTIVIDADES DE SERVICIOS ADMINISTRATIVOS Y DE APOYO."
+        },
+        {
+          "frecuencia": 22949,
+          "valor": "CONSTRUCCIÓN."
+        },
+        {
+          "frecuencia": 22414,
+          "valor": "ACTIVIDADES DE ALOJAMIENTO Y DE SERVICIO DE COMIDAS."
+        },
+        {
+          "frecuencia": 21367,
+          "valor": "ACTIVIDADES PROFESIONALES, CIENTÍFICAS Y TÉCNICAS."
+        },
+        {
+          "frecuencia": 21339,
+          "valor": "ACTIVIDADES DE ATENCIÓN DE LA SALUD HUMANA Y DE ASISTENCIA SOCIAL."
+        },
+        {
+          "frecuencia": 18433,
+          "valor": "ADMINISTRACIÓN PÚBLICA Y DEFENSA; PLANES DE SEGURIDAD SOCIAL DE AFILIACIÓN OBLIGATORIA."
+        },
+        {
+          "frecuencia": 18219,
+          "valor": "ARTES, ENTRETENIMIENTO Y RECREACIÓN."
+        },
+        {
+          "frecuencia": 16671,
+          "valor": "ACTIVIDADES INMOBILIARIAS."
+        },
+        {
+          "frecuencia": 16503,
+          "valor": "ENSEÑANZA."
+        },
+        {
+          "frecuencia": 13870,
+          "valor": "INFORMACIÓN Y COMUNICACIÓN."
+        },
+        {
+          "frecuencia": 12896,
+          "valor": "DISTRIBUCIÓN DE AGUA; ALCANTARILLADO, GESTIÓN DE DESECHOS Y ACTIVIDADES DE SANEAMIENTO."
+        },
+        {
+          "frecuencia": 9167,
+          "valor": "ACTIVIDADES FINANCIERAS Y DE SEGUROS."
+        },
+        {
+          "frecuencia": 8047,
+          "valor": "EXPLOTACIÓN DE MINAS Y CANTERAS."
+        },
+        {
+          "frecuencia": 6299,
+          "valor": "ACTIVIDADES DE LOS HOGARES COMO EMPLEADORES; ACTIVIDADES NO DIFERENCIADAS DE LOS HOGARES COMO PRODUCTORES DE BIENES Y SERVICIOS PARA USO PROPIO."
+        },
+        {
+          "frecuencia": 5362,
+          "valor": "SUMINISTRO DE ELECTRICIDAD, GAS, VAPOR Y AIRE ACONDICIONADO."
+        },
+        {
+          "frecuencia": 4843,
+          "valor": "BAJO RELACION DE DEPENDENCIA SECTOR PUBLICO"
+        },
+        {
+          "frecuencia": 4290,
+          "valor": "BAJO RELACION DE DEPENDENCIA SECTOR PRIVADO"
+        },
+        {
+          "frecuencia": 3635,
+          "valor": "SIN ACTIVIDAD ECONOMICA - CIIU"
+        },
+        {
+          "frecuencia": 1028,
+          "valor": "ACTIVIDADES DE ORGANIZACIONES Y ÓRGANOS EXTRATERRITORIALES."
+        },
+        {
+          "frecuencia": 77,
+          "valor": "VERIFICAR"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 5e-06,
+      "clave": "CODIGO_OPERA_TIPO",
+      "es_codigo": true,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 2,
+      "nombre_original": "CODIGO_OPERA_TIPO",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "config",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 203089,
+          "valor": "1"
+        },
+        {
+          "frecuencia": 195593,
+          "valor": "2"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 5e-06,
+      "clave": "DESCRIPCION_TIPO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 2,
+      "nombre_original": "DESCRIPCION_TIPO",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "booleano",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 2e-05,
+      "clave": "CODIGO_OPERA_SUBTIPO",
+      "es_codigo": true,
+      "fecha": null,
+      "n_nulos": 203089,
+      "n_unicos": 4,
+      "nombre_original": "CODIGO_OPERA_SUBTIPO",
+      "numerico": null,
+      "pct_nulos": 50.940098,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "config",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 124123,
+          "valor": "21"
+        },
+        {
+          "frecuencia": 50896,
+          "valor": "24"
+        },
+        {
+          "frecuencia": 19777,
+          "valor": "22"
+        },
+        {
+          "frecuencia": 797,
+          "valor": "23"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 2e-05,
+      "clave": "DESCRIPCION_SUBTIPO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 203089,
+      "n_unicos": 4,
+      "nombre_original": "DESCRIPCION_SUBTIPO",
+      "numerico": null,
+      "pct_nulos": 50.940098,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 124123,
+          "valor": "SECTOR PRIVADO"
+        },
+        {
+          "frecuencia": 50896,
+          "valor": "POPULAR Y SOLIDARIO"
+        },
+        {
+          "frecuencia": 19777,
+          "valor": "SECTOR PUBLICO"
+        },
+        {
+          "frecuencia": 797,
+          "valor": "MISIONES Y ORGANISMOS INTERNACIONALES"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 6e-05,
+      "clave": "DESCRIPCION_PROVINCIA",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 11,
+      "n_unicos": 24,
+      "nombre_original": "DESCRIPCION_PROVINCIA",
+      "numerico": null,
+      "pct_nulos": 0.002759,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 45514,
+          "valor": "PICHINCHA"
+        },
+        {
+          "frecuencia": 35275,
+          "valor": "GUAYAS"
+        },
+        {
+          "frecuencia": 34275,
+          "valor": "MANABI"
+        },
+        {
+          "frecuencia": 29661,
+          "valor": "AZUAY"
+        },
+        {
+          "frecuencia": 25894,
+          "valor": "LOJA"
+        },
+        {
+          "frecuencia": 22644,
+          "valor": "EL ORO"
+        },
+        {
+          "frecuencia": 22378,
+          "valor": "TUNGURAHUA"
+        },
+        {
+          "frecuencia": 17867,
+          "valor": "IMBABURA"
+        },
+        {
+          "frecuencia": 17684,
+          "valor": "CHIMBORAZO"
+        },
+        {
+          "frecuencia": 17156,
+          "valor": "ESMERALDAS"
+        },
+        {
+          "frecuencia": 16383,
+          "valor": "LOS RIOS"
+        },
+        {
+          "frecuencia": 15563,
+          "valor": "COTOPAXI"
+        },
+        {
+          "frecuencia": 12267,
+          "valor": "MORONA SANTIAGO"
+        },
+        {
+          "frecuencia": 10311,
+          "valor": "SUCUMBIOS"
+        },
+        {
+          "frecuencia": 10056,
+          "valor": "ZAMORA CHINCHIPE"
+        },
+        {
+          "frecuencia": 9793,
+          "valor": "CAÑAR"
+        },
+        {
+          "frecuencia": 9763,
+          "valor": "CARCHI"
+        },
+        {
+          "frecuencia": 8405,
+          "valor": "ORELLANA"
+        },
+        {
+          "frecuencia": 8390,
+          "valor": "BOLIVAR"
+        },
+        {
+          "frecuencia": 7377,
+          "valor": "SANTO DOMINGO DE LOS TSACHILAS"
+        },
+        {
+          "frecuencia": 7168,
+          "valor": "NAPO"
+        },
+        {
+          "frecuencia": 6561,
+          "valor": "SANTA ELENA"
+        },
+        {
+          "frecuencia": 5446,
+          "valor": "PASTAZA"
+        },
+        {
+          "frecuencia": 2840,
+          "valor": "GALAPAGOS"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.000549,
+      "clave": "DESCRIPCION_CANTON",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 11,
+      "n_unicos": 219,
+      "nombre_original": "DESCRIPCION_CANTON",
+      "numerico": null,
+      "pct_nulos": 0.002759,
+      "texto": {
+        "long_max": 27,
+        "long_media": 8.128695,
+        "long_min": 3
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.002867,
+      "clave": "DESCRIPCION_PARROQUIA",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 11,
+      "n_unicos": 1143,
+      "nombre_original": "DESCRIPCION_PARROQUIA",
+      "numerico": null,
+      "pct_nulos": 0.002759,
+      "texto": {
+        "long_max": 59,
+        "long_media": 12.565915,
+        "long_min": 4
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.008824,
+      "clave": "TOTAL",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 3518,
+      "nombre_original": "TOTAL",
+      "numerico": {
+        "cuantiles": {
+          "p05": 1.0,
+          "p25": 1.0,
+          "p50": 4.0,
+          "p75": 22.0,
+          "p95": 271.0
+        },
+        "desv": 491.260547,
+        "max": 49461,
+        "media": 71.93393,
+        "mediana": 4.0,
+        "min": 1
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "contribuyentes_activos",
+  "n_columnas": 12,
+  "n_filas": 398682,
+  "normalizacion": {
+    "alias_aplicados": {},
+    "decimales": {},
+    "fechas": {}
+  },
+  "separador": "|",
+  "sha256_origen": "9cda964aa173a939c6923c664fccdc0665c6e94fce18279ac67c2a31f19dcdda"
+}

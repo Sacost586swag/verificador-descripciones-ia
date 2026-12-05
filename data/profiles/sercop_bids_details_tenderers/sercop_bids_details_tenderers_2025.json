@@ -1,0 +1,96 @@
+{
+  "archivo_id": "sercop_bids_details_tenderers_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 0.07998,
+      "clave": "MAIN_OCID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 157,
+      "nombre_original": "main_ocid",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 65,
+        "long_media": 37.439633,
+        "long_min": 33
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.07998,
+      "clave": "MAIN_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 157,
+      "nombre_original": "main_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 91,
+        "long_media": 63.439633,
+        "long_min": 59
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "BIDS_DETAILS_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1963,
+      "nombre_original": "bids_details_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 59,
+        "long_media": 31.192562,
+        "long_min": 27
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [
+    {
+      "motivo": "lista",
+      "nombre_original": "id"
+    },
+    {
+      "motivo": "lista",
+      "nombre_original": "name"
+    }
+  ],
+  "familia_id": "sercop_bids_details_tenderers",
+  "n_columnas": 3,
+  "n_filas": 1963,
+  "normalizacion": {
+    "alias_aplicados": {
+      "BIDS_DETAILS_ID": "bids_details_id",
+      "ID": "id",
+      "MAIN_ID": "main_id",
+      "MAIN_OCID": "main_ocid",
+      "NAME": "name"
+    },
+    "decimales": {},
+    "fechas": {}
+  },
+  "separador": ",",
+  "sha256_origen": "680fe56aa6e60c420d2e668cd0eede3a64a52a0a79d466c9819822f2e6b75bca"
+}

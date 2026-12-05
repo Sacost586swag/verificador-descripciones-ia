@@ -1,0 +1,711 @@
+{
+  "archivo_id": "sercop_awards_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 0.999389,
+      "clave": "ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 109513,
+      "nombre_original": "id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 57,
+        "long_media": 19.596313,
+        "long_min": 10
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.963456,
+      "clave": "DATE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 87360,
+      "n_unicos": 21408,
+      "nombre_original": "date",
+      "numerico": null,
+      "pct_nulos": 79.722577,
+      "texto": {
+        "long_max": 25,
+        "long_media": 25.0,
+        "long_min": 25
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.434685,
+      "clave": "VALUE_AMOUNT",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 4,
+      "n_unicos": 47631,
+      "nombre_original": "value_amount",
+      "numerico": {
+        "cuantiles": {
+          "p05": 4.4643,
+          "p25": 35.88,
+          "p50": 347.563,
+          "p75": 9573.5475,
+          "p95": 139110.0512
+        },
+        "desv": 284010.858905,
+        "max": 36306557.08,
+        "media": 37905.862469,
+        "mediana": 347.563,
+        "min": 0.092
+      },
+      "pct_nulos": 0.00365,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 9e-06,
+      "clave": "VALUE_CURRENCY",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 4,
+      "n_unicos": 1,
+      "nombre_original": "value_currency",
+      "numerico": null,
+      "pct_nulos": 0.00365,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 109576,
+          "valor": "USD"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.986339,
+      "clave": "MAIN_OCID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 108083,
+      "nombre_original": "main_ocid",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 68,
+        "long_media": 36.059217,
+        "long_min": 20
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.986339,
+      "clave": "MAIN_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 108083,
+      "nombre_original": "main_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 94,
+        "long_media": 62.059217,
+        "long_min": 46
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.934783,
+      "clave": "CONTRACTPERIOD_ENDDATE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 109534,
+      "n_unicos": 43,
+      "nombre_original": "contractPeriod_endDate",
+      "numerico": null,
+      "pct_nulos": 99.958022,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 2,
+          "valor": "2024-06-28T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 2,
+          "valor": "2025-11-22T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 2,
+          "valor": "2025-12-16T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-03-19T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-03-31T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-05-30T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-06-12T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-06-27T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-08-16T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-08-25T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-09-01T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-10-26T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-11-11T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-11-24T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-12-03T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-02-12T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-03-06T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-03-12T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-04-17T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-04-23T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-05-02T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-06-11T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-06-18T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-06-24T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-07-17T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-07-26T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-10-02T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-10-12T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-11-20T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-11-28T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-12-22T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-12-31T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2026-01-10T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2026-01-19T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2026-02-04T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2026-02-27T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2026-04-04T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2026-05-02T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2026-06-08T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2026-08-08T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2026-08-15T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2026-10-23T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2027-12-31T00:00:00-05:00"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.847826,
+      "clave": "CONTRACTPERIOD_STARTDATE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 109534,
+      "n_unicos": 39,
+      "nombre_original": "contractPeriod_startDate",
+      "numerico": null,
+      "pct_nulos": 99.958022,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 4,
+          "valor": "2025-08-08T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 2,
+          "valor": "2024-06-14T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 2,
+          "valor": "2024-06-18T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 2,
+          "valor": "2024-12-31T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 2,
+          "valor": "2025-11-20T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2023-05-31T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-03-11T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-03-12T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-06-07T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-06-12T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-06-19T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-06-20T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-06-21T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-06-26T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-06-28T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-07-05T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-10-02T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-10-08T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-10-25T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-11-05T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-11-22T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-12-13T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-12-17T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2024-12-26T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-01-06T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-01-23T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-03-06T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-03-28T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-07-01T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-07-02T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-07-23T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-07-25T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-08-01T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-08-07T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-08-12T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-08-15T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-10-08T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-12-11T00:00:00-05:00"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "2025-12-24T00:00:00-05:00"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.652174,
+      "clave": "CONTRACTPERIOD_DURATIONINDAYS",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 109534,
+      "n_unicos": 30,
+      "nombre_original": "contractPeriod_durationInDays",
+      "numerico": {
+        "cuantiles": {
+          "p05": 6.25,
+          "p25": 33.0,
+          "p50": 133.0,
+          "p75": 274.25,
+          "p95": 365.0
+        },
+        "desv": 187.623129,
+        "max": 1095.0,
+        "media": 176.695652,
+        "mediana": 133.0,
+        "min": 5.0
+      },
+      "pct_nulos": 99.958022,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.2e-05,
+      "clave": "STATUS",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 26760,
+      "n_unicos": 1,
+      "nombre_original": "status",
+      "numerico": null,
+      "pct_nulos": 24.420515,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 82820,
+          "valor": "active"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "ENTEREDVALUE_AMOUNT",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 109576,
+      "n_unicos": 4,
+      "nombre_original": "enteredValue_amount",
+      "numerico": {
+        "cuantiles": {
+          "p05": 10.148004,
+          "p25": 11.10978,
+          "p50": 13.022755,
+          "p75": 15.110057,
+          "p95": 16.49022
+        },
+        "desv": 3.09256,
+        "max": 16.83526,
+        "media": 13.197083,
+        "mediana": 13.022755,
+        "min": 9.90756
+      },
+      "pct_nulos": 99.99635,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.25,
+      "clave": "ENTEREDVALUE_CURRENCY",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 109576,
+      "n_unicos": 1,
+      "nombre_original": "enteredValue_currency",
+      "numerico": null,
+      "pct_nulos": 99.99635,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 4,
+          "valor": "USD"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "CORRECTEDVALUE_AMOUNT",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 109576,
+      "n_unicos": 4,
+      "nombre_original": "correctedValue_amount",
+      "numerico": {
+        "cuantiles": {
+          "p05": 10793.385,
+          "p25": 12206.925,
+          "p50": 14472.95,
+          "p75": 16547.5,
+          "p95": 17501.5
+        },
+        "desv": 3287.179343,
+        "max": 17740.0,
+        "media": 14281.475,
+        "mediana": 14472.95,
+        "min": 10440.0
+      },
+      "pct_nulos": 99.99635,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.25,
+      "clave": "CORRECTEDVALUE_CURRENCY",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 109576,
+      "n_unicos": 1,
+      "nombre_original": "correctedValue_currency",
+      "numerico": null,
+      "pct_nulos": 99.99635,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 4,
+          "valor": "USD"
+        }
+      ],
+      "valores_unicos_completos": true
+    }
+  ],
+  "excluidas": [
+    {
+      "motivo": "lista",
+      "nombre_original": "description"
+    }
+  ],
+  "familia_id": "sercop_awards",
+  "n_columnas": 14,
+  "n_filas": 109580,
+  "normalizacion": {
+    "alias_aplicados": {
+      "CONTRACTPERIOD_DURATIONINDAYS": "contractPeriod_durationInDays",
+      "CONTRACTPERIOD_ENDDATE": "contractPeriod_endDate",
+      "CONTRACTPERIOD_STARTDATE": "contractPeriod_startDate",
+      "CORRECTEDVALUE_AMOUNT": "correctedValue_amount",
+      "CORRECTEDVALUE_CURRENCY": "correctedValue_currency",
+      "DATE": "date",
+      "DESCRIPTION": "description",
+      "ENTEREDVALUE_AMOUNT": "enteredValue_amount",
+      "ENTEREDVALUE_CURRENCY": "enteredValue_currency",
+      "ID": "id",
+      "MAIN_ID": "main_id",
+      "MAIN_OCID": "main_ocid",
+      "STATUS": "status",
+      "VALUE_AMOUNT": "value_amount",
+      "VALUE_CURRENCY": "value_currency"
+    },
+    "decimales": {
+      "CORRECTEDVALUE_AMOUNT": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "ENTEREDVALUE_AMOUNT": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "VALUE_AMOUNT": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      }
+    },
+    "fechas": {}
+  },
+  "separador": ",",
+  "sha256_origen": "54da4cd67dda05db4ff36c27e917a1d4becaf199423f66785d11d7efb3affd3e"
+}

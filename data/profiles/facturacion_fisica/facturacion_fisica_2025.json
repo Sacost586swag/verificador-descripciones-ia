@@ -1,0 +1,354 @@
+{
+  "archivo_id": "facturacion_fisica_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 3.8e-05,
+      "clave": "ANIO_INICIO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1,
+      "nombre_original": "ANIO_INICIO",
+      "numerico": {
+        "cuantiles": {
+          "p05": 2025.0,
+          "p25": 2025.0,
+          "p50": 2025.0,
+          "p75": 2025.0,
+          "p95": 2025.0
+        },
+        "desv": 0.0,
+        "max": 2025,
+        "media": 2025.0,
+        "mediana": 2025.0,
+        "min": 2025
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.000453,
+      "clave": "MES_INICIO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 12,
+      "nombre_original": "MES_INICIO",
+      "numerico": {
+        "cuantiles": {
+          "p05": 1.0,
+          "p25": 3.0,
+          "p50": 6.0,
+          "p75": 9.0,
+          "p95": 12.0
+        },
+        "desv": 3.424148,
+        "max": 12,
+        "media": 6.299144,
+        "mediana": 6.0,
+        "min": 1
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.042234,
+      "clave": "DESCRIPCION_ACTIVIDAD_ECO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1120,
+      "nombre_original": "DESCRIPCION_ACTIVIDAD_ECO",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 1150,
+        "long_media": 165.3183,
+        "long_min": 9
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.000905,
+      "clave": "DESCRIPCION_PROVINCIA",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 24,
+      "nombre_original": "DESCRIPCION_PROVINCIA",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 6747,
+          "valor": "GUAYAS"
+        },
+        {
+          "frecuencia": 3998,
+          "valor": "PICHINCHA"
+        },
+        {
+          "frecuencia": 2551,
+          "valor": "MANABI"
+        },
+        {
+          "frecuencia": 1517,
+          "valor": "EL ORO"
+        },
+        {
+          "frecuencia": 1472,
+          "valor": "LOS RIOS"
+        },
+        {
+          "frecuencia": 1177,
+          "valor": "IMBABURA"
+        },
+        {
+          "frecuencia": 1154,
+          "valor": "TUNGURAHUA"
+        },
+        {
+          "frecuencia": 876,
+          "valor": "AZUAY"
+        },
+        {
+          "frecuencia": 854,
+          "valor": "SANTA ELENA"
+        },
+        {
+          "frecuencia": 818,
+          "valor": "LOJA"
+        },
+        {
+          "frecuencia": 732,
+          "valor": "ESMERALDAS"
+        },
+        {
+          "frecuencia": 666,
+          "valor": "SANTO DOMINGO DE LOS TSACHILAS"
+        },
+        {
+          "frecuencia": 660,
+          "valor": "COTOPAXI"
+        },
+        {
+          "frecuencia": 635,
+          "valor": "CHIMBORAZO"
+        },
+        {
+          "frecuencia": 491,
+          "valor": "SUCUMBIOS"
+        },
+        {
+          "frecuencia": 425,
+          "valor": "CARCHI"
+        },
+        {
+          "frecuencia": 331,
+          "valor": "ORELLANA"
+        },
+        {
+          "frecuencia": 313,
+          "valor": "NAPO"
+        },
+        {
+          "frecuencia": 301,
+          "valor": "CAÑAR"
+        },
+        {
+          "frecuencia": 257,
+          "valor": "BOLIVAR"
+        },
+        {
+          "frecuencia": 246,
+          "valor": "PASTAZA"
+        },
+        {
+          "frecuencia": 165,
+          "valor": "ZAMORA CHINCHIPE"
+        },
+        {
+          "frecuencia": 75,
+          "valor": "MORONA SANTIAGO"
+        },
+        {
+          "frecuencia": 58,
+          "valor": "GALAPAGOS"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.008145,
+      "clave": "DESCRIPCION_CANTON",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 216,
+      "nombre_original": "DESCRIPCION_CANTON",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 27,
+        "long_media": 8.041065,
+        "long_min": 3
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.003432,
+      "clave": "NUMERO_AUTORIZACIONES",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 91,
+      "nombre_original": "NUMERO_AUTORIZACIONES",
+      "numerico": {
+        "cuantiles": {
+          "p05": 1.0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 2.0,
+          "p95": 6.0
+        },
+        "desv": 10.057121,
+        "max": 832,
+        "media": 2.282477,
+        "mediana": 1.0,
+        "min": 1
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.003318,
+      "clave": "TOTAL_BAJAS",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 88,
+      "nombre_original": "TOTAL_BAJAS",
+      "numerico": {
+        "cuantiles": {
+          "p05": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p95": 0.0
+        },
+        "desv": 31.15262,
+        "max": 2500,
+        "media": 1.478148,
+        "mediana": 0.0,
+        "min": 0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.031487,
+      "clave": "TOTAL_IMPRESOS",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 835,
+      "nombre_original": "TOTAL_IMPRESOS",
+      "numerico": {
+        "cuantiles": {
+          "p05": 25.0,
+          "p25": 25.0,
+          "p50": 100.0,
+          "p75": 200.0,
+          "p95": 1350.0
+        },
+        "desv": 2490.853095,
+        "max": 212575,
+        "media": 405.727554,
+        "mediana": 100.0,
+        "min": 1
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.033033,
+      "clave": "TOT_IMPR_MENOS_BAJAS",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 876,
+      "nombre_original": "TOT_IMPR_MENOS_BAJAS",
+      "numerico": {
+        "cuantiles": {
+          "p05": 25.0,
+          "p25": 25.0,
+          "p50": 100.0,
+          "p75": 200.0,
+          "p95": 1350.0
+        },
+        "desv": 2486.896683,
+        "max": 212175,
+        "media": 404.249406,
+        "mediana": 100.0,
+        "min": 0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "facturacion_fisica",
+  "n_columnas": 9,
+  "n_filas": 26519,
+  "normalizacion": {
+    "alias_aplicados": {},
+    "decimales": {},
+    "fechas": {}
+  },
+  "separador": "|",
+  "sha256_origen": "a51e76ac5e7a0af81742d915ca2b1fcd942bc3b95c731ab0a6ca11fc91c388a7"
+}

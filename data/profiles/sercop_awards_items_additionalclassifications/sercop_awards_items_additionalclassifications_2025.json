@@ -1,0 +1,196 @@
+{
+  "archivo_id": "sercop_awards_items_additionalclassifications_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 0.015904,
+      "clave": "ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 2738,
+      "nombre_original": "id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 14,
+        "long_media": 10.103504,
+        "long_min": 5
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.015904,
+      "clave": "URI",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 2738,
+      "nombre_original": "uri",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 128,
+        "long_media": 124.103504,
+        "long_min": 119
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 6e-06,
+      "clave": "SCHEME",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1,
+      "nombre_original": "scheme",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 172158,
+          "valor": "CPC"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.014702,
+      "clave": "DESCRIPTION",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 2531,
+      "nombre_original": "description",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 341,
+        "long_media": 87.129114,
+        "long_min": 4
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.622266,
+      "clave": "MAIN_OCID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 107128,
+      "nombre_original": "main_ocid",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 68,
+        "long_media": 36.800817,
+        "long_min": 20
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.622266,
+      "clave": "MAIN_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 107128,
+      "nombre_original": "main_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 94,
+        "long_media": 62.800817,
+        "long_min": 46
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.630508,
+      "clave": "AWARDS_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 108547,
+      "nombre_original": "awards_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 57,
+        "long_media": 22.447984,
+        "long_min": 10
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.504618,
+      "clave": "AWARDS_ITEMS_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 86874,
+      "nombre_original": "awards_items_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 14,
+        "long_media": 11.703238,
+        "long_min": 9
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "sercop_awards_items_additionalclassifications",
+  "n_columnas": 8,
+  "n_filas": 172158,
+  "normalizacion": {
+    "alias_aplicados": {
+      "AWARDS_ID": "awards_id",
+      "AWARDS_ITEMS_ID": "awards_items_id",
+      "DESCRIPTION": "description",
+      "ID": "id",
+      "MAIN_ID": "main_id",
+      "MAIN_OCID": "main_ocid",
+      "SCHEME": "scheme",
+      "URI": "uri"
+    },
+    "decimales": {},
+    "fechas": {}
+  },
+  "separador": ",",
+  "sha256_origen": "9df9dd0a76ba65e92c63ac1c15692c2e7641ebd3cac55d0fd5310c28f54463cc"
+}

@@ -1,0 +1,233 @@
+{
+  "archivo_id": "sercop_auctions_stages_bids_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 112120,
+      "nombre_original": "id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 63,
+        "long_media": 35.322342,
+        "long_min": 27
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.961951,
+      "clave": "DATE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 107854,
+      "nombre_original": "date",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 25,
+        "long_media": 25.0,
+        "long_min": 25
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.120808,
+      "clave": "RELATEDROUND",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 13545,
+      "nombre_original": "relatedRound",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 87,
+        "long_media": 58.50223,
+        "long_min": 50
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.524715,
+      "clave": "VALUE_AMOUNT",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 58831,
+      "nombre_original": "value_amount",
+      "numerico": {
+        "cuantiles": {
+          "p05": 8500.0,
+          "p25": 16900.0,
+          "p50": 33329.55,
+          "p75": 82000.0,
+          "p95": 365000.0
+        },
+        "desv": 290765.747818,
+        "max": 9117063.02,
+        "media": 100202.996952,
+        "mediana": 33329.55,
+        "min": 9.90756
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 9e-06,
+      "clave": "VALUE_CURRENCY",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1,
+      "nombre_original": "value_currency",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 112120,
+          "valor": "USD"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.120808,
+      "clave": "MAIN_OCID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 13545,
+      "nombre_original": "main_ocid",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 66,
+        "long_media": 37.50223,
+        "long_min": 29
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.120808,
+      "clave": "MAIN_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 13545,
+      "nombre_original": "main_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 92,
+        "long_media": 63.50223,
+        "long_min": 55
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.120808,
+      "clave": "AUCTIONS_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 13545,
+      "nombre_original": "auctions_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 89,
+        "long_media": 60.50223,
+        "long_min": 52
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.120808,
+      "clave": "AUCTIONS_STAGES_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 13545,
+      "nombre_original": "auctions_stages_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 87,
+        "long_media": 58.50223,
+        "long_min": 50
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "sercop_auctions_stages_bids",
+  "n_columnas": 9,
+  "n_filas": 112120,
+  "normalizacion": {
+    "alias_aplicados": {
+      "AUCTIONS_ID": "auctions_id",
+      "AUCTIONS_STAGES_ID": "auctions_stages_id",
+      "DATE": "date",
+      "ID": "id",
+      "MAIN_ID": "main_id",
+      "MAIN_OCID": "main_ocid",
+      "RELATEDROUND": "relatedRound",
+      "VALUE_AMOUNT": "value_amount",
+      "VALUE_CURRENCY": "value_currency"
+    },
+    "decimales": {
+      "VALUE_AMOUNT": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      }
+    },
+    "fechas": {}
+  },
+  "separador": ",",
+  "sha256_origen": "2aa937927bd5bb35693442180d22811923a7d2230707c41d9274f5c49193c9f3"
+}

@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from ia5.muestreo import ruta_muestra, tomar_muestra
+from ia5.muestreo import ruta_muestra, sin_dato_personal, tomar_muestra
 
 
 def _tabla(n):
@@ -33,3 +33,15 @@ def test_toda_la_tabla():
 
 def test_ruta_muestra():
     assert ruta_muestra("fam", "arch") == Path("data/samples/fam/arch_muestra.csv")
+
+
+def test_descarta_filas_con_dato_personal_embebido():
+    df = pd.DataFrame({"texto": [
+        "FIXTURE_ oferente con RUC 0912345678001 cumple",  # 13 digitos dentro de texto libre
+        "FIXTURE_ escribir a persona@ejemplo.test por favor",  # correo
+        "FIXTURE_ contrato 2025 sin datos personales",
+    ], "n": ["1", "2", "3"]})
+    limpio, n = sin_dato_personal(df)
+    assert n == 2 and list(limpio["n"]) == ["3"]
+    assert sin_dato_personal(_tabla(5))[1] == 0
+

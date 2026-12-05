@@ -1,0 +1,336 @@
+{
+  "archivo_id": "sercop_relatedprocesses_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 0.999195,
+      "clave": "ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 83212,
+      "nombre_original": "id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 49,
+        "long_media": 47.361628,
+        "long_min": 39
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.000492,
+      "clave": "TITLE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 41,
+      "nombre_original": "title",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 36384,
+          "valor": "SUMINISTROS DE OFICINA 2024"
+        },
+        {
+          "frecuencia": 10142,
+          "valor": "PROVISIÓN DE PRODUCTOS DE CONFECCIÓN TEXTIL"
+        },
+        {
+          "frecuencia": 7816,
+          "valor": "ADQUISICION DE CATALOGO DE MEDICAMENTOS"
+        },
+        {
+          "frecuencia": 6723,
+          "valor": "Insumos de limpieza"
+        },
+        {
+          "frecuencia": 4805,
+          "valor": "Suministros de Limpieza 2020"
+        },
+        {
+          "frecuencia": 4176,
+          "valor": "SUMINISTROS DE IMPRESIÓN"
+        },
+        {
+          "frecuencia": 2978,
+          "valor": "Productos químicos para limpieza "
+        },
+        {
+          "frecuencia": 1691,
+          "valor": "MOBILIARIO ESCOLAR (EN MADERA Y METAL)  "
+        },
+        {
+          "frecuencia": 1500,
+          "valor": "Neumáticos 2022"
+        },
+        {
+          "frecuencia": 1163,
+          "valor": "SERVICIO DE LIMPIEZA DE OFICINAS"
+        },
+        {
+          "frecuencia": 871,
+          "valor": "SERVICIO DE CAFETERÍA"
+        },
+        {
+          "frecuencia": 820,
+          "valor": "Muebles de Oficina 2024"
+        },
+        {
+          "frecuencia": 612,
+          "valor": "Computadoras con vigencia tecnológica 2021"
+        },
+        {
+          "frecuencia": 377,
+          "valor": "SERVICIO DE SEGURIDAD Y VIGILANCIA PRIVADA 2025"
+        },
+        {
+          "frecuencia": 342,
+          "valor": "CALZADO DE SEGURIDAD"
+        },
+        {
+          "frecuencia": 340,
+          "valor": "PRODUCTOS ALIMENTICIOS"
+        },
+        {
+          "frecuencia": 331,
+          "valor": "SERVICIOS DE PREPARACIÓN DE ALIMENTOS"
+        },
+        {
+          "frecuencia": 330,
+          "valor": "EQUIPOS DE IMPRESIÓN 2024"
+        },
+        {
+          "frecuencia": 275,
+          "valor": "SERVICIOS DE MANTENIMIENTO"
+        },
+        {
+          "frecuencia": 262,
+          "valor": "PRODUCTOS DE CALZADO"
+        },
+        {
+          "frecuencia": 210,
+          "valor": "SERVICIOS DE LIMPIEZA"
+        },
+        {
+          "frecuencia": 176,
+          "valor": "MUEBLES DE OFICINA 005"
+        },
+        {
+          "frecuencia": 149,
+          "valor": "CABLES ELÉCTRICOS 2023"
+        },
+        {
+          "frecuencia": 141,
+          "valor": "SERVICIO DE VIGILANCIA Y SEGURIDAD PRIVADA FIJA 2022"
+        },
+        {
+          "frecuencia": 108,
+          "valor": "PROVISIÓN DE BIENES ASOCIADOS A LA CONSTRUCCIÓN"
+        },
+        {
+          "frecuencia": 95,
+          "valor": "Herrajes 2023"
+        },
+        {
+          "frecuencia": 93,
+          "valor": "VEHICULOS 2021"
+        },
+        {
+          "frecuencia": 65,
+          "valor": "Kits de asistencia humanitaria"
+        },
+        {
+          "frecuencia": 64,
+          "valor": "SERVICIOS DE LIMPIEZA 2022-2025"
+        },
+        {
+          "frecuencia": 40,
+          "valor": "SUMIDEROS, TAPAS Y REJILLAS DE HIERRO"
+        },
+        {
+          "frecuencia": 36,
+          "valor": "Transformadores 2024"
+        },
+        {
+          "frecuencia": 35,
+          "valor": "Transformadores 2020"
+        },
+        {
+          "frecuencia": 34,
+          "valor": "VOLQUETAS QUE CUMPLAN CON EL PRINCIPIO DE VIGENCIA TECNOLÓGICA"
+        },
+        {
+          "frecuencia": 33,
+          "valor": "SERVICIOS ASOCIADOS A UN SISTEMA DE MEDICIÓN Y CONTROL"
+        },
+        {
+          "frecuencia": 21,
+          "valor": "Materiales y equipos eléctricos"
+        },
+        {
+          "frecuencia": 10,
+          "valor": "Postes 2020"
+        },
+        {
+          "frecuencia": 8,
+          "valor": "ADQUISICION DE CATALOGO DE ALIMENTOS"
+        },
+        {
+          "frecuencia": 7,
+          "valor": "ADQUISICION DE REPERTORIO DE MEDICAMENTOS"
+        },
+        {
+          "frecuencia": 7,
+          "valor": "Medidores de energía eléctrica"
+        },
+        {
+          "frecuencia": 7,
+          "valor": "Postes 2024"
+        },
+        {
+          "frecuencia": 2,
+          "valor": "SERVICIO INTEGRAL DE TAMIZAJE METABÓLICO NEONATAL"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 1.2e-05,
+      "clave": "SCHEME",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1,
+      "nombre_original": "scheme",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 83279,
+          "valor": "ocid"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.004467,
+      "clave": "IDENTIFIER",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 372,
+      "nombre_original": "identifier",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 55,
+        "long_media": 53.361628,
+        "long_min": 45
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.2e-05,
+      "clave": "RELATIONSHIP",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1,
+      "nombre_original": "relationship",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 83279,
+          "valor": "framework"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "MAIN_OCID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 83279,
+      "nombre_original": "main_ocid",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 43,
+        "long_media": 35.448889,
+        "long_min": 34
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "MAIN_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 83279,
+      "nombre_original": "main_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 69,
+        "long_media": 61.448889,
+        "long_min": 60
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "sercop_relatedprocesses",
+  "n_columnas": 7,
+  "n_filas": 83279,
+  "normalizacion": {
+    "alias_aplicados": {
+      "ID": "id",
+      "IDENTIFIER": "identifier",
+      "MAIN_ID": "main_id",
+      "MAIN_OCID": "main_ocid",
+      "RELATIONSHIP": "relationship",
+      "SCHEME": "scheme",
+      "TITLE": "title"
+    },
+    "decimales": {},
+    "fechas": {}
+  },
+  "separador": ",",
+  "sha256_origen": "6ab3252168b1b87d51b50849c3e1c6fe28103cf7a893c8f59350a74abed99ae1"
+}

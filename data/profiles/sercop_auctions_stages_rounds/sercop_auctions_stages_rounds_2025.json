@@ -1,0 +1,173 @@
+{
+  "archivo_id": "sercop_auctions_stages_rounds_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 13545,
+      "nombre_original": "id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 87,
+        "long_media": 58.435437,
+        "long_min": 50
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.439276,
+      "clave": "PERIOD_ENDDATE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 5950,
+      "nombre_original": "period_endDate",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 25,
+        "long_media": 25.0,
+        "long_min": 25
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.319454,
+      "clave": "PERIOD_STARTDATE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 4327,
+      "nombre_original": "period_startDate",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 25,
+        "long_media": 25.0,
+        "long_min": 25
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "MAIN_OCID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 13545,
+      "nombre_original": "main_ocid",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 66,
+        "long_media": 37.435437,
+        "long_min": 29
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "MAIN_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 13545,
+      "nombre_original": "main_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 92,
+        "long_media": 63.435437,
+        "long_min": 55
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "AUCTIONS_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 13545,
+      "nombre_original": "auctions_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 89,
+        "long_media": 60.435437,
+        "long_min": 52
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "AUCTIONS_STAGES_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 13545,
+      "nombre_original": "auctions_stages_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 87,
+        "long_media": 58.435437,
+        "long_min": 50
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "sercop_auctions_stages_rounds",
+  "n_columnas": 7,
+  "n_filas": 13545,
+  "normalizacion": {
+    "alias_aplicados": {
+      "AUCTIONS_ID": "auctions_id",
+      "AUCTIONS_STAGES_ID": "auctions_stages_id",
+      "ID": "id",
+      "MAIN_ID": "main_id",
+      "MAIN_OCID": "main_ocid",
+      "PERIOD_ENDDATE": "period_endDate",
+      "PERIOD_STARTDATE": "period_startDate"
+    },
+    "decimales": {},
+    "fechas": {}
+  },
+  "separador": ",",
+  "sha256_origen": "c57ae5388cff9bbd62428ee221a95bfe5841f78e67193404ba4a322f9a6147da"
+}

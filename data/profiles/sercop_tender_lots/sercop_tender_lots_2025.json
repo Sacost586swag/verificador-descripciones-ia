@@ -1,0 +1,221 @@
+{
+  "archivo_id": "sercop_tender_lots_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 16968,
+      "nombre_original": "id",
+      "numerico": {
+        "cuantiles": {
+          "p05": 401692.7,
+          "p25": 420367.25,
+          "p50": 429502.5,
+          "p75": 435782.25,
+          "p95": 452064.65
+        },
+        "desv": 14534.505133,
+        "max": 457140,
+        "media": 428606.95409,
+        "mediana": 429502.5,
+        "min": 42497
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.052039,
+      "clave": "TITLE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 883,
+      "nombre_original": "title",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 418,
+        "long_media": 94.614451,
+        "long_min": 4
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.881542,
+      "clave": "VALUE_AMOUNT",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 14958,
+      "nombre_original": "value_amount",
+      "numerico": {
+        "cuantiles": {
+          "p05": 9677.5125,
+          "p25": 18861.525,
+          "p50": 39325.745,
+          "p75": 99829.175,
+          "p95": 449998.929
+        },
+        "desv": 403094.616918,
+        "max": 17870500.0,
+        "media": 125098.0169,
+        "mediana": 39325.745,
+        "min": 1494.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 5.9e-05,
+      "clave": "VALUE_CURRENCY",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1,
+      "nombre_original": "value_currency",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 16968,
+          "valor": "USD"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "MAIN_OCID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 16968,
+      "nombre_original": "main_ocid",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 66,
+        "long_media": 37.482614,
+        "long_min": 29
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "MAIN_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 16968,
+      "nombre_original": "main_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 92,
+        "long_media": 63.482614,
+        "long_min": 55
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "TENDER_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 16968,
+      "nombre_original": "tender_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 54,
+        "long_media": 25.482614,
+        "long_min": 17
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 6.7e-05,
+      "clave": "TECHNIQUES_HASELECTRONICAUCTION",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 2004,
+      "n_unicos": 1,
+      "nombre_original": "techniques_hasElectronicAuction",
+      "numerico": null,
+      "pct_nulos": 11.810467,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 14964,
+          "valor": "true"
+        }
+      ],
+      "valores_unicos_completos": true
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "sercop_tender_lots",
+  "n_columnas": 8,
+  "n_filas": 16968,
+  "normalizacion": {
+    "alias_aplicados": {
+      "ID": "id",
+      "MAIN_ID": "main_id",
+      "MAIN_OCID": "main_ocid",
+      "TECHNIQUES_HASELECTRONICAUCTION": "techniques_hasElectronicAuction",
+      "TENDER_ID": "tender_id",
+      "TITLE": "title",
+      "VALUE_AMOUNT": "value_amount",
+      "VALUE_CURRENCY": "value_currency"
+    },
+    "decimales": {
+      "VALUE_AMOUNT": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      }
+    },
+    "fechas": {}
+  },
+  "separador": ",",
+  "sha256_origen": "d72d8fe49c187967aaae2aabc6b6d7dcd8d59e562f4c2d7e4249b66b23197571"
+}

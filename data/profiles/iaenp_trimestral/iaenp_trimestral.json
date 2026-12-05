@@ -1,0 +1,262 @@
+{
+  "archivo_id": "iaenp_trimestral",
+  "codificacion": "latin-1",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 0.258065,
+      "clave": "ANO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 24,
+      "nombre_original": "año",
+      "numerico": {
+        "cuantiles": {
+          "p05": 2004.0,
+          "p25": 2008.0,
+          "p50": 2014.0,
+          "p75": 2020.0,
+          "p95": 2024.4
+        },
+        "desv": 6.748955,
+        "max": 2026,
+        "media": 2014.129032,
+        "mediana": 2014.0,
+        "min": 2003
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.043011,
+      "clave": "TRIMESTRE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 4,
+      "nombre_original": "trimestre",
+      "numerico": {
+        "cuantiles": {
+          "p05": 1.0,
+          "p25": 1.0,
+          "p50": 2.0,
+          "p75": 3.0,
+          "p95": 4.0
+        },
+        "desv": 1.128802,
+        "max": 4,
+        "media": 2.483871,
+        "mediana": 2.0,
+        "min": 1
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.989247,
+      "clave": "INDICE_MANUFACTURAS_TRIMESTRAL",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 92,
+      "nombre_original": "Indice manufacturas trimestral",
+      "numerico": {
+        "cuantiles": {
+          "p05": 106.928,
+          "p25": 170.06,
+          "p50": 215.27,
+          "p75": 222.02,
+          "p95": 228.942
+        },
+        "desv": 40.706482,
+        "max": 231.25,
+        "media": 193.176559,
+        "mediana": 215.27,
+        "min": 99.25
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.978495,
+      "clave": "INDICE_COMERCIO_TRIMESTRAL",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 91,
+      "nombre_original": "Indice comercio trimestral",
+      "numerico": {
+        "cuantiles": {
+          "p05": 105.312,
+          "p25": 131.92,
+          "p50": 145.33,
+          "p75": 151.43,
+          "p95": 156.164
+        },
+        "desv": 15.702875,
+        "max": 158.69,
+        "media": 139.686452,
+        "mediana": 145.33,
+        "min": 99.45
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.989247,
+      "clave": "INDICE_CONSTRUCCION_TRIMESTRAL",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 92,
+      "nombre_original": "Indice construccion trimestral",
+      "numerico": {
+        "cuantiles": {
+          "p05": 98.102,
+          "p25": 107.35,
+          "p50": 112.64,
+          "p75": 116.4,
+          "p95": 119.17
+        },
+        "desv": 6.46505,
+        "max": 119.97,
+        "media": 111.051183,
+        "mediana": 112.64,
+        "min": 95.25
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.989247,
+      "clave": "INDICE_SERVICIOS_TRIMESTRAL",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 92,
+      "nombre_original": "Indice servicios trimestral",
+      "numerico": {
+        "cuantiles": {
+          "p05": 107.26,
+          "p25": 135.68,
+          "p50": 145.78,
+          "p75": 148.17,
+          "p95": 159.366
+        },
+        "desv": 15.124404,
+        "max": 162.97,
+        "media": 140.936452,
+        "mediana": 145.78,
+        "min": 100.29
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.978495,
+      "clave": "INDICE_DE_ACTIVIDAD_EMPRESARIAL_NO_PETROLERA_TOTAL",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 91,
+      "nombre_original": "Indice de Actividad Empresarial No Petrolera Total",
+      "numerico": {
+        "cuantiles": {
+          "p05": 103.95,
+          "p25": 134.06,
+          "p50": 149.72,
+          "p75": 154.36,
+          "p95": 156.83
+        },
+        "desv": 17.167694,
+        "max": 160.28,
+        "media": 141.702903,
+        "mediana": 149.72,
+        "min": 99.56
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "iaenp_trimestral",
+  "n_columnas": 7,
+  "n_filas": 93,
+  "normalizacion": {
+    "alias_aplicados": {
+      "ANO": "año",
+      "INDICE_COMERCIO_TRIMESTRAL": "Indice comercio trimestral",
+      "INDICE_CONSTRUCCION_TRIMESTRAL": "Indice construccion trimestral",
+      "INDICE_DE_ACTIVIDAD_EMPRESARIAL_NO_PETROLERA_TOTAL": "Indice de Actividad Empresarial No Petrolera Total",
+      "INDICE_MANUFACTURAS_TRIMESTRAL": "Indice manufacturas trimestral",
+      "INDICE_SERVICIOS_TRIMESTRAL": "Indice servicios trimestral",
+      "TRIMESTRE": "trimestre"
+    },
+    "decimales": {
+      "INDICE_COMERCIO_TRIMESTRAL": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "INDICE_CONSTRUCCION_TRIMESTRAL": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "INDICE_DE_ACTIVIDAD_EMPRESARIAL_NO_PETROLERA_TOTAL": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "INDICE_MANUFACTURAS_TRIMESTRAL": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      },
+      "INDICE_SERVICIOS_TRIMESTRAL": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      }
+    },
+    "fechas": {}
+  },
+  "separador": ";",
+  "sha256_origen": "dda73d2b67cbe9d2b65b76323b0fdcd1abed6abb7210366cc6bfe09fbe19a67c"
+}

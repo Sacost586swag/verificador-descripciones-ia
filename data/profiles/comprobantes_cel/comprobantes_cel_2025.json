@@ -1,0 +1,344 @@
+{
+  "archivo_id": "comprobantes_cel_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 0.0,
+      "clave": "ANIO_EMISION",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1,
+      "nombre_original": "ANIO_EMISION",
+      "numerico": {
+        "cuantiles": {
+          "p05": 2025.0,
+          "p25": 2025.0,
+          "p50": 2025.0,
+          "p75": 2025.0,
+          "p95": 2025.0
+        },
+        "desv": 0.0,
+        "max": 2025,
+        "media": 2025.0,
+        "mediana": 2025.0,
+        "min": 2025
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 5e-06,
+      "clave": "MES_EMISION",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 12,
+      "nombre_original": "MES_EMISION",
+      "numerico": {
+        "cuantiles": {
+          "p05": 1.0,
+          "p25": 4.0,
+          "p50": 7.0,
+          "p75": 10.0,
+          "p95": 12.0
+        },
+        "desv": 3.448442,
+        "max": 12,
+        "media": 6.642147,
+        "mediana": 7.0,
+        "min": 1
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1e-05,
+      "clave": "PROVINCIA_CONTRIBUYENTE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 24,
+      "nombre_original": "PROVINCIA_CONTRIBUYENTE",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 622121,
+          "valor": "PICHINCHA"
+        },
+        {
+          "frecuencia": 408971,
+          "valor": "GUAYAS"
+        },
+        {
+          "frecuencia": 197838,
+          "valor": "AZUAY"
+        },
+        {
+          "frecuencia": 169450,
+          "valor": "MANABI"
+        },
+        {
+          "frecuencia": 138564,
+          "valor": "TUNGURAHUA"
+        },
+        {
+          "frecuencia": 108330,
+          "valor": "EL ORO"
+        },
+        {
+          "frecuencia": 92163,
+          "valor": "LOS RIOS"
+        },
+        {
+          "frecuencia": 81167,
+          "valor": "LOJA"
+        },
+        {
+          "frecuencia": 78318,
+          "valor": "IMBABURA"
+        },
+        {
+          "frecuencia": 75694,
+          "valor": "COTOPAXI"
+        },
+        {
+          "frecuencia": 70706,
+          "valor": "SANTO DOMINGO DE LOS TSACHILAS"
+        },
+        {
+          "frecuencia": 62373,
+          "valor": "CHIMBORAZO"
+        },
+        {
+          "frecuencia": 48664,
+          "valor": "ESMERALDAS"
+        },
+        {
+          "frecuencia": 36175,
+          "valor": "SANTA ELENA"
+        },
+        {
+          "frecuencia": 35063,
+          "valor": "CAÑAR"
+        },
+        {
+          "frecuencia": 30461,
+          "valor": "SUCUMBIOS"
+        },
+        {
+          "frecuencia": 29612,
+          "valor": "CARCHI"
+        },
+        {
+          "frecuencia": 27389,
+          "valor": "MORONA SANTIAGO"
+        },
+        {
+          "frecuencia": 27362,
+          "valor": "ORELLANA"
+        },
+        {
+          "frecuencia": 26675,
+          "valor": "ZAMORA CHINCHIPE"
+        },
+        {
+          "frecuencia": 24117,
+          "valor": "BOLIVAR"
+        },
+        {
+          "frecuencia": 18009,
+          "valor": "NAPO"
+        },
+        {
+          "frecuencia": 14963,
+          "valor": "PASTAZA"
+        },
+        {
+          "frecuencia": 13899,
+          "valor": "GALAPAGOS"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.000695,
+      "clave": "ACTIVIDAD_ECONOMICA_PRINCIPAL",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1694,
+      "nombre_original": "ACTIVIDAD_ECONOMICA_PRINCIPAL",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 1150,
+        "long_media": 179.698448,
+        "long_min": 9
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 9e-05,
+      "clave": "CANTON_CONTRIBUYENTE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 220,
+      "nombre_original": "CANTON_CONTRIBUYENTE",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 27,
+        "long_media": 7.573559,
+        "long_min": 3
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.000469,
+      "clave": "PARROQUIA_CONTRIBUYENTE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1143,
+      "nombre_original": "PARROQUIA_CONTRIBUYENTE",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 59,
+        "long_media": 11.616226,
+        "long_min": 4
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.013511,
+      "clave": "SUM_TOTAL",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 32942,
+      "nombre_original": "SUM_TOTAL",
+      "numerico": {
+        "cuantiles": {
+          "p05": 1.0,
+          "p25": 3.0,
+          "p50": 14.0,
+          "p75": 92.0,
+          "p95": 1667.0
+        },
+        "desv": 59742.908124,
+        "max": 16882700,
+        "media": 1459.767426,
+        "mediana": 14.0,
+        "min": 1
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 2e-06,
+      "clave": "COD_OPE_TIPO_DOCUMENTO_ADM",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 6,
+      "nombre_original": "COD_OPE_TIPO_DOCUMENTO_ADM",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 1565885,
+          "valor": "FACTURA"
+        },
+        {
+          "frecuencia": 330665,
+          "valor": "COMPROBANTE DE RETENCIÓN"
+        },
+        {
+          "frecuencia": 263115,
+          "valor": "NOTA DE CRÉDITO"
+        },
+        {
+          "frecuencia": 159918,
+          "valor": "GUÍA DE REMISIÓN"
+        },
+        {
+          "frecuencia": 109086,
+          "valor": "LIQUIDACIÓN DE COMPRA DE BIENES O PRESTACIÓN DE SERVICIOS"
+        },
+        {
+          "frecuencia": 9415,
+          "valor": "NOTA DE DÉBITO"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 1e-06,
+      "clave": "TIPO_CONTRIBUYENTE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 2,
+      "nombre_original": "TIPO_CONTRIBUYENTE",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "booleano",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "comprobantes_cel",
+  "n_columnas": 9,
+  "n_filas": 2438084,
+  "normalizacion": {
+    "alias_aplicados": {},
+    "decimales": {},
+    "fechas": {}
+  },
+  "separador": "|",
+  "sha256_origen": "b9b7d79e64493eb91172aede20cf71ed516c58a7319938d63ecf34ef719c9408"
+}

@@ -1,4 +1,5 @@
 import json
+import sys
 from collections import Counter
 from datetime import datetime, timezone
 from itertools import combinations
@@ -6,7 +7,7 @@ from pathlib import Path
 
 from ia5.config import ErrorConfig, familia as buscar_familia, familias_admitidas
 from ia5.descarga import ErrorDescarga, FuenteExcluida, _leer_manifiesto
-from ia5.muestreo import ruta_muestra, tomar_muestra
+from ia5.muestreo import ruta_muestra, sin_dato_personal, tomar_muestra
 from ia5.normalizacion import _escribir, leer_csv, ruta_procesado, ruta_registro
 from ia5.perfilado import dumps_determinista, perfilar, ruta_perfil
 from ia5.tipos import TIPOS_LOGICOS
@@ -87,6 +88,9 @@ def perfilar_familia(cfg: dict, familia_id: str, units: dict) -> dict:
     df = leer_csv(ruta, "utf-8", ",")  # todo str: el código 0101 conserva el cero
     perfil = perfilar(df, f, a, units, entrada["sha256"], registro)
     _escribir_texto(ruta_perfil(familia_id, a["archivo_id"]), dumps_determinista(perfil))
+    muestra, n_descartadas = sin_dato_personal(tomar_muestra(df))
+    if n_descartadas:
+        print(f"muestra {familia_id}: {n_descartadas} filas descartadas por dato personal (RUC, cédula o correo)", file=sys.stderr)
     _escribir(ruta_muestra(familia_id, a["archivo_id"]),
-              lambda p: tomar_muestra(df).to_csv(p, index=False, encoding="utf-8", lineterminator="\n"))
+              lambda p: muestra.to_csv(p, index=False, encoding="utf-8", lineterminator="\n"))
     return perfil

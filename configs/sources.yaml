@@ -804,7 +804,7 @@ familias:
     url_diccionario: null
     archivo_principal: sercop_awards_2025
     columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
-    columnas_excluidas: []
+    columnas_excluidas: [DESCRIPTION]  # DESCRIPTION: texto de adjudicación con RUC y razón social del oferente (2 de 20 filas de muestra); motivo (privacidad, T01-17): readmitir solo una persona con columnas_permitidas y motivo
     columnas_permitidas: []
     columnas_codigo: []
     tipos_forzados: {}
@@ -1064,7 +1064,7 @@ familias:
     url_diccionario: null
     archivo_principal: sercop_main_2025
     columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
-    columnas_excluidas: [BUYER_ID, BUYER_NAME, TENDER_PROCURINGENTITY_ID, TENDER_PROCURINGENTITY_NAME]
+    columnas_excluidas: [BUYER_ID, BUYER_NAME, TENDER_PROCURINGENTITY_ID, TENDER_PROCURINGENTITY_NAME, PLANNING_BUDGET_ID]  # PLANNING_BUDGET_ID: 13 dígitos como un RUC (1 de 20 filas de muestra); motivo (privacidad, T01-17): readmitir solo una persona con columnas_permitidas y motivo
     columnas_permitidas: []
     columnas_codigo: []
     tipos_forzados: {}
@@ -1095,7 +1095,7 @@ familias:
     url_diccionario: null
     archivo_principal: sercop_parties_2025
     columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
-    columnas_excluidas: [ID, NAME, ADDRESS_STREETADDRESS, IDENTIFIER_ID, IDENTIFIER_SCHEME, IDENTIFIER_LEGALNAME, CONTACTPOINT_NAME]
+    columnas_excluidas: [ID, NAME, ADDRESS_STREETADDRESS, IDENTIFIER_ID, IDENTIFIER_SCHEME, IDENTIFIER_LEGALNAME, CONTACTPOINT_NAME, CONTACTPOINT_URL]  # CONTACTPOINT_URL: sitio web de la parte (identifica a una empresa). motivo (privacidad, T01-17): texto o URL escrito por oferentes o con identificadores; readmitir solo una persona con columnas_permitidas y motivo
     columnas_permitidas: []
     columnas_codigo: []
     tipos_forzados: {}
@@ -1149,7 +1149,7 @@ familias:
     url_diccionario: null
     archivo_principal: sercop_tender_enquiries_2025
     columna_temporal_principal: null  # fechas ISO con hora y zona (-05:00): patrón no soportado, POR VERIFICAR (T01-17)
-    columnas_excluidas: [AUTHOR_ID, AUTHOR_NAME]
+    columnas_excluidas: [AUTHOR_ID, AUTHOR_NAME, DESCRIPTION, ANSWER]  # DESCRIPTION y ANSWER: preguntas de oferentes y respuestas en texto libre (nombres, firmas). motivo (privacidad, T01-17): readmitir solo una persona con columnas_permitidas y motivo
     columnas_permitidas: []
     columnas_codigo: []
     tipos_forzados: {}

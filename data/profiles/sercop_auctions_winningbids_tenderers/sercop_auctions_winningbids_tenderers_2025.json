@@ -1,0 +1,118 @@
+{
+  "archivo_id": "sercop_auctions_winningbids_tenderers_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "MAIN_OCID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 13545,
+      "nombre_original": "main_ocid",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 66,
+        "long_media": 37.435437,
+        "long_min": 29
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "MAIN_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 13545,
+      "nombre_original": "main_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 92,
+        "long_media": 63.435437,
+        "long_min": 55
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "AUCTIONS_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 13545,
+      "nombre_original": "auctions_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 89,
+        "long_media": 60.435437,
+        "long_min": 52
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "AUCTIONS_WINNINGBIDS_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 13545,
+      "nombre_original": "auctions_winningBids_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 63,
+        "long_media": 35.259505,
+        "long_min": 27
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [
+    {
+      "motivo": "lista",
+      "nombre_original": "id"
+    },
+    {
+      "motivo": "lista",
+      "nombre_original": "name"
+    }
+  ],
+  "familia_id": "sercop_auctions_winningbids_tenderers",
+  "n_columnas": 4,
+  "n_filas": 13545,
+  "normalizacion": {
+    "alias_aplicados": {
+      "AUCTIONS_ID": "auctions_id",
+      "AUCTIONS_WINNINGBIDS_ID": "auctions_winningBids_id",
+      "ID": "id",
+      "MAIN_ID": "main_id",
+      "MAIN_OCID": "main_ocid",
+      "NAME": "name"
+    },
+    "decimales": {},
+    "fechas": {}
+  },
+  "separador": ",",
+  "sha256_origen": "978078b9f2abc757d27a05705604f7fd8d134ddaae599f9182db11aa09a27f5b"
+}

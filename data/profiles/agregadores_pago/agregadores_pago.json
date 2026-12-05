@@ -1,0 +1,116 @@
+{
+  "archivo_id": "agregadores_pago",
+  "codificacion": "latin-1",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 0.083333,
+      "clave": "AGREGADOR_DE_PAGO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1,
+      "nombre_original": "AGREGADOR DE PAGO",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 12,
+          "valor": "SI"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.916667,
+      "clave": "FECHA_DESDE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 11,
+      "nombre_original": "FECHA DESDE",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 2,
+          "valor": "1/5/2024"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "1/10/2022"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "1/10/2024"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "1/11/2024"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "1/12/2022"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "1/12/2025"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "1/4/2023"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "1/4/2024"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "1/7/2024"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "1/8/2022"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "1/8/2024"
+        }
+      ],
+      "valores_unicos_completos": true
+    }
+  ],
+  "excluidas": [
+    {
+      "motivo": "lista",
+      "nombre_original": "NÚMERO DE RUC"
+    },
+    {
+      "motivo": "lista",
+      "nombre_original": "RAZÓN SOCIAL"
+    }
+  ],
+  "familia_id": "agregadores_pago",
+  "n_columnas": 2,
+  "n_filas": 12,
+  "normalizacion": {
+    "alias_aplicados": {
+      "AGREGADOR_DE_PAGO": "AGREGADOR DE PAGO",
+      "FECHA_DESDE": "FECHA DESDE",
+      "NUMERO_DE_RUC": "NÚMERO DE RUC",
+      "RAZON_SOCIAL": "RAZÓN SOCIAL"
+    },
+    "decimales": {},
+    "fechas": {}
+  },
+  "separador": ";",
+  "sha256_origen": "4153626dff748e8fb483596572d1067ad7dab6bc45dbc98b6cc8f44318e7d45e"
+}

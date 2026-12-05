@@ -48,5 +48,5 @@ Formato: `Cubre` lista requisitos de este spec y de la materia; `Toca` lista arc
   - Cubre: DAT-014, DAT-021, DAT-022, MAT-03 · Toca: `src/ia5/corpus.py`, `src/ia5/cli.py`, `tests/test_corpus.py` · Verifica: `python -m ia5 profile --resumen`
 - [ ] **T01-23** [HUMANO] Verificación independiente del perfil de verdad: recalcular a mano o con otra herramienta (hoja de cálculo) una muestra de columnas de al menos 3 familias y registrar coincidencias y diferencias en `docs/hallazgos_datos.md`. El tamaño de la muestra de columnas es POR DECIDIR.
   - Cubre: DAT-014 · Toca: `docs/hallazgos_datos.md` · Verifica: comparación manual con `data/profiles/<familia_id>/<archivo_id>.json`
-- [ ] **T01-24** Versionar perfiles, muestras y manifiesto; comprobar que `data/raw/` y `data/processed/` no entran a git.
+- [x] **T01-24** Versionar perfiles, muestras y manifiesto; comprobar que `data/raw/` y `data/processed/` no entran a git. (36 perfiles y 36 muestras; las 3 familias admitidas sin perfil no tienen muestra. Ver `docs/hallazgos_datos.md`.)
   - Cubre: DAT-023, MAT-11 · Toca: `.gitignore`, `data/profiles/`, `data/samples/` · Verifica: `git status --short data/` y `git check-ignore data/raw data/processed`

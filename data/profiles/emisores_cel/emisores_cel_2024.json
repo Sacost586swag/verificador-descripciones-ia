@@ -1,0 +1,302 @@
+{
+  "archivo_id": "emisores_cel_2024",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 7e-06,
+      "clave": "ANIO_CERTIFICACION",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1,
+      "nombre_original": "ANIO_CERTIFICACION",
+      "numerico": {
+        "cuantiles": {
+          "p05": 2024.0,
+          "p25": 2024.0,
+          "p50": 2024.0,
+          "p75": 2024.0,
+          "p95": 2024.0
+        },
+        "desv": 0.0,
+        "max": 2024,
+        "media": 2024.0,
+        "mediana": 2024.0,
+        "min": 2024
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 7.8e-05,
+      "clave": "MES_CERTIFICACION",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 12,
+      "nombre_original": "MES_CERTIFICACION",
+      "numerico": {
+        "cuantiles": {
+          "p05": 1.0,
+          "p25": 3.0,
+          "p50": 6.0,
+          "p75": 9.0,
+          "p95": 12.0
+        },
+        "desv": 3.451792,
+        "max": 12,
+        "media": 6.067926,
+        "mediana": 6.0,
+        "min": 1
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.3e-05,
+      "clave": "MAR_PERSONA_SOCIEDAD",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 2,
+      "nombre_original": "MAR_PERSONA_SOCIEDAD",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "booleano",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.000157,
+      "clave": "DES_PROVINCIA",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 24,
+      "nombre_original": "DES_PROVINCIA",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 31842,
+          "valor": "PICHINCHA"
+        },
+        {
+          "frecuencia": 27967,
+          "valor": "GUAYAS"
+        },
+        {
+          "frecuencia": 14206,
+          "valor": "MANABI"
+        },
+        {
+          "frecuencia": 9068,
+          "valor": "AZUAY"
+        },
+        {
+          "frecuencia": 6840,
+          "valor": "LOS RIOS"
+        },
+        {
+          "frecuencia": 6760,
+          "valor": "TUNGURAHUA"
+        },
+        {
+          "frecuencia": 6636,
+          "valor": "EL ORO"
+        },
+        {
+          "frecuencia": 5139,
+          "valor": "SANTO DOMINGO DE LOS TSACHILAS"
+        },
+        {
+          "frecuencia": 5052,
+          "valor": "LOJA"
+        },
+        {
+          "frecuencia": 4854,
+          "valor": "IMBABURA"
+        },
+        {
+          "frecuencia": 4823,
+          "valor": "CHIMBORAZO"
+        },
+        {
+          "frecuencia": 4811,
+          "valor": "COTOPAXI"
+        },
+        {
+          "frecuencia": 4376,
+          "valor": "ESMERALDAS"
+        },
+        {
+          "frecuencia": 2643,
+          "valor": "SANTA ELENA"
+        },
+        {
+          "frecuencia": 2503,
+          "valor": "SUCUMBIOS"
+        },
+        {
+          "frecuencia": 2285,
+          "valor": "BOLIVAR"
+        },
+        {
+          "frecuencia": 2207,
+          "valor": "CAÑAR"
+        },
+        {
+          "frecuencia": 2000,
+          "valor": "MORONA SANTIAGO"
+        },
+        {
+          "frecuencia": 1910,
+          "valor": "ORELLANA"
+        },
+        {
+          "frecuencia": 1795,
+          "valor": "ZAMORA CHINCHIPE"
+        },
+        {
+          "frecuencia": 1681,
+          "valor": "CARCHI"
+        },
+        {
+          "frecuencia": 1403,
+          "valor": "PASTAZA"
+        },
+        {
+          "frecuencia": 1325,
+          "valor": "NAPO"
+        },
+        {
+          "frecuencia": 806,
+          "valor": "GALAPAGOS"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.001432,
+      "clave": "DES_CANTON",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 219,
+      "nombre_original": "DES_CANTON",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 27,
+        "long_media": 7.754466,
+        "long_min": 3
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.007428,
+      "clave": "DES_PARROQUIA",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1136,
+      "nombre_original": "DES_PARROQUIA",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 59,
+        "long_media": 11.739198,
+        "long_min": 4
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.009128,
+      "clave": "DES_ACTIVIDAD_ECONOMICA",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1396,
+      "nombre_original": "DES_ACTIVIDAD_ECONOMICA",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 1154,
+        "long_media": 178.216096,
+        "long_min": 16
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.000876,
+      "clave": "NUM",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 134,
+      "nombre_original": "NUM",
+      "numerico": {
+        "cuantiles": {
+          "p05": 1.0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 5.0
+        },
+        "desv": 4.964888,
+        "max": 480,
+        "media": 1.886544,
+        "mediana": 1.0,
+        "min": 1
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "emisores_cel",
+  "n_columnas": 8,
+  "n_filas": 152932,
+  "normalizacion": {
+    "alias_aplicados": {},
+    "decimales": {},
+    "fechas": {}
+  },
+  "separador": "\t",
+  "sha256_origen": "8925346c249385ed379a3eb2331f7b58827c15b80f508a9ded472c66d1397c8d"
+}

@@ -1,0 +1,200 @@
+{
+  "archivo_id": "sercop_bids_statistics_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 4069,
+      "nombre_original": "id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 94,
+        "long_media": 56.679528,
+        "long_min": 49
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.993364,
+      "clave": "DATE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 4042,
+      "nombre_original": "date",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 25,
+        "long_media": 25.0,
+        "long_min": 25
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.000737,
+      "clave": "NOTES",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 3,
+      "nombre_original": "notes",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 3420,
+          "valor": "Total de invitaciones enviadas a nivel cantonal."
+        },
+        {
+          "frecuencia": 374,
+          "valor": "Total de invitaciones enviadas a nivel provincial."
+        },
+        {
+          "frecuencia": 275,
+          "valor": "Total de invitaciones enviadas a nivel nacional."
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.265421,
+      "clave": "VALUE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1080,
+      "nombre_original": "value",
+      "numerico": {
+        "cuantiles": {
+          "p05": 7.0,
+          "p25": 40.0,
+          "p50": 109.0,
+          "p75": 358.0,
+          "p95": 3450.8
+        },
+        "desv": 1291.025915,
+        "max": 14548,
+        "media": 572.421971,
+        "mediana": 109.0,
+        "min": 1
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.000737,
+      "clave": "MEASURE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 3,
+      "nombre_original": "measure",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 3420,
+          "valor": "cantonalInvitations"
+        },
+        {
+          "frecuencia": 374,
+          "valor": "provincialInvitations"
+        },
+        {
+          "frecuencia": 275,
+          "valor": "nationalInvitations"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.845908,
+      "clave": "MAIN_OCID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 3442,
+      "nombre_original": "main_ocid",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 66,
+        "long_media": 38.10666,
+        "long_min": 31
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.845908,
+      "clave": "MAIN_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 3442,
+      "nombre_original": "main_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 92,
+        "long_media": 64.10666,
+        "long_min": 57
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "sercop_bids_statistics",
+  "n_columnas": 7,
+  "n_filas": 4069,
+  "normalizacion": {
+    "alias_aplicados": {
+      "DATE": "date",
+      "ID": "id",
+      "MAIN_ID": "main_id",
+      "MAIN_OCID": "main_ocid",
+      "MEASURE": "measure",
+      "NOTES": "notes",
+      "VALUE": "value"
+    },
+    "decimales": {},
+    "fechas": {}
+  },
+  "separador": ",",
+  "sha256_origen": "fda673844edc343b6c0c25669ebe4c9b74ee3432b5f8388546c1e0f04e9fbd98"
+}

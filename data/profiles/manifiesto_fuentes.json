@@ -1,0 +1,434 @@
+[
+  {
+    "archivo_id": "agregadores_pago",
+    "bytes": 619,
+    "codificacion": "latin-1",
+    "familia_id": "agregadores_pago",
+    "fecha_utc": "2026-12-05T18:00:48+00:00",
+    "sha256": "4153626dff748e8fb483596572d1067ad7dab6bc45dbc98b6cc8f44318e7d45e",
+    "url": "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/c0bd362d-7cee-45d7-9d5f-b360ed112a0a/SRI_AGREGADORESPAGO.csv"
+  },
+  {
+    "archivo_id": "autorizados_oficio_2025",
+    "bytes": 16329680,
+    "codificacion": "latin-1",
+    "familia_id": "autorizados_oficio",
+    "fecha_utc": "2026-12-05T18:00:48+00:00",
+    "sha256": "380d3d541199abf2f7049c5d082e77c734fb8076824c4c1eb58bfa5ad8ceea15",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_CONTRI_AUTO_OFICIO_COMP_ELECT_2025.csv"
+  },
+  {
+    "archivo_id": "cierres_2024",
+    "bytes": 375885,
+    "codificacion": "latin-1",
+    "familia_id": "cierres",
+    "fecha_utc": "2026-12-05T18:00:43+00:00",
+    "sha256": "a65c3670c96f0af84dd3426b50772f277726cfe8ef7bb793aa0fe394e33532b6",
+    "url": "https://www.sri.gob.ec/DocumentosAlfrescoPortlet/descargar/030e0347-fce4-4a19-a5ba-f1756952dd5b/sri_cierres_2024.csv"
+  },
+  {
+    "archivo_id": "comprobantes_cel_2025",
+    "bytes": 625559351,
+    "codificacion": "utf-8",
+    "familia_id": "comprobantes_cel",
+    "fecha_utc": "2026-12-05T17:49:35+00:00",
+    "sha256": "b9b7d79e64493eb91172aede20cf71ed516c58a7319938d63ecf34ef719c9408",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/COMPROBANTES_CEL_2025.zip"
+  },
+  {
+    "archivo_id": "contribuyentes_activos_2024",
+    "bytes": 50192668,
+    "codificacion": "latin-1",
+    "familia_id": "contribuyentes_activos",
+    "fecha_utc": "2026-12-05T18:00:42+00:00",
+    "sha256": "9cda964aa173a939c6923c664fccdc0665c6e94fce18279ac67c2a31f19dcdda",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/sri_activos_2024.csv"
+  },
+  {
+    "archivo_id": "emisores_cel_2024",
+    "bytes": 34854482,
+    "codificacion": "utf-8",
+    "familia_id": "emisores_cel",
+    "fecha_utc": "2026-12-05T18:00:46+00:00",
+    "sha256": "8925346c249385ed379a3eb2331f7b58827c15b80f508a9ded472c66d1397c8d",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/EMISORES_CEL_2024.csv"
+  },
+  {
+    "archivo_id": "facturacion_fisica_2025",
+    "bytes": 5487546,
+    "codificacion": "utf-8",
+    "familia_id": "facturacion_fisica",
+    "fecha_utc": "2026-12-05T17:50:35+00:00",
+    "sha256": "a51e76ac5e7a0af81742d915ca2b1fcd942bc3b95c731ab0a6ca11fc91c388a7",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/FACTURACION_FISICA_2025.zip"
+  },
+  {
+    "archivo_id": "iaenp_mensual",
+    "bytes": 12230,
+    "codificacion": "latin-1",
+    "familia_id": "iaenp_mensual",
+    "fecha_utc": "2026-12-05T18:00:36+00:00",
+    "sha256": "56fb6b6a803b3bdc6079951f761958be7478bded3fedfe705044d74eb67f11aa",
+    "url": "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/b517acd4-15c5-43a3-8338-466a4638933d/SRI_IAENP_Mensual.csv"
+  },
+  {
+    "archivo_id": "iaenp_trimestral",
+    "bytes": 4170,
+    "codificacion": "latin-1",
+    "familia_id": "iaenp_trimestral",
+    "fecha_utc": "2026-12-05T18:00:37+00:00",
+    "sha256": "dda73d2b67cbe9d2b65b76323b0fdcd1abed6abb7210366cc6bfe09fbe19a67c",
+    "url": "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/93a266d2-352a-4c93-84bb-ff3c48f99867/SRI_IAENP_Trimestral.csv"
+  },
+  {
+    "archivo_id": "inscripciones_2024",
+    "bytes": 339162,
+    "codificacion": "latin-1",
+    "familia_id": "inscripciones",
+    "fecha_utc": "2026-12-05T18:00:42+00:00",
+    "sha256": "1a10fbba2117b90d6c5b6a6a3e422a77b1da9d5877462a8f5eb147e7353a8568",
+    "url": "https://www.sri.gob.ec/DocumentosAlfrescoPortlet/descargar/9cc2f57e-5fc7-4e69-baaf-0eba4bd91680/sri_inscripciones_2024.csv"
+  },
+  {
+    "archivo_id": "mercados_en_linea",
+    "bytes": 1341,
+    "codificacion": "latin-1",
+    "familia_id": "mercados_en_linea",
+    "fecha_utc": "2026-12-05T18:00:49+00:00",
+    "sha256": "956a2a4c5920d4a5964f8a9012e2b6c88dbfea5bcc6eb735fe481c4e8710e20b",
+    "url": "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/4fd0da0f-6873-4505-9461-9b4271b4cb23/SRI_MERCADOSENLINEA.csv"
+  },
+  {
+    "archivo_id": "presion_fiscal",
+    "bytes": 230865,
+    "codificacion": "latin-1",
+    "familia_id": "presion_fiscal",
+    "fecha_utc": "2026-12-05T18:00:37+00:00",
+    "sha256": "00e993504eb7f395e689557ecb88c14d3aac16a13c5c215e26c5969cbc257faa",
+    "url": "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/7e45627e-1f7e-4e21-ae59-d520634fc63f/SRI_Presion_Fiscal.csv"
+  },
+  {
+    "archivo_id": "recaudacion_2025",
+    "bytes": 100563014,
+    "codificacion": "latin-1",
+    "familia_id": "recaudacion",
+    "fecha_utc": "2026-12-05T18:00:33+00:00",
+    "sha256": "d6ec28197b6b85f2ce05cf12c076d34556e7c99cff49e4ad6d0995639fed1c4d",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/sri_recaudacion_2025.csv"
+  },
+  {
+    "archivo_id": "sercop_auctions_2025",
+    "bytes": 3078924,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_auctions",
+    "fecha_utc": "2026-12-05T17:50:35+00:00",
+    "sha256": "5bacc043889dd9105de74f9467d9fad746f921cb919d9fb622d7973a539f14f5",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_auctions_stages_2025",
+    "bytes": 3138981,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_auctions_stages",
+    "fecha_utc": "2026-12-05T17:50:36+00:00",
+    "sha256": "de9881a210e9d731f8eb48875a4371edb986ca5f52f58cdbee91e20266ad18f0",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_auctions_stages_bids_2025",
+    "bytes": 40013796,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_auctions_stages_bids",
+    "fecha_utc": "2026-12-05T17:50:36+00:00",
+    "sha256": "2aa937927bd5bb35693442180d22811923a7d2230707c41d9274f5c49193c9f3",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_auctions_stages_bids_tenderers_2025",
+    "bytes": 35883485,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_auctions_stages_bids_tenderers",
+    "fecha_utc": "2026-12-05T17:50:39+00:00",
+    "sha256": "5a77439f714421e0b1310d82afb1ceb586be104b793f27a93a2d0e3a4f92c255",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_auctions_stages_rounds_2025",
+    "bytes": 4540059,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_auctions_stages_rounds",
+    "fecha_utc": "2026-12-05T17:50:41+00:00",
+    "sha256": "c57ae5388cff9bbd62428ee221a95bfe5841f78e67193404ba4a322f9a6147da",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_auctions_winningbids_2025",
+    "bytes": 4026147,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_auctions_winningbids",
+    "fecha_utc": "2026-12-05T17:50:42+00:00",
+    "sha256": "b856a0b201d270d4f12a23c73d5517c67fca25937f7d79b33cefea75614b2c63",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_auctions_winningbids_tenderers_2025",
+    "bytes": 3517256,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_auctions_winningbids_tenderers",
+    "fecha_utc": "2026-12-05T17:50:42+00:00",
+    "sha256": "978078b9f2abc757d27a05705604f7fd8d134ddaae599f9182db11aa09a27f5b",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_awards_2025",
+    "bytes": 20380892,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_awards",
+    "fecha_utc": "2026-12-05T18:13:45+00:00",
+    "sha256": "54da4cd67dda05db4ff36c27e917a1d4becaf199423f66785d11d7efb3affd3e",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_awards_items_2025",
+    "bytes": 49024127,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_awards_items",
+    "fecha_utc": "2026-12-05T17:50:45+00:00",
+    "sha256": "8998211b333c72e234b30d820726fa874d1ac67971543421dff1db9a00df0d69",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_awards_items_additionalclassifications_2025",
+    "bytes": 63166092,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_awards_items_additionalclassifications",
+    "fecha_utc": "2026-12-05T17:50:47+00:00",
+    "sha256": "9df9dd0a76ba65e92c63ac1c15692c2e7641ebd3cac55d0fd5310c28f54463cc",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_awards_items_valuebreakdown_2025",
+    "bytes": 62299753,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_awards_items_valuebreakdown",
+    "fecha_utc": "2026-12-05T17:50:52+00:00",
+    "sha256": "c79e84fe3a85068017d99210771e6dc51b50135003535b2ccef1d9126122b6b1",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_awards_suppliers_2025",
+    "bytes": 20505047,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_awards_suppliers",
+    "fecha_utc": "2026-12-05T17:50:58+00:00",
+    "sha256": "f23f7ef13dccf13cae0df5b51db7aef2c172d6c68c49fcad3532f265f704ef7e",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_bids_details_2025",
+    "bytes": 327995,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_bids_details",
+    "fecha_utc": "2026-12-05T17:51:00+00:00",
+    "sha256": "e8095bae498afd313b37265d080369b1c889f147b64378d68c7d1ec124edc714",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_bids_details_tenderers_2025",
+    "bytes": 380809,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_bids_details_tenderers",
+    "fecha_utc": "2026-12-05T17:51:00+00:00",
+    "sha256": "680fe56aa6e60c420d2e668cd0eede3a64a52a0a79d466c9819822f2e6b75bca",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_bids_statistics_2025",
+    "bytes": 1061533,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_bids_statistics",
+    "fecha_utc": "2026-12-05T17:51:00+00:00",
+    "sha256": "fda673844edc343b6c0c25669ebe4c9b74ee3432b5f8388546c1e0f04e9fbd98",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_contracts_2025",
+    "bytes": 19728151,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_contracts",
+    "fecha_utc": "2026-12-05T17:51:00+00:00",
+    "sha256": "093032ed8a2a28c01adac70ffc6a7a525c0e380517657faa1511586bc18a7e38",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_main_2025",
+    "bytes": 296114112,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_main",
+    "fecha_utc": "2026-12-05T18:13:49+00:00",
+    "sha256": "f0046d56bd0bec0d1a11c72f5255a624dd60e70ca6295e890f2bd4a4c2aefe65",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_parties_2025",
+    "bytes": 132251129,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_parties",
+    "fecha_utc": "2026-12-05T18:13:30+00:00",
+    "sha256": "e445d1989c472247218abc6721fc4ec0d0c0918429258f38b3a3c8ef074dce32",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_relatedprocesses_2025",
+    "bytes": 20633111,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_relatedprocesses",
+    "fecha_utc": "2026-12-05T17:54:54+00:00",
+    "sha256": "6ab3252168b1b87d51b50849c3e1c6fe28103cf7a893c8f59350a74abed99ae1",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_tender_enquiries_2025",
+    "bytes": 170680692,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_tender_enquiries",
+    "fecha_utc": "2026-12-05T18:13:38+00:00",
+    "sha256": "85e65ac1c666b33558fa6067b65eaffee89862f7025777c7211bea5415b5a4e2",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_tender_items_2025",
+    "bytes": 29281341,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_tender_items",
+    "fecha_utc": "2026-12-05T17:55:06+00:00",
+    "sha256": "bbb111c4c2f92f9ed62a3dafaf8ea634f827c7e4dece4528de61044222535023",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_tender_items_additionalclassifications_2025",
+    "bytes": 36552575,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_tender_items_additionalclassifications",
+    "fecha_utc": "2026-12-05T17:55:08+00:00",
+    "sha256": "e12f7b0b15b442ca45ed6ca3b088a1d83fdeb5c6a03246ddece5c67f1dbf347e",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_tender_lots_2025",
+    "bytes": 4228456,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_tender_lots",
+    "fecha_utc": "2026-12-05T17:55:10+00:00",
+    "sha256": "d72d8fe49c187967aaae2aabc6b6d7dcd8d59e562f4c2d7e4249b66b23197571",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "sercop_tender_tenderers_2025",
+    "bytes": 27004279,
+    "codificacion": "utf-8",
+    "familia_id": "sercop_tender_tenderers",
+    "fecha_utc": "2026-12-05T17:55:11+00:00",
+    "sha256": "069fd3a47508675d8d29ba0223e34550511844ff8741316434d0ca2420bb07e3",
+    "url": "https://data.open-contracting.org/en/publication/110/download?name=2025.csv.tar.gz"
+  },
+  {
+    "archivo_id": "vehiculos_nuevos_2017",
+    "bytes": 40975085,
+    "codificacion": "latin-1",
+    "familia_id": "vehiculos_nuevos",
+    "fecha_utc": "2026-12-05T17:59:28+00:00",
+    "sha256": "addb221d2acdbad251848d50facf822ee1a86420c0c917e3b31114fc610a8dd3",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2017.csv"
+  },
+  {
+    "archivo_id": "vehiculos_nuevos_2018",
+    "bytes": 61050411,
+    "codificacion": "latin-1",
+    "familia_id": "vehiculos_nuevos",
+    "fecha_utc": "2026-12-05T17:59:33+00:00",
+    "sha256": "22f8cfc8fe94c9f9938fdb6e1a344f4158bdbf69e6146f7a06fd7f51e5d3f181",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2018.csv"
+  },
+  {
+    "archivo_id": "vehiculos_nuevos_2019",
+    "bytes": 64399472,
+    "codificacion": "latin-1",
+    "familia_id": "vehiculos_nuevos",
+    "fecha_utc": "2026-12-05T17:59:37+00:00",
+    "sha256": "d6e5ef40379a07f384cd9d8f5793d750e4a2c3ca825a044825ff0f3550a2d9ad",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2019.csv"
+  },
+  {
+    "archivo_id": "vehiculos_nuevos_2020",
+    "bytes": 50238321,
+    "codificacion": "latin-1",
+    "familia_id": "vehiculos_nuevos",
+    "fecha_utc": "2026-12-05T17:59:41+00:00",
+    "sha256": "4eba1f74c402ace8789d1d68249cefd83ae1d6e903e873842ed50f7e3c0a179a",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2020.csv"
+  },
+  {
+    "archivo_id": "vehiculos_nuevos_2021",
+    "bytes": 112289200,
+    "codificacion": "latin-1",
+    "familia_id": "vehiculos_nuevos",
+    "fecha_utc": "2026-12-05T17:59:50+00:00",
+    "sha256": "46356e45ab52284ab24a5e3922eb24748b9fa8a6fd811e0301c3350d74432096",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2021.csv"
+  },
+  {
+    "archivo_id": "vehiculos_nuevos_2022",
+    "bytes": 105486924,
+    "codificacion": "latin-1",
+    "familia_id": "vehiculos_nuevos",
+    "fecha_utc": "2026-12-05T17:59:58+00:00",
+    "sha256": "5c26bab80367e1f0b05e087f09545ca914c4a2bca7d4d71820fe29affac64cc6",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2022.csv"
+  },
+  {
+    "archivo_id": "vehiculos_nuevos_2023",
+    "bytes": 91106215,
+    "codificacion": "latin-1",
+    "familia_id": "vehiculos_nuevos",
+    "fecha_utc": "2026-12-05T18:00:05+00:00",
+    "sha256": "8fc5d1ee8e84ee318f832e561d335782a1142bd7b18bc370356746a4eadd8478",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2023.csv"
+  },
+  {
+    "archivo_id": "vehiculos_nuevos_2024",
+    "bytes": 75645106,
+    "codificacion": "latin-1",
+    "familia_id": "vehiculos_nuevos",
+    "fecha_utc": "2026-12-05T18:00:12+00:00",
+    "sha256": "e1d8996049ba63ac04709c49a251df9943491025816319d3b1ab8c1e09565d3f",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2024.csv"
+  },
+  {
+    "archivo_id": "vehiculos_nuevos_2025",
+    "bytes": 78667373,
+    "codificacion": "latin-1",
+    "familia_id": "vehiculos_nuevos",
+    "fecha_utc": "2026-12-05T18:00:18+00:00",
+    "sha256": "5d288127ce9a47a3dd6582b9d3be4d7bd8553c5e8acb2ad9fa5df4ee891b0273",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2025.csv"
+  },
+  {
+    "archivo_id": "vehiculos_nuevos_2026",
+    "bytes": 98248153,
+    "codificacion": "utf-8",
+    "familia_id": "vehiculos_nuevos",
+    "fecha_utc": "2026-12-05T18:00:26+00:00",
+    "sha256": "58847e23b3950de19e14349bae382015306f29636ab6b5ff46f46cc252f94d4b",
+    "url": "https://descargas.sri.gob.ec/download/datosAbiertos/SRI_Vehiculos_Nuevos_2026.csv"
+  },
+  {
+    "archivo_id": "ventas_compras_2025",
+    "bytes": 5173713,
+    "codificacion": "utf-8",
+    "familia_id": "ventas_compras",
+    "fecha_utc": "2026-12-05T18:00:35+00:00",
+    "sha256": "bc4cf153ffe2372e09dac417ecb7746be2f7773d78f1e5463fdec39b59498c7f",
+    "url": "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/41a94fef-2f40-46b3-8b8b-8a1621467b6a/sri_ventas_2025.csv"
+  }
+]

@@ -1,0 +1,323 @@
+{
+  "archivo_id": "presion_fiscal",
+  "codificacion": "latin-1",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 0.000595,
+      "clave": "REGION",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 2,
+      "nombre_original": "Region",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "booleano",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.012188,
+      "clave": "PAIS",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 41,
+      "nombre_original": "País",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 84,
+          "valor": "Alemania"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Argentina"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Austria"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Brasil"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Bélgica"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Chile"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Colombia"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Costa Rica"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Dinamarca"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "El Salvador"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Eslovenia"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "España"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Estonia"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Finlandia"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Francia"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Grecia"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Guatemala"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Honduras"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Hungría"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Irlanda"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Islandia"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Italia"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Luxemburgo"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "México"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Nicaragua"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Noruega"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Nueva Zelanda"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Panamá"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Paraguay"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Perú"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Portugal"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Reino Unido"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "República Checa"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "República Dominicana"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "República Eslovaca"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Suecia"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Suiza"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Turquía"
+        },
+        {
+          "frecuencia": 84,
+          "valor": "Uruguay"
+        },
+        {
+          "frecuencia": 66,
+          "valor": "Ecuador"
+        },
+        {
+          "frecuencia": 22,
+          "valor": "Ecuador*"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.00654,
+      "clave": "ANO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 22,
+      "nombre_original": "Año",
+      "numerico": {
+        "cuantiles": {
+          "p05": 2005.0,
+          "p25": 2009.0,
+          "p50": 2014.0,
+          "p75": 2019.0,
+          "p95": 2023.0
+        },
+        "desv": 6.064463,
+        "max": 2025,
+        "media": 2014.01308,
+        "mediana": 2014.0,
+        "min": 2004
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.96849,
+      "clave": "PRESION",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 3258,
+      "nombre_original": "%_Presion",
+      "numerico": {
+        "cuantiles": {
+          "p05": 0.002627,
+          "p25": 0.034295,
+          "p50": 0.126855,
+          "p75": 0.230742,
+          "p95": 0.394044
+        },
+        "desv": 0.124254,
+        "max": 0.498449,
+        "media": 0.147729,
+        "mediana": 0.126855,
+        "min": 0.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.001189,
+      "clave": "TIPO_PRESION",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 4,
+      "nombre_original": "Tipo_Presion",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 841,
+          "valor": "Contribuciones a la Seguridad Social"
+        },
+        {
+          "frecuencia": 841,
+          "valor": "Presión Fiscal"
+        },
+        {
+          "frecuencia": 841,
+          "valor": "Presión Tributaria Gobierno Central"
+        },
+        {
+          "frecuencia": 841,
+          "valor": "Presión Tributaria Gobierno Subnacional"
+        }
+      ],
+      "valores_unicos_completos": true
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "presion_fiscal",
+  "n_columnas": 5,
+  "n_filas": 3364,
+  "normalizacion": {
+    "alias_aplicados": {
+      "ANO": "Año",
+      "PAIS": "País",
+      "PRESION": "%_Presion",
+      "REGION": "Region",
+      "TIPO_PRESION": "Tipo_Presion"
+    },
+    "decimales": {
+      "PRESION": {
+        "decimal": ",",
+        "miles": null,
+        "n_fallos": 0
+      }
+    },
+    "fechas": {}
+  },
+  "separador": ";",
+  "sha256_origen": "00e993504eb7f395e689557ecb88c14d3aac16a13c5c215e26c5969cbc257faa"
+}

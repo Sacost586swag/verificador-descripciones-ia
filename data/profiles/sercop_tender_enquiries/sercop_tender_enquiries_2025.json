@@ -1,0 +1,181 @@
+{
+  "archivo_id": "sercop_tender_enquiries_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 1.0,
+      "clave": "ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 222064,
+      "nombre_original": "id",
+      "numerico": {
+        "cuantiles": {
+          "p05": 3394403.15,
+          "p25": 3597813.5,
+          "p50": 3693849.5,
+          "p75": 3768147.25,
+          "p95": 3971999.2
+        },
+        "desv": 165678.966677,
+        "max": 4065816,
+        "media": 3696004.566409,
+        "mediana": 3693849.5,
+        "min": 3238748
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.002959,
+      "clave": "DATE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 657,
+      "nombre_original": "date",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 25,
+        "long_media": 25.0,
+        "long_min": 25
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.003226,
+      "clave": "DATEANSWERED",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 12491,
+      "n_unicos": 676,
+      "nombre_original": "dateAnswered",
+      "numerico": null,
+      "pct_nulos": 5.624955,
+      "texto": {
+        "long_max": 25,
+        "long_media": 25.0,
+        "long_min": 25
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.085894,
+      "clave": "MAIN_OCID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 19074,
+      "nombre_original": "main_ocid",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 68,
+        "long_media": 37.809339,
+        "long_min": 31
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.085894,
+      "clave": "MAIN_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 19074,
+      "nombre_original": "main_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 94,
+        "long_media": 63.809339,
+        "long_min": 57
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.085894,
+      "clave": "TENDER_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 19074,
+      "nombre_original": "tender_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 56,
+        "long_media": 25.809339,
+        "long_min": 19
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [
+    {
+      "motivo": "lista",
+      "nombre_original": "answer"
+    },
+    {
+      "motivo": "lista",
+      "nombre_original": "description"
+    },
+    {
+      "motivo": "lista",
+      "nombre_original": "author_id"
+    },
+    {
+      "motivo": "lista",
+      "nombre_original": "author_name"
+    }
+  ],
+  "familia_id": "sercop_tender_enquiries",
+  "n_columnas": 6,
+  "n_filas": 222064,
+  "normalizacion": {
+    "alias_aplicados": {
+      "ANSWER": "answer",
+      "AUTHOR_ID": "author_id",
+      "AUTHOR_NAME": "author_name",
+      "DATE": "date",
+      "DATEANSWERED": "dateAnswered",
+      "DESCRIPTION": "description",
+      "ID": "id",
+      "MAIN_ID": "main_id",
+      "MAIN_OCID": "main_ocid",
+      "TENDER_ID": "tender_id"
+    },
+    "decimales": {},
+    "fechas": {}
+  },
+  "separador": ",",
+  "sha256_origen": "85e65ac1c666b33558fa6067b65eaffee89862f7025777c7211bea5415b5a4e2"
+}

@@ -95,3 +95,19 @@ def test_errores(tmp_path, monkeypatch, capsys):
     RUTA_MANIFIESTO.unlink()
     assert main(["profile", "--familia", FAMILIA]) == 1
     assert "manifiesto" in capsys.readouterr().err
+
+
+def test_muestra_descarta_dato_personal_embebido(tmp_path, monkeypatch, capsys):
+    from ia5.normalizacion import ruta_procesado
+    _entorno(tmp_path, monkeypatch)
+    ruta = ruta_procesado(FAMILIA, ARCHIVO)
+    df = pd.read_csv(ruta, dtype=str, keep_default_na=False)
+    df.loc[:9, "MARCA"] = "FIXTURE_ oferente RUC 0912345678001 y persona@ejemplo.test"
+    df.to_csv(ruta, index=False, encoding="utf-8", lineterminator="\n")
+    capsys.readouterr()
+    assert main(["profile", "--familia", FAMILIA]) == 0
+    err = capsys.readouterr().err
+    texto = ruta_muestra(FAMILIA, ARCHIVO).read_text(encoding="utf-8")
+    assert "0912345678001" not in texto and "@" not in texto
+    assert "descartadas por dato personal" in err and "0912345678001" not in err
+    assert len(pd.read_csv(ruta_muestra(FAMILIA, ARCHIVO), dtype=str)) < 20

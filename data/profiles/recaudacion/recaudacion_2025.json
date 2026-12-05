@@ -1,0 +1,692 @@
+{
+  "archivo_id": "recaudacion_2025",
+  "codificacion": "latin-1",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 1e-06,
+      "clave": "ANIO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1,
+      "nombre_original": "ANIO",
+      "numerico": {
+        "cuantiles": {
+          "p05": 2025.0,
+          "p25": 2025.0,
+          "p50": 2025.0,
+          "p75": 2025.0,
+          "p95": 2025.0
+        },
+        "desv": 0.0,
+        "max": 2025,
+        "media": 2025.0,
+        "mediana": 2025.0,
+        "min": 2025
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.7e-05,
+      "clave": "MES",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 12,
+      "nombre_original": "MES",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 64223,
+          "valor": "07 Julio"
+        },
+        {
+          "frecuencia": 62445,
+          "valor": "03 Marzo"
+        },
+        {
+          "frecuencia": 61364,
+          "valor": "04 Abril"
+        },
+        {
+          "frecuencia": 60362,
+          "valor": "06 Junio"
+        },
+        {
+          "frecuencia": 59216,
+          "valor": "01 Enero"
+        },
+        {
+          "frecuencia": 59187,
+          "valor": "05 Mayo"
+        },
+        {
+          "frecuencia": 58093,
+          "valor": "02 Febrero"
+        },
+        {
+          "frecuencia": 56180,
+          "valor": "08 Agosto"
+        },
+        {
+          "frecuencia": 55988,
+          "valor": "09 Septiembre"
+        },
+        {
+          "frecuencia": 54718,
+          "valor": "10 Octubre"
+        },
+        {
+          "frecuencia": 53230,
+          "valor": "12 Diciembre"
+        },
+        {
+          "frecuencia": 51283,
+          "valor": "11 Noviembre"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 2.2e-05,
+      "clave": "GRUPO_IMPUESTO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 15,
+      "nombre_original": "GRUPO_IMPUESTO",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 186918,
+          "valor": "IMPUESTO AL VALOR AGREGADO"
+        },
+        {
+          "frecuencia": 168586,
+          "valor": "IMPUESTO A LA RENTA GLOBAL"
+        },
+        {
+          "frecuencia": 97657,
+          "valor": "IMPUESTO A LOS VEHICULOS MOTORIZADOS"
+        },
+        {
+          "frecuencia": 80873,
+          "valor": "MULTAS TRIBUTARIAS"
+        },
+        {
+          "frecuencia": 73434,
+          "valor": "INTERESES TRIBUTARIOS"
+        },
+        {
+          "frecuencia": 49974,
+          "valor": "OTROS NO TRIBUTARIOS"
+        },
+        {
+          "frecuencia": 15109,
+          "valor": "IMPUESTO A LOS CONSUMOS ESPECIALES"
+        },
+        {
+          "frecuencia": 8320,
+          "valor": "SALIDA DE DIVISAS"
+        },
+        {
+          "frecuencia": 5542,
+          "valor": "IMPUESTOS FOMENTO AMBIENTAL"
+        },
+        {
+          "frecuencia": 4089,
+          "valor": "CONTRIBUCIONES"
+        },
+        {
+          "frecuencia": 2184,
+          "valor": "DEPURACION"
+        },
+        {
+          "frecuencia": 1830,
+          "valor": "IMP MINERAS"
+        },
+        {
+          "frecuencia": 1762,
+          "valor": "IMP ACTIVOS EN EL EXTERIOR"
+        },
+        {
+          "frecuencia": 6,
+          "valor": "IMP TIERRAS RURALES"
+        },
+        {
+          "frecuencia": 5,
+          "valor": "IMP.ING EXTRAORD. RECUR.NO RENO"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 3.6e-05,
+      "clave": "SUBGRUPO_IMPUESTO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 25,
+      "nombre_original": "SUBGRUPO_IMPUESTO",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 168586,
+          "valor": "RENTA OPERACIONES INTERNAS"
+        },
+        {
+          "frecuencia": 167930,
+          "valor": "IVA OPERACIONES INTERNAS"
+        },
+        {
+          "frecuencia": 80873,
+          "valor": "MULTAS TRIBUTARIAS (MTR)"
+        },
+        {
+          "frecuencia": 66044,
+          "valor": "IMPUESTO A LOS VEHICULOS MOTORIZADOS  (IVMT)"
+        },
+        {
+          "frecuencia": 64544,
+          "valor": "INTERES POR MORA TRIBUTARIA"
+        },
+        {
+          "frecuencia": 42604,
+          "valor": "MULTAS NO TRIBUTARIAS (MULT. NO TRIB.)"
+        },
+        {
+          "frecuencia": 31613,
+          "valor": "TRANSFERENCIA DE DOMINIO VEHICULOS"
+        },
+        {
+          "frecuencia": 18988,
+          "valor": "IVA IMPORTACIONES"
+        },
+        {
+          "frecuencia": 12962,
+          "valor": "ICE OPERACIONES INTERNAS"
+        },
+        {
+          "frecuencia": 8890,
+          "valor": "INTERES POR MORA TRIBUTARIA CAE"
+        },
+        {
+          "frecuencia": 8320,
+          "valor": "IMPUESTO A LA SALIDA DE DIVISAS (IMPSD)"
+        },
+        {
+          "frecuencia": 6635,
+          "valor": "PATENTES MUNICIPALES"
+        },
+        {
+          "frecuencia": 4766,
+          "valor": "IMP. AMBIENTAL A LA CONTAMINACION VEHICULAR"
+        },
+        {
+          "frecuencia": 4087,
+          "valor": "CONTRIBUCIONES INTERNAS"
+        },
+        {
+          "frecuencia": 2184,
+          "valor": "DEPURACION"
+        },
+        {
+          "frecuencia": 2147,
+          "valor": "ICE IMPORTACIONES"
+        },
+        {
+          "frecuencia": 1830,
+          "valor": "MINERAS"
+        },
+        {
+          "frecuencia": 1762,
+          "valor": "ACTIVOS EN EL EXTERIOR (IAE)"
+        },
+        {
+          "frecuencia": 776,
+          "valor": "IMP. REDIMIBLE A LAS BOTELLAS PLASTICAS NO RETORNABLES"
+        },
+        {
+          "frecuencia": 731,
+          "valor": "OTROS INGRESOS (OTR. ING.)"
+        },
+        {
+          "frecuencia": 6,
+          "valor": "IMP TIERRA RURAL"
+        },
+        {
+          "frecuencia": 5,
+          "valor": "IMP.ING. EXTRAORD.RECUR.NO RENOVABLES"
+        },
+        {
+          "frecuencia": 3,
+          "valor": "INTERESES NO TRIBUTARIOS (INT. NO TRIB.)"
+        },
+        {
+          "frecuencia": 2,
+          "valor": "CONTRIBUCIONES EXTERNAS"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "DEVOLUCIONES ( CAT )"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.000205,
+      "clave": "IMPUESTO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 143,
+      "nombre_original": "IMPUESTO",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 80,
+        "long_media": 25.230088,
+        "long_min": 10
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 6e-06,
+      "clave": "GRAN_CONTRIBUYENTE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 4,
+      "nombre_original": "GRAN_CONTRIBUYENTE",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 684969,
+          "valor": "NO"
+        },
+        {
+          "frecuencia": 5113,
+          "valor": "S"
+        },
+        {
+          "frecuencia": 3623,
+          "valor": "G"
+        },
+        {
+          "frecuencia": 2584,
+          "valor": "Q"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 3.7e-05,
+      "clave": "CODIGO_OPERA_FAMILIA",
+      "es_codigo": true,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 26,
+      "nombre_original": "CODIGO_OPERA_FAMILIA",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "config",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 86091,
+          "valor": "G"
+        },
+        {
+          "frecuencia": 61293,
+          "valor": "A"
+        },
+        {
+          "frecuencia": 56013,
+          "valor": "M"
+        },
+        {
+          "frecuencia": 51501,
+          "valor": "C"
+        },
+        {
+          "frecuencia": 50345,
+          "valor": "H"
+        },
+        {
+          "frecuencia": 49351,
+          "valor": "S"
+        },
+        {
+          "frecuencia": 38941,
+          "valor": "I"
+        },
+        {
+          "frecuencia": 37456,
+          "valor": "F"
+        },
+        {
+          "frecuencia": 32610,
+          "valor": "L"
+        },
+        {
+          "frecuencia": 31688,
+          "valor": "Q"
+        },
+        {
+          "frecuencia": 31425,
+          "valor": "N"
+        },
+        {
+          "frecuencia": 26075,
+          "valor": "P"
+        },
+        {
+          "frecuencia": 23854,
+          "valor": "J"
+        },
+        {
+          "frecuencia": 21619,
+          "valor": "R"
+        },
+        {
+          "frecuencia": 15390,
+          "valor": "NO TIENE"
+        },
+        {
+          "frecuencia": 14031,
+          "valor": "O"
+        },
+        {
+          "frecuencia": 13369,
+          "valor": "V"
+        },
+        {
+          "frecuencia": 12909,
+          "valor": "K"
+        },
+        {
+          "frecuencia": 11971,
+          "valor": "B"
+        },
+        {
+          "frecuencia": 10687,
+          "valor": "E"
+        },
+        {
+          "frecuencia": 5460,
+          "valor": "D"
+        },
+        {
+          "frecuencia": 5241,
+          "valor": "T"
+        },
+        {
+          "frecuencia": 4566,
+          "valor": "W"
+        },
+        {
+          "frecuencia": 3704,
+          "valor": "X"
+        },
+        {
+          "frecuencia": 632,
+          "valor": "U"
+        },
+        {
+          "frecuencia": 67,
+          "valor": "9"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 4e-06,
+      "clave": "TIPO_CONTRIBUYENTE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 3,
+      "nombre_original": "TIPO_CONTRIBUYENTE",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 398655,
+          "valor": "PERSONAS NATURALES"
+        },
+        {
+          "frecuencia": 182914,
+          "valor": "SOCIEDADES"
+        },
+        {
+          "frecuencia": 114720,
+          "valor": "NO TIENE"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 3.6e-05,
+      "clave": "PROVINCIA",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 25,
+      "nombre_original": "PROVINCIA",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 94648,
+          "valor": "GUAYAS"
+        },
+        {
+          "frecuencia": 69858,
+          "valor": "MANABI"
+        },
+        {
+          "frecuencia": 54260,
+          "valor": "PICHINCHA"
+        },
+        {
+          "frecuencia": 42622,
+          "valor": "EL ORO"
+        },
+        {
+          "frecuencia": 38764,
+          "valor": "LOS RIOS"
+        },
+        {
+          "frecuencia": 38195,
+          "valor": "AZUAY"
+        },
+        {
+          "frecuencia": 34853,
+          "valor": "LOJA"
+        },
+        {
+          "frecuencia": 32074,
+          "valor": "TUNGURAHUA"
+        },
+        {
+          "frecuencia": 27031,
+          "valor": "CHIMBORAZO"
+        },
+        {
+          "frecuencia": 26814,
+          "valor": "COTOPAXI"
+        },
+        {
+          "frecuencia": 24510,
+          "valor": "IMBABURA"
+        },
+        {
+          "frecuencia": 23280,
+          "valor": "ESMERALDAS"
+        },
+        {
+          "frecuencia": 23242,
+          "valor": "MORONA SANTIAGO"
+        },
+        {
+          "frecuencia": 20835,
+          "valor": "CAÑAR"
+        },
+        {
+          "frecuencia": 20141,
+          "valor": "ZAMORA CHINCHIPE"
+        },
+        {
+          "frecuencia": 17379,
+          "valor": "SUCUMBIOS"
+        },
+        {
+          "frecuencia": 16597,
+          "valor": "BOLIVAR"
+        },
+        {
+          "frecuencia": 14827,
+          "valor": "CARCHI"
+        },
+        {
+          "frecuencia": 14476,
+          "valor": "SANTO DOMINGO DE LOS TSÁCHILAS"
+        },
+        {
+          "frecuencia": 14373,
+          "valor": "SANTA ELENA"
+        },
+        {
+          "frecuencia": 13791,
+          "valor": "ORELLANA"
+        },
+        {
+          "frecuencia": 13185,
+          "valor": "NAPO"
+        },
+        {
+          "frecuencia": 10669,
+          "valor": "PASTAZA"
+        },
+        {
+          "frecuencia": 9528,
+          "valor": "GALAPAGOS"
+        },
+        {
+          "frecuencia": 337,
+          "valor": "NO TIENE"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.000317,
+      "clave": "CANTON",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 221,
+      "nombre_original": "CANTON",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 27,
+        "long_media": 8.583689,
+        "long_min": 3
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.278425,
+      "clave": "VALOR_RECAUDADO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 193864,
+      "nombre_original": "VALOR_RECAUDADO",
+      "numerico": {
+        "cuantiles": {
+          "p05": 0.0,
+          "p25": 0.0,
+          "p50": 34.29,
+          "p75": 484.53,
+          "p95": 17226.466
+        },
+        "desv": 814381.79187,
+        "max": 168069620.73,
+        "media": 30879.233959,
+        "mediana": 34.29,
+        "min": 0.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "recaudacion",
+  "n_columnas": 11,
+  "n_filas": 696289,
+  "normalizacion": {
+    "alias_aplicados": {},
+    "decimales": {
+      "VALOR_RECAUDADO": {
+        "decimal": ",",
+        "miles": null,
+        "n_fallos": 0
+      }
+    },
+    "fechas": {}
+  },
+  "separador": "|",
+  "sha256_origen": "d6ec28197b6b85f2ce05cf12c076d34556e7c99cff49e4ad6d0995639fed1c4d"
+}

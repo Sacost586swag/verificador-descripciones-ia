@@ -1,0 +1,232 @@
+{
+  "archivo_id": "sercop_awards_items_valuebreakdown_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 0.028149,
+      "clave": "ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 9910,
+      "nombre_original": "id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 24,
+        "long_media": 19.460014,
+        "long_min": 13
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.7e-05,
+      "clave": "DESCRIPTION",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 6,
+      "nombre_original": "description",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 88013,
+          "valor": "Descuento por producto"
+        },
+        {
+          "frecuencia": 88013,
+          "valor": "Precio unitario"
+        },
+        {
+          "frecuencia": 88013,
+          "valor": "Total por producto"
+        },
+        {
+          "frecuencia": 76816,
+          "valor": "Iva por producto 15%"
+        },
+        {
+          "frecuencia": 11078,
+          "valor": "Iva por producto 0%"
+        },
+        {
+          "frecuencia": 119,
+          "valor": "Iva por producto 5%"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.040457,
+      "clave": "VALUE_AMOUNT",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 14243,
+      "nombre_original": "value_amount",
+      "numerico": {
+        "cuantiles": {
+          "p05": 0.0,
+          "p25": 0.0,
+          "p50": 0.5835,
+          "p75": 3.618044,
+          "p95": 95.7846
+        },
+        "desv": 1306.068599,
+        "max": 126327.5,
+        "media": 63.564588,
+        "mediana": 0.5835,
+        "min": 0.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 3e-06,
+      "clave": "VALUE_CURRENCY",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1,
+      "nombre_original": "value_currency",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 352052,
+          "valor": "USD"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.236553,
+      "clave": "MAIN_OCID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 83279,
+      "nombre_original": "main_ocid",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 43,
+        "long_media": 35.447252,
+        "long_min": 34
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.236553,
+      "clave": "MAIN_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 83279,
+      "nombre_original": "main_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 69,
+        "long_media": 61.447252,
+        "long_min": 60
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.236363,
+      "clave": "AWARDS_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 83212,
+      "nombre_original": "awards_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 17,
+        "long_media": 17.0,
+        "long_min": 17
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.006402,
+      "clave": "AWARDS_ITEMS_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 2254,
+      "nombre_original": "awards_items_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 10,
+        "long_media": 9.773624,
+        "long_min": 9
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "sercop_awards_items_valuebreakdown",
+  "n_columnas": 8,
+  "n_filas": 352052,
+  "normalizacion": {
+    "alias_aplicados": {
+      "AWARDS_ID": "awards_id",
+      "AWARDS_ITEMS_ID": "awards_items_id",
+      "DESCRIPTION": "description",
+      "ID": "id",
+      "MAIN_ID": "main_id",
+      "MAIN_OCID": "main_ocid",
+      "VALUE_AMOUNT": "value_amount",
+      "VALUE_CURRENCY": "value_currency"
+    },
+    "decimales": {
+      "VALUE_AMOUNT": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      }
+    },
+    "fechas": {}
+  },
+  "separador": ",",
+  "sha256_origen": "c79e84fe3a85068017d99210771e6dc51b50135003535b2ccef1d9126122b6b1"
+}

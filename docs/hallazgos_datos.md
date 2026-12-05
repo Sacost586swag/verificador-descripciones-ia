@@ -4,6 +4,8 @@ Investigación hecha el 2026-12-04 y 2026-12-05 sobre las páginas oficiales y s
 
 ## Conteo alcanzado
 
+> Estas cifras son la estimación previa a la ejecución. Las medidas reales (perfiles, 2026-12-05) están en «Ejecución real» más abajo y las sustituyen.
+
 | Medida | SRI | SERCOP | Total |
 |---|---|---|---|
 | Familias admitidas (licencia leída) | 15 | 24 | 39 |
@@ -12,8 +14,8 @@ Investigación hecha el 2026-12-04 y 2026-12-05 sobre las páginas oficiales y s
 | Columnas tras quitar las excluidas explícitas | 121 | 2097 | 2218 |
 | Columnas con menos de 90 % de nulos (estimación de «descriptibles») | 121 | 201 | 322 |
 
-- Meta 15 familias: se alcanza solo con el SRI (15 con Vehículos Nuevos). SERCOP suma 24 por decisión del usuario (una familia por tabla CSV).
-- Meta 150 columnas: SRI solo llega a 121. Con SERCOP se supera. Ojo: `sercop_main` tiene 1922 columnas, de las cuales 1881 son `contracts_N_*` repetidas (209 contratos x 9 campos) casi vacías. Sin ellas `sercop_main` aporta 41 base (37 tras excluir 4). La cifra honesta es la última fila (322), sobre las primeras 1,5 millones de filas como máximo.
+- Meta 15 familias: la estimación daba 15 solo con el SRI. Tras la ejecución real, el SRI perfilado es 14 (`autorizados_oficio` falló) y 13 si `cierres` e `inscripciones` (Jaccard 1,00) son UNA familia. SERCOP suma por decisión del usuario una familia por tabla CSV (F2); el total 36 depende de esa decisión, y las tablas SERCOP comparten `main_ocid`.
+- Meta 150 columnas: SRI solo llega a 121. Con SERCOP se supera. Ojo: `sercop_main` tiene 1922 columnas, de las cuales 1881 son `contracts_N_*` repetidas (209 contratos x 9 campos) casi vacías. Sin ellas `sercop_main` aporta 41 base (37 tras excluir 4). La cifra honesta de la estimación era la última fila (322); ver la medida real abajo (2179 con `sercop_main`, 262 sin ella).
 - «Descriptible» está sin definir con precisión: la cifra es una estimación (columnas no excluidas con menos de 90 % de nulos). La define `resumen_corpus.json` en T01-16.
 
 ## Recuento de familias
@@ -176,3 +178,42 @@ Hechos y decisiones:
 5. Unidades (todas), incluida la de `value_amount` de SERCOP y `TOTAL` de las estadísticas del RUC.
 6. `autorizados_oficio`: lectura con filas malformadas y posible cp1252.
 7. Tolerancia decimal de `presion_fiscal` y alias de 2017 y de `PERSONA NATURAL - SOCIEDAD`.
+
+## Ejecución real (T01-24, 2026-12-05)
+
+Comandos: `download` (86 s; 22 archivos automáticos, todos con el SHA-256 esperado), `normalize` (381 s), `normalize --diagnostico --familia vehiculos_nuevos` (37 s), `profile --resumen` (216 s). `configs/units.yaml` no existe: todas las unidades salen `null`.
+
+### Conteos (tal como salen de `data/profiles/resumen_corpus.json`)
+
+| Medida | Valor |
+|---|---|
+| `n_familias` | 36 |
+| `n_columnas_descriptibles` | 2179 (262 sin `sercop_main`) |
+| Familias admitidas en `sources.yaml` | 39 (3 sin perfil, ver abajo) |
+| Familias fuera del corpus | 2 (`catastro_ruc_provincia`, `empresas_fantasmas`) |
+
+Las dos metas (15 familias, 150 columnas) se superan en cifras brutas, pero `sercop_main` aporta 1917 de las 2179 columnas (casi todas `contracts_N_*`, casi vacías). Sin `sercop_main` quedan 262 (la meta de 150 se alcanza también así). Del SRI hay 14 familias perfiladas (las 15 admitidas menos `autorizados_oficio`; 13 si `cierres` e `inscripciones` son una sola); de SERCOP, 22 de 24 (cada tabla es una familia por F2, con `main_ocid` en común, así que la partición las tratará como un grupo). La meta de 15 familias solo se alcanza contando las tablas SERCOP.
+
+Advertencias del resumen (43): 36 `licencia sin confirmar por una persona (fecha_verificacion vacía)`; 3 `familia admitida sin perfil`; 2 de exclusión de fuente; 2 de similitud de cabeceras: `cierres` e `inscripciones` (Jaccard 1,00) y `sercop_auctions_stages_bids` con `sercop_auctions_winningbids` (Jaccard 0,89) podrían ser UNA familia. Decide una persona (T01-17).
+
+### Familias que fallaron en `normalize` (sin perfil, sin cambios en `sources.yaml`)
+
+| Familia | Paso | Error |
+|---|---|---|
+| `autorizados_oficio` | normalize | `no se pudo leer con codificación 'latin-1' (Error tokenizing data. C error: Expected 3 fields in line 989, saw 8)`. Son las filas con comas sin comillas ya anotadas; no hay arreglo inequívoco desde `sources.yaml`. |
+| `sercop_awards_items` | normalize | `la columna 'CLASSIFICATION_ID' contiene valores con formato de cédula, RUC o correo` |
+| `sercop_tender_items` | normalize | `la columna 'CLASSIFICATION_ID' contiene valores con formato de cédula, RUC o correo` |
+
+`CLASSIFICATION_ID` en SERCOP: en las primeras 300.000 filas todos los valores son numéricos de 8 a 13 dígitos (la mayoría de 9 a 11), con 5126 y 6458 valores distintos. Parecen códigos de clasificación de producto y no cédulas ni RUC (los de 10 y 13 dígitos activan el detector por contenido), pero eso lo decide una persona con un `columnas_permitidas` y su `motivo` (T01-17). No se tocó el detector ni el umbral.
+
+### Diagnóstico de Vehículos Nuevos (`normalize --diagnostico`)
+
+H1 confirmada, H2 confirmada, H3 confirmada, H4 confirmada, H5 confirmada, H6 refutada. El detalle y la evidencia están en `data/profiles/vehiculos_nuevos/diagnostico.json`. Registrar en `sources.yaml` lo que cambia es T01-15 (humana).
+
+### Privacidad: exclusiones y guarda de muestras
+
+- La primera revisión (solo 10 o 13 dígitos y correos) halló que `sercop_awards.DESCRIPTION` traía RUC y razón social del oferente (2 de 20 filas) y que `sercop_main.PLANNING_BUDGET_ID` traía un valor de 13 dígitos. La revisión posterior de Task 16 (fix 1) añadió que `sercop_parties.CONTACTPOINT_URL` (sitios web de empresas) y `sercop_tender_enquiries.DESCRIPTION`/`ANSWER` (texto libre de oferentes) también eran riesgo.
+- Por «ante la duda, se excluye» (`datos.md`), `configs/sources.yaml` excluye ahora `sercop_awards.DESCRIPTION`, `sercop_main.PLANNING_BUDGET_ID`, `sercop_parties.CONTACTPOINT_URL` y `sercop_tender_enquiries.DESCRIPTION`/`ANSWER`, con el motivo en un comentario. Solo una persona los readmite (T01-17) con `columnas_permitidas` y `motivo`. Tras volver a normalizar y perfilar, las 36 muestras salen limpias y se versionan.
+- Guarda automática: `muestreo.sin_dato_personal` descarta de la muestra (después del muestreo con semilla 42) toda fila con 10 o 13 dígitos seguidos o un correo en cualquier celda y `profile` imprime en stderr cuántas descartó (sin mostrar valores). En la ejecución real descartó 0 filas en todas las familias.
+- Riesgo que sigue abierto: los nombres de personas o empresas sin dígitos dentro de texto libre no se detectan de forma automática (por ejemplo, `TENDER_TITLE`, `TENDER_DESCRIPTION`, `PLANNING_RATIONALE` de `sercop_main`, `TITLE` de `sercop_tender_lots`). Una persona revisa las muestras en T01-17 antes de enviarlas a un modelo externo.
+- `CLASSIFICATION_ID` (`sercop_awards_items`, `sercop_tender_items`) no se readmitió: la decisión es humana (T01-17). Esas 2 familias siguen sin perfil.

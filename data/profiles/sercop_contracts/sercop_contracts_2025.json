@@ -1,0 +1,282 @@
+{
+  "archivo_id": "sercop_contracts_2025",
+  "codificacion": "utf-8",
+  "columna_temporal_principal": null,
+  "columnas": [
+    {
+      "cardinalidad_rel": 0.999377,
+      "clave": "ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 107472,
+      "nombre_original": "id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 57,
+        "long_media": 26.380067,
+        "long_min": 10
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.019828,
+      "clave": "DATESIGNED",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 83280,
+      "n_unicos": 481,
+      "nombre_original": "dateSigned",
+      "numerico": null,
+      "pct_nulos": 77.441672,
+      "texto": {
+        "long_max": 25,
+        "long_media": 25.0,
+        "long_min": 25
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.999228,
+      "clave": "AWARDID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 107456,
+      "nombre_original": "awardID",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 57,
+        "long_media": 19.4104,
+        "long_min": 10
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.9e-05,
+      "clave": "STATUS",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 2,
+      "nombre_original": "status",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "booleano",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.772002,
+      "clave": "VALUE_AMOUNT",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 83280,
+      "n_unicos": 18728,
+      "nombre_original": "value_amount",
+      "numerico": {
+        "cuantiles": {
+          "p05": 2400.0,
+          "p25": 13800.0,
+          "p50": 33075.0,
+          "p75": 91999.5,
+          "p95": 462416.392
+        },
+        "desv": 207854558.729216,
+        "max": 31986002326.14,
+        "media": 1738115.645984,
+        "mediana": 33075.0,
+        "min": 0.01
+      },
+      "pct_nulos": 77.441672,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 4.1e-05,
+      "clave": "VALUE_CURRENCY",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 83280,
+      "n_unicos": 1,
+      "nombre_original": "value_currency",
+      "numerico": null,
+      "pct_nulos": 77.441672,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 24259,
+          "valor": "USD"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.059772,
+      "clave": "PERIOD_ENDDATE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 83280,
+      "n_unicos": 1450,
+      "nombre_original": "period_endDate",
+      "numerico": null,
+      "pct_nulos": 77.441672,
+      "texto": {
+        "long_max": 25,
+        "long_media": 25.0,
+        "long_min": 25
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.020693,
+      "clave": "PERIOD_STARTDATE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 83280,
+      "n_unicos": 502,
+      "nombre_original": "period_startDate",
+      "numerico": null,
+      "pct_nulos": 77.441672,
+      "texto": {
+        "long_max": 25,
+        "long_media": 25.0,
+        "long_min": 25
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.021609,
+      "clave": "PERIOD_DURATIONINDAYS",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 83290,
+      "n_unicos": 524,
+      "nombre_original": "period_durationInDays",
+      "numerico": {
+        "cuantiles": {
+          "p05": 10.0,
+          "p25": 30.0,
+          "p50": 75.0,
+          "p75": 200.0,
+          "p95": 365.0
+        },
+        "desv": 210.034864,
+        "max": 5565.0,
+        "media": 147.610169,
+        "mediana": 75.0,
+        "min": 1.0
+      },
+      "pct_nulos": 77.450971,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.989204,
+      "clave": "MAIN_OCID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 106378,
+      "nombre_original": "main_ocid",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 68,
+        "long_media": 35.98939,
+        "long_min": 20
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.989204,
+      "clave": "MAIN_ID",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 106378,
+      "nombre_original": "main_id",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 94,
+        "long_media": 61.98939,
+        "long_min": 46
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "sercop_contracts",
+  "n_columnas": 11,
+  "n_filas": 107539,
+  "normalizacion": {
+    "alias_aplicados": {
+      "AWARDID": "awardID",
+      "DATESIGNED": "dateSigned",
+      "ID": "id",
+      "MAIN_ID": "main_id",
+      "MAIN_OCID": "main_ocid",
+      "PERIOD_DURATIONINDAYS": "period_durationInDays",
+      "PERIOD_ENDDATE": "period_endDate",
+      "PERIOD_STARTDATE": "period_startDate",
+      "STATUS": "status",
+      "VALUE_AMOUNT": "value_amount",
+      "VALUE_CURRENCY": "value_currency"
+    },
+    "decimales": {
+      "VALUE_AMOUNT": {
+        "decimal": ".",
+        "miles": null,
+        "n_fallos": 0
+      }
+    },
+    "fechas": {}
+  },
+  "separador": ",",
+  "sha256_origen": "093032ed8a2a28c01adac70ffc6a7a525c0e380517657faa1511586bc18a7e38"
+}

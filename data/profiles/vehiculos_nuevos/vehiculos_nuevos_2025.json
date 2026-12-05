@@ -1,0 +1,791 @@
+{
+  "archivo_id": "vehiculos_nuevos_2025",
+  "codificacion": "latin-1",
+  "columna_temporal_principal": "FECHA_COMPRA_DD_MM_AAAA",
+  "columnas": [
+    {
+      "cardinalidad_rel": 0.006513,
+      "clave": "CATEGORIA",
+      "es_codigo": true,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 3144,
+      "nombre_original": "CATEGORÍA",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "config",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.833021,
+      "clave": "CODIGO_DE_VEHICULO",
+      "es_codigo": true,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 402144,
+      "nombre_original": "CÓDIGO DE VEHÍCULO",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "config",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 4e-06,
+      "clave": "TIPO_TRANSACCION",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 2,
+      "nombre_original": "TIPO TRANSACCIÓN",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "booleano",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.000539,
+      "clave": "MARCA",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 260,
+      "nombre_original": "MARCA",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 22,
+        "long_media": 6.003691,
+        "long_min": 2
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.007445,
+      "clave": "MODELO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 3594,
+      "nombre_original": "MODELO",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 70,
+        "long_media": 17.603722,
+        "long_min": 2
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 6e-05,
+      "clave": "PAIS",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 29,
+      "nombre_original": "PAIS",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 337902,
+          "valor": "CHINA POPULAR"
+        },
+        {
+          "frecuencia": 41247,
+          "valor": "INDIA"
+        },
+        {
+          "frecuencia": 31496,
+          "valor": "ECUADOR"
+        },
+        {
+          "frecuencia": 18225,
+          "valor": "COLOMBIA"
+        },
+        {
+          "frecuencia": 11179,
+          "valor": "JAPON"
+        },
+        {
+          "frecuencia": 10718,
+          "valor": "BRASIL"
+        },
+        {
+          "frecuencia": 5597,
+          "valor": "TAILANDIA"
+        },
+        {
+          "frecuencia": 4229,
+          "valor": "INDONESIA"
+        },
+        {
+          "frecuencia": 3682,
+          "valor": "ESLOVAQUIA"
+        },
+        {
+          "frecuencia": 2983,
+          "valor": "COREA DEL SUR"
+        },
+        {
+          "frecuencia": 2855,
+          "valor": "REPUBLICA CHECA"
+        },
+        {
+          "frecuencia": 2304,
+          "valor": "ESTADOS UNIDOS"
+        },
+        {
+          "frecuencia": 2270,
+          "valor": "ARGENTINA"
+        },
+        {
+          "frecuencia": 2265,
+          "valor": "ESPA?A"
+        },
+        {
+          "frecuencia": 1891,
+          "valor": "MEXICO"
+        },
+        {
+          "frecuencia": 1088,
+          "valor": "FRANCIA"
+        },
+        {
+          "frecuencia": 942,
+          "valor": "ALEMANIA"
+        },
+        {
+          "frecuencia": 863,
+          "valor": "REINO UNIDO"
+        },
+        {
+          "frecuencia": 344,
+          "valor": "ITALIA"
+        },
+        {
+          "frecuencia": 223,
+          "valor": "HUNGRIA"
+        },
+        {
+          "frecuencia": 173,
+          "valor": "AUSTRIA"
+        },
+        {
+          "frecuencia": 74,
+          "valor": "PAISES BAJOS (HOLANDA)"
+        },
+        {
+          "frecuencia": 74,
+          "valor": "POLONIA"
+        },
+        {
+          "frecuencia": 56,
+          "valor": "SUDAFRICA  (CISKEI)"
+        },
+        {
+          "frecuencia": 36,
+          "valor": "CANADA"
+        },
+        {
+          "frecuencia": 21,
+          "valor": "BELGICA"
+        },
+        {
+          "frecuencia": 12,
+          "valor": "TAIWAN (CHINA)"
+        },
+        {
+          "frecuencia": 4,
+          "valor": "SUECIA"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "VIETNAM"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 6.2e-05,
+      "clave": "ANO_MODELO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 30,
+      "nombre_original": "AÑO MODELO",
+      "numerico": {
+        "cuantiles": {
+          "p05": 2024.0,
+          "p25": 2025.0,
+          "p50": 2026.0,
+          "p75": 2026.0,
+          "p95": 2026.0
+        },
+        "desv": 0.842111,
+        "max": 2027,
+        "media": 2025.404401,
+        "mediana": 2026.0,
+        "min": 1979
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 2.1e-05,
+      "clave": "CLASE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 10,
+      "nombre_original": "CLASE",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 309531,
+          "valor": "MOTOCICLETA"
+        },
+        {
+          "frecuencia": 85554,
+          "valor": "JEEP"
+        },
+        {
+          "frecuencia": 36901,
+          "valor": "CAMIONETA"
+        },
+        {
+          "frecuencia": 30905,
+          "valor": "AUTOMOVIL"
+        },
+        {
+          "frecuencia": 11841,
+          "valor": "CAMION"
+        },
+        {
+          "frecuencia": 2063,
+          "valor": "ESPECIAL"
+        },
+        {
+          "frecuencia": 1970,
+          "valor": "VOLQUETA"
+        },
+        {
+          "frecuencia": 1779,
+          "valor": "TRAILER"
+        },
+        {
+          "frecuencia": 1549,
+          "valor": "OMNIBUS"
+        },
+        {
+          "frecuencia": 661,
+          "valor": "TANQUERO"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.000106,
+      "clave": "SUB_CLASE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 51,
+      "nombre_original": "SUB CLASE",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": {
+        "long_max": 14,
+        "long_media": 5.955427,
+        "long_min": 3
+      },
+      "tipo_logico": "texto_libre",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 4e-06,
+      "clave": "TIPO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 2,
+      "nombre_original": "TIPO",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "booleano",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.007447,
+      "clave": "AVALUO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 3595,
+      "nombre_original": "AVALUO",
+      "numerico": {
+        "cuantiles": {
+          "p05": 998.34,
+          "p25": 1321.98,
+          "p50": 2079.0,
+          "p75": 19990.0,
+          "p95": 39999.0
+        },
+        "desv": 21264.806989,
+        "max": 1682684.66,
+        "media": 12170.790846,
+        "mediana": 2079.0,
+        "min": 70.0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.000729,
+      "clave": "FECHA_PROCESO_DD_MM_AAAA",
+      "es_codigo": false,
+      "fecha": {
+        "formato_origen": "DD/MM/AAAA",
+        "max": "2025-12-31",
+        "min": "2025-01-14"
+      },
+      "n_nulos": 0,
+      "n_unicos": 352,
+      "nombre_original": "FECHA PROCESO (DD/MM/AAAA)",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "fecha",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 4e-06,
+      "clave": "TIPO_SERVICIO",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 2,
+      "nombre_original": "TIPO SERVICIO",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "booleano",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.001048,
+      "clave": "CILINDRAJE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 506,
+      "nombre_original": "CILINDRAJE",
+      "numerico": {
+        "cuantiles": {
+          "p05": 112.0,
+          "p25": 149.0,
+          "p50": 200.0,
+          "p75": 1494.0,
+          "p95": 2746.0
+        },
+        "desv": 1420.289536,
+        "max": 18037,
+        "media": 869.634953,
+        "mediana": 200.0,
+        "min": 0
+      },
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "numerico_discreto",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 1.7e-05,
+      "clave": "TIPO_COMBUSTIBLE",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 8,
+      "nombre_original": "TIPO COMBUSTIBLE",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 401816,
+          "valor": "GASOLINA"
+        },
+        {
+          "frecuencia": 48087,
+          "valor": "DIESEL"
+        },
+        {
+          "frecuencia": 26259,
+          "valor": "HIBRIDO_GASOLINA_BATERIAS"
+        },
+        {
+          "frecuencia": 6445,
+          "valor": "ELECTRICO"
+        },
+        {
+          "frecuencia": 113,
+          "valor": "HIBRIDO_DIESEL_BATERIAS"
+        },
+        {
+          "frecuencia": 32,
+          "valor": "DUAL_GAS_GASOLINA"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "ALCOHOL"
+        },
+        {
+          "frecuencia": 1,
+          "valor": "GAS_NATURAL_COMPRIMIDO"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.0014,
+      "clave": "FECHA_COMPRA_DD_MM_AAAA",
+      "es_codigo": false,
+      "fecha": {
+        "formato_origen": "DD/MM/AAAA",
+        "max": "2025-12-31",
+        "min": "2005-01-01"
+      },
+      "n_nulos": 0,
+      "n_unicos": 676,
+      "nombre_original": "FECHA COMPRA (DD/MM/AAAA)",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "fecha",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 0.000435,
+      "clave": "CANTON",
+      "es_codigo": true,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 210,
+      "nombre_original": "CANTÓN",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "config",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    },
+    {
+      "cardinalidad_rel": 4.1e-05,
+      "clave": "COLOR_1",
+      "es_codigo": true,
+      "fecha": null,
+      "n_nulos": 3,
+      "n_unicos": 20,
+      "nombre_original": "COLOR 1",
+      "numerico": null,
+      "pct_nulos": 0.000621,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "config",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 192639,
+          "valor": "NEG"
+        },
+        {
+          "frecuencia": 75064,
+          "valor": "ROJ"
+        },
+        {
+          "frecuencia": 66821,
+          "valor": "PLO"
+        },
+        {
+          "frecuencia": 66718,
+          "valor": "BLA"
+        },
+        {
+          "frecuencia": 33112,
+          "valor": "PLA"
+        },
+        {
+          "frecuencia": 22170,
+          "valor": "AZU"
+        },
+        {
+          "frecuencia": 9426,
+          "valor": "VRD"
+        },
+        {
+          "frecuencia": 5832,
+          "valor": "AMA"
+        },
+        {
+          "frecuencia": 3594,
+          "valor": "ANA"
+        },
+        {
+          "frecuencia": 3555,
+          "valor": "CRE"
+        },
+        {
+          "frecuencia": 1378,
+          "valor": "CAF"
+        },
+        {
+          "frecuencia": 1054,
+          "valor": "VIN"
+        },
+        {
+          "frecuencia": 577,
+          "valor": "DOR"
+        },
+        {
+          "frecuencia": 360,
+          "valor": "MOR"
+        },
+        {
+          "frecuencia": 342,
+          "valor": "CEL"
+        },
+        {
+          "frecuencia": 66,
+          "valor": "COB"
+        },
+        {
+          "frecuencia": 17,
+          "valor": "CUA"
+        },
+        {
+          "frecuencia": 11,
+          "valor": "ROS"
+        },
+        {
+          "frecuencia": 10,
+          "valor": "GRY"
+        },
+        {
+          "frecuencia": 5,
+          "valor": "CAM"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 3.9e-05,
+      "clave": "COLOR_2",
+      "es_codigo": true,
+      "fecha": null,
+      "n_nulos": 23929,
+      "n_unicos": 18,
+      "nombre_original": "COLOR 2",
+      "numerico": null,
+      "pct_nulos": 4.956769,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "config",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 185414,
+          "valor": "NEG"
+        },
+        {
+          "frecuencia": 72837,
+          "valor": "ROJ"
+        },
+        {
+          "frecuencia": 62903,
+          "valor": "PLO"
+        },
+        {
+          "frecuencia": 60464,
+          "valor": "BLA"
+        },
+        {
+          "frecuencia": 31151,
+          "valor": "PLA"
+        },
+        {
+          "frecuencia": 21433,
+          "valor": "AZU"
+        },
+        {
+          "frecuencia": 10352,
+          "valor": "VRD"
+        },
+        {
+          "frecuencia": 3852,
+          "valor": "AMA"
+        },
+        {
+          "frecuencia": 3384,
+          "valor": "ANA"
+        },
+        {
+          "frecuencia": 3373,
+          "valor": "CRE"
+        },
+        {
+          "frecuencia": 1360,
+          "valor": "CAF"
+        },
+        {
+          "frecuencia": 1025,
+          "valor": "VIN"
+        },
+        {
+          "frecuencia": 602,
+          "valor": "DOR"
+        },
+        {
+          "frecuencia": 308,
+          "valor": "CEL"
+        },
+        {
+          "frecuencia": 288,
+          "valor": "MOR"
+        },
+        {
+          "frecuencia": 62,
+          "valor": "COB"
+        },
+        {
+          "frecuencia": 14,
+          "valor": "ROS"
+        },
+        {
+          "frecuencia": 3,
+          "valor": "CAM"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 4e-06,
+      "clave": "PERSONA_NATURAL_JURIDICA",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 2,
+      "nombre_original": "PERSONA NATURAL - JURIDICA",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "booleano",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [],
+  "familia_id": "vehiculos_nuevos",
+  "n_columnas": 20,
+  "n_filas": 482754,
+  "normalizacion": {
+    "alias_aplicados": {
+      "ANO_MODELO": "AÑO MODELO",
+      "CANTON": "CANTÓN",
+      "CATEGORIA": "CATEGORÍA",
+      "CODIGO_DE_VEHICULO": "CÓDIGO DE VEHÍCULO",
+      "COLOR_1": "COLOR 1",
+      "COLOR_2": "COLOR 2",
+      "FECHA_COMPRA_DD_MM_AAAA": "FECHA COMPRA (DD/MM/AAAA)",
+      "FECHA_PROCESO_DD_MM_AAAA": "FECHA PROCESO (DD/MM/AAAA)",
+      "PERSONA_NATURAL_JURIDICA": "PERSONA NATURAL - JURIDICA",
+      "SUB_CLASE": "SUB CLASE",
+      "TIPO_COMBUSTIBLE": "TIPO COMBUSTIBLE",
+      "TIPO_SERVICIO": "TIPO SERVICIO",
+      "TIPO_TRANSACCION": "TIPO TRANSACCIÓN"
+    },
+    "decimales": {
+      "AVALUO": {
+        "decimal": ",",
+        "miles": null,
+        "n_fallos": 0
+      }
+    },
+    "fechas": {
+      "FECHA_COMPRA_DD_MM_AAAA": {
+        "formato_origen": "DD/MM/AAAA",
+        "n_fallos": 0
+      },
+      "FECHA_PROCESO_DD_MM_AAAA": {
+        "formato_origen": "DD/MM/AAAA",
+        "n_fallos": 0
+      }
+    }
+  },
+  "separador": ";",
+  "sha256_origen": "5d288127ce9a47a3dd6582b9d3be4d7bd8553c5e8acb2ad9fa5df4ee891b0273"
+}

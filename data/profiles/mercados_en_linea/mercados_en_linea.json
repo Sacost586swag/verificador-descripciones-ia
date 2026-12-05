@@ -1,0 +1,80 @@
+{
+  "archivo_id": "mercados_en_linea",
+  "codificacion": "latin-1",
+  "columna_temporal_principal": "FECHA_DESDE",
+  "columnas": [
+    {
+      "cardinalidad_rel": 0.041667,
+      "clave": "MERCADO_EN_LINEA",
+      "es_codigo": false,
+      "fecha": null,
+      "n_nulos": 0,
+      "n_unicos": 1,
+      "nombre_original": "MERCADO EN LÍNEA",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "categorico",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": [
+        {
+          "frecuencia": 24,
+          "valor": "SI"
+        }
+      ],
+      "valores_unicos_completos": true
+    },
+    {
+      "cardinalidad_rel": 0.708333,
+      "clave": "FECHA_DESDE",
+      "es_codigo": false,
+      "fecha": {
+        "formato_origen": "DD/MM/AAAA",
+        "max": "2026-08-20",
+        "min": "2022-04-01"
+      },
+      "n_nulos": 0,
+      "n_unicos": 17,
+      "nombre_original": "FECHA DESDE",
+      "numerico": null,
+      "pct_nulos": 0.0,
+      "texto": null,
+      "tipo_logico": "fecha",
+      "tipo_origen": "heuristica",
+      "unidad": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false
+    }
+  ],
+  "excluidas": [
+    {
+      "motivo": "lista",
+      "nombre_original": "NÚMERO DE RUC"
+    },
+    {
+      "motivo": "lista",
+      "nombre_original": "RAZÓN SOCIAL"
+    }
+  ],
+  "familia_id": "mercados_en_linea",
+  "n_columnas": 2,
+  "n_filas": 24,
+  "normalizacion": {
+    "alias_aplicados": {
+      "FECHA_DESDE": "FECHA DESDE",
+      "MERCADO_EN_LINEA": "MERCADO EN LÍNEA",
+      "NUMERO_DE_RUC": "NÚMERO DE RUC",
+      "RAZON_SOCIAL": "RAZÓN SOCIAL"
+    },
+    "decimales": {},
+    "fechas": {
+      "FECHA_DESDE": {
+        "formato_origen": "DD/MM/AAAA",
+        "n_fallos": 0
+      }
+    }
+  },
+  "separador": ";",
+  "sha256_origen": "956a2a4c5920d4a5964f8a9012e2b6c88dbfea5bcc6eb735fe481c4e8710e20b"
+}
