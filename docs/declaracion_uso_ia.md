@@ -39,6 +39,7 @@ Antes de enviar muestras a un modelo externo se eliminan columnas con RUC, cédu
 |---|---|---|---|---|---|
 | UIA-001 | (llenar) | Kiro IDE | Steering, specs y docs iniciales | No | No |
 | UIA-002 | 2026-12-05 | Claude Code | Spec 01: plan, módulos, pruebas, configuración, perfiles y muestras | No | No |
+| UIA-003 | 2026-12-06 | Claude Code | Spec 02: borrador de `docs/autoddg_interfaz.md` | No | No |
 
 ## Entradas
 
@@ -67,6 +68,19 @@ Nota para quien llene esta entrada: los ejemplos de `docs/guia_anotacion.md` los
 | Rol | Asistente de desarrollo: plan, código, pruebas y documentación del spec 01 |
 | Prompt | El encargo del grupo pidió construir el repositorio según `.kiro/steering` y `.kiro/specs`. Para el spec 01 pidió descarga, normalización, exclusión de columnas sensibles, tipos, perfil de verdad, muestreo, diagnóstico H1 a H6, comando `profile` y resumen del corpus, con TDD, semilla 42 y sin inventar datos. Resumen fiel; el texto íntegro no está pegado aquí |
 | Resultado | Plan `docs/superpowers/plans/2026-12-04-01-datos-y-perfil.md`. Módulos `src/ia5/{azar,config,descarga,normalizacion,exclusion,tipos,perfilado,muestreo,corpus,cli}.py`. Pruebas en `tests/` (192 pasan). `configs/sources.yaml` (borrador con URLs leídas de las páginas oficiales del SRI; licencias por verificar), `docs/hallazgos_datos.md`, `data/profiles/` (36 perfiles, `diagnostico.json`, `resumen_corpus.json` y manifiesto) y `data/samples/`. Commits del rango 242ecb5..c77c5c6 en la rama `construccion`. Ninguna anotación, métrica ni referencia fue generada |
+| Verificación por ejecución propia | (vacío: lo llena el grupo) |
+| Aporte del grupo | (vacío: lo llena el grupo) |
+
+### UIA-003
+
+| Campo | Contenido |
+|---|---|
+| Fecha | 2026-12-06 (fecha de registro de la entrada) |
+| Herramienta | Claude Code. Subagente Claude Sonnet 5.5 (constructor del plan 02) |
+| Sesión o enlace | (llenar) |
+| Rol | Asistente de desarrollo del spec 02 (generación con AutoDDG) |
+| Prompt | El encargo pidió ejecutar las tareas no humanas del plan `docs/superpowers/plans/2026-12-04-02-generacion-autoddg.md` con TDD, sin red, sin claves y sin llamadas reales a modelos. Tarea 1: leer el código instalado de AutoDDG (commit `f286ac6`) y documentar su interfaz con citas `archivo:línea`. Resumen fiel; el texto íntegro no está pegado aquí |
+| Resultado | `docs/autoddg_interfaz.md` (BORRADOR; revisión humana T02-03 pendiente). Ningún dato, etiqueta, métrica ni referencia fue generado. El DOI de AutoDDG viene del encargo y falta que una persona lo verifique |
 | Verificación por ejecución propia | (vacío: lo llena el grupo) |
 | Aporte del grupo | (vacío: lo llena el grupo) |
 
