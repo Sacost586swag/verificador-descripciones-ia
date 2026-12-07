@@ -26,7 +26,7 @@ Depende de los specs 01 a 04 para datos reales. Las primeras tareas se pueden ha
   - Cubre: INT-009, INT-016 · Toca: `web/src/vistas/Verificar.tsx`, `web/src/componentes/` , `web/tests/FragmentoResaltado.test.tsx` · Verifica: `npm --prefix web test -- FragmentoResaltado`
 - [x] **T05-12** Vista Resultados con `MatrizConfusion` (absoluta y normalizada, ejes rotulados), `TablaMetricas` y tasas.
   - Cubre: INT-010, INT-016, MAT-09 · Toca: `web/src/vistas/Resultados.tsx`, `web/src/componentes/MatrizConfusion.tsx`, `web/tests/MatrizConfusion.test.tsx`, `web/tests/Resultados.test.tsx` · Verifica: `npm --prefix web test -- MatrizConfusion Resultados`
-- [ ] **T05-13** Vista Anotar con formulario, etiqueta derivada y progreso.
+- [x] **T05-13** Vista Anotar con formulario, etiqueta derivada y progreso.
   - Cubre: INT-011, INT-016 · Toca: `web/src/vistas/Anotar.tsx`, `web/src/componentes/FormularioAnotacion.tsx`, `web/tests/Anotar.test.tsx` · Verifica: `npm --prefix web test -- Anotar`
 - [ ] **T05-14** Banner «EJEMPLO DE PRUEBA» y bloqueo de datos `fixture` en Resultados.
   - Cubre: INT-012 · Toca: `web/src/componentes/BannerEjemplo.tsx`, `web/tests/Resultados.test.tsx` · Verifica: `npm --prefix web test -- Resultados`
