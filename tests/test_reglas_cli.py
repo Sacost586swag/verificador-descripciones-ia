@@ -69,7 +69,7 @@ def test_rules_enie_plegada_solo_con_h5_confirmada(corpus_tmp):
     assert _plegar_enie("FIXTURE_matriculas") is True and _plegar_enie("FIXTURE_ventas") is False
 
 
-def test_rules_y_features_sin_descripciones_no_escriben(tmp_path, monkeypatch, capsys):
-    monkeypatch.chdir(tmp_path)
+def test_rules_y_features_sin_descripciones_no_escriben(corpus_tmp, capsys):
+    Path("data/descriptions/descriptions.jsonl").unlink()
     assert main(["rules"]) == 1 and main(["features"]) == 1
-    assert "descripciones" in capsys.readouterr().err and not (tmp_path / "data").exists()
+    assert "descripciones" in capsys.readouterr().err and not Path("data/features").exists()
