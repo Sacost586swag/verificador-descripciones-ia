@@ -36,6 +36,11 @@ typography:
     fontSize: "1.5rem"
     fontWeight: 600
     lineHeight: 1.25
+  subseccion:
+    fontFamily: "Iowan Old Style, Palatino Linotype, Georgia, serif"
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1.3
   cuerpo:
     fontFamily: "Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
     fontSize: "1.0625rem"

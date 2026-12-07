@@ -26,6 +26,23 @@ describe("App", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Anotar");
   });
 
+  it("las pestanas se recorren con Tab y se activan con Enter; el primer Tab va al salto de contenido", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.tab();
+    expect(screen.getByRole("link", { name: "Saltar al contenido" })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("link", { name: "Verificar" })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("link", { name: "Resultados" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(window.location.hash).toBe("#/resultados");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Resultados");
+    expect(screen.getByRole("link", { name: "Resultados" })).toHaveAttribute("aria-current", "page");
+    await user.tab();
+    expect(screen.getByRole("link", { name: "Anotar" })).toHaveFocus();
+  });
+
   it("con salud fixture muestra un solo banner EJEMPLO DE PRUEBA, fijo", async () => {
     simularApi((_m, url) => (url === "/api/salud" ? { cuerpo: { ...SALUD, datos_origen: "fixture" } } : { cuerpo: [] }));
     render(<App />);

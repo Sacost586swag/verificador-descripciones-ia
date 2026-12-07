@@ -30,7 +30,7 @@ Depende de los specs 01 a 04 para datos reales. Las primeras tareas se pueden ha
   - Cubre: INT-011, INT-016 · Toca: `web/src/vistas/Anotar.tsx`, `web/src/componentes/FormularioAnotacion.tsx`, `web/tests/Anotar.test.tsx` · Verifica: `npm --prefix web test -- Anotar`
 - [x] **T05-14** Banner «EJEMPLO DE PRUEBA» y bloqueo de datos `fixture` en Resultados.
   - Cubre: INT-012 · Toca: `web/src/componentes/BannerEjemplo.tsx`, `web/tests/Resultados.test.tsx` · Verifica: `npm --prefix web test -- Resultados`
-- [ ] **T05-15** Pruebas web restantes y script `npm test`.
+- [x] **T05-15** Pruebas web restantes y script `npm test`.
   - Cubre: INT-015 · Toca: `web/tests/`, `web/package.json` · Verifica: `npm --prefix web test`
 - [ ] **T05-16** Servir `web/dist` desde FastAPI y comando de arranque único (`python -m ia5.api`).
   - Cubre: INT-018 · Toca: `src/ia5/api/app.py`, `README.md` · Verifica: `npm --prefix web run build`, luego `python -m ia5.api` y abrir `http://127.0.0.1:8000`
