@@ -2,6 +2,8 @@
 
 Ningún código de este módulo crea etiquetas: solo `annotation-sheet` y `merge-annotations` escriben en `data/annotations/`.
 """
+import csv
+import io
 import json
 import math
 import re
@@ -156,3 +158,72 @@ def ejecutar_annotation_sheet(anotador: str | None, piloto: bool = False, doble:
     _escribir_csv(hoja, ruta_hoja)
     print(f"annotation-sheet: {len(hoja)} ítems -> {ruta_hoja.as_posix()}")
     return 0
+
+
+COLUMNAS_BINARIAS = (*COLUMNAS_ERR, "otro_error", "no_verificable", "duda")
+COLUMNAS_FIJAS = ("id_item", "familia_id", "columna", "descripcion", "perfil_verdad")
+
+
+def kappa_cohen(a: list[int], b: list[int]) -> float | None:
+    """Kappa de Cohen; None si es indefinido (sin ítems o acuerdo esperado 1). Nunca 0 ni 1 de relleno."""
+    if len(a) != len(b):
+        raise ValueError(f"kappa_cohen: longitudes distintas ({len(a)} y {len(b)})")
+    n = len(a)
+    if n == 0:
+        return None
+    pe = sum((a.count(c) / n) * (b.count(c) / n) for c in set(a) | set(b))
+    if pe == 1:
+        return None
+    return (sum(x == y for x, y in zip(a, b)) / n - pe) / (1 - pe)
+
+
+def validar_fila(fila: dict) -> list[str]:
+    """Errores de una fila anotada y completa; cada mensaje empieza por el nombre de la columna."""
+    texto = lambda c: str(fila.get(c, "")).strip()  # noqa: E731
+    errores = [f"{c}: debe ser 0 o 1, no {fila.get(c)!r}" for c in COLUMNAS_BINARIAS if texto(c) not in ("0", "1")]
+    etiqueta = texto("etiqueta")
+    if etiqueta not in ("con_error", "sin_error"):
+        errores.append(f"etiqueta: debe ser con_error o sin_error, no {fila.get('etiqueta')!r}")
+    elif not errores:
+        hay_error = any(texto(c) == "1" for c in (*COLUMNAS_ERR, "otro_error"))
+        if hay_error != (etiqueta == "con_error"):
+            errores.append(f"etiqueta: es {etiqueta} pero " + ("hay un err_* u otro_error en 1" if hay_error else "ningún err_* ni otro_error vale 1"))
+    if not texto("anotador"):
+        errores.append("anotador: no puede estar vacío")
+    try:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", texto("fecha_anotacion")):
+            raise ValueError
+        datetime.strptime(texto("fecha_anotacion"), "%Y-%m-%d")
+    except ValueError:
+        errores.append(f"fecha_anotacion: debe ser AAAA-MM-DD, no {fila.get('fecha_anotacion')!r}")
+    return errores
+
+
+def leer_hoja(ruta: Path) -> pd.DataFrame:
+    """Hoja con BOM y separador `,` o `;` (Excel en español); aborta si la cabecera no es `COLUMNAS_HOJA`."""
+    ruta = Path(ruta)
+    texto = ruta.read_text(encoding="utf-8-sig")
+    cabecera = texto.split("\n", 1)[0].strip()
+    for sep in (",", ";"):
+        if next(csv.reader([cabecera], delimiter=sep), []) == list(COLUMNAS_HOJA):
+            df = pd.read_csv(io.StringIO(texto), sep=sep, dtype=str, keep_default_na=False)
+            return df[(df != "").any(axis=1)].reset_index(drop=True)  # Excel añade filas vacías
+    raise ValueError(f"{ruta}: la cabecera no coincide con las columnas de la hoja de anotación")
+
+
+def guardar_fila_atomica(ruta_hoja: Path, fila: dict) -> None:
+    """Valida y reemplaza la fila con el mismo `id_item`; temporal + `os.replace`. Un error no toca el archivo."""
+    hoja = leer_hoja(ruta_hoja)
+    previo = hoja.index[hoja["id_item"] == fila.get("id_item")]
+    if len(previo) != 1:
+        raise ValueError(f"{ruta_hoja}: id_item desconocido: {fila.get('id_item')!r}")
+    for c in COLUMNAS_FIJAS:
+        if str(fila.get(c, hoja.at[previo[0], c])) != hoja.at[previo[0], c]:
+            raise ValueError(f"{ruta_hoja}: {fila['id_item']}: la columna fija {c} no se puede modificar")
+    errores = validar_fila(fila)
+    if errores:
+        raise ValueError(f"{fila.get('id_item')}: " + "; ".join(errores))
+    for c in COLUMNAS_HOJA:
+        if c in fila:
+            hoja.at[previo[0], c] = str(fila[c])
+    _escribir_csv(hoja, Path(ruta_hoja))
