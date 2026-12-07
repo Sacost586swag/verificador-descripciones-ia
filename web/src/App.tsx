@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Resultados from "./vistas/Resultados";
 import Verificar from "./vistas/Verificar";
 
 const VISTAS = [
@@ -53,7 +54,7 @@ export default function App() {
       <main id="contenido" tabIndex={-1} className="mx-auto max-w-contenido px-4 py-8 sm:px-6">
         <h1>{vista.titulo}</h1>
         <p className="mb-8 mt-2 max-w-[70ch] text-texto-suave">{vista.resumen}</p>
-        {ruta === "verificar" ? <Verificar /> : <p className="text-texto-suave">Vista en construcción.</p>}
+        {ruta === "verificar" ? <Verificar /> : ruta === "resultados" ? <Resultados /> : <p className="text-texto-suave">Vista en construcción.</p>}
       </main>
     </div>
   );
