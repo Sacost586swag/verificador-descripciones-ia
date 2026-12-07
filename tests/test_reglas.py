@@ -1,0 +1,68 @@
+import copy
+
+from ia5.catalogo import TIPOS_ERROR
+from ia5.reglas import coincide, evaluar_reglas
+from tests.conftest import D_ERR, D_OK
+
+
+def regla(tipo, texto, perfil, cfg, columna="PRECIO_USD", unidad=None, **kw):
+    res = evaluar_reglas(texto, perfil, columna, unidad, cfg, **kw)
+    return next(r for r in res if r["tipo"] == tipo)
+
+
+def test_cinco_resultados_en_orden(perfil, cfg_reglas, unidad_usd):
+    res = evaluar_reglas(D_ERR, perfil, "PRECIO_USD", unidad_usd, cfg_reglas)
+    assert [r["tipo"] for r in res] == list(TIPOS_ERROR)
+    assert all(set(r) == {"tipo", "regla_id", "activada", "evaluable", "fragmentos", "valor_citado", "valor_esperado",
+                          "explicacion"} for r in res)
+
+
+def test_coincide():
+    assert coincide([85000.0], 84960, 0, 1000, 0.01)
+    assert not coincide([85000.0], 82000, 0, 1000, 0.01)
+    assert coincide([82000.0, 82.0], 82000, 0, 1, 0.0)
+
+
+def test_cifras_activada_85_mil(perfil, cfg_reglas, unidad_usd):
+    r = regla("CIFRAS", D_ERR, perfil, cfg_reglas, unidad=unidad_usd)
+    assert r["activada"] is True and r["evaluable"] is True and r["regla_id"] == "CIFRAS.max"
+    [f] = r["fragmentos"]
+    assert f["texto"] == "85 mil" and D_ERR[f["inicio"]:f["fin"]] == "85 mil"
+    assert r["valor_esperado"] == "82000" and r["valor_citado"] == "85 mil"
+
+
+def test_cifras_85_mil_redondeo_correcto(perfil, cfg_reglas):
+    p = copy.deepcopy(perfil)
+    p["columnas"][1]["numerico"]["max"] = 84960
+    assert regla("CIFRAS", D_ERR, p, cfg_reglas)["activada"] is False
+
+
+def test_cifras_no_activada(perfil, cfg_reglas):
+    r = regla("CIFRAS", D_OK, perfil, cfg_reglas)
+    assert r["activada"] is False and r["evaluable"] is True and r["fragmentos"] == []
+
+
+def test_cifras_ambiguo_coincide(perfil, cfg_reglas):
+    assert regla("CIFRAS", "El máximo es 82.000", perfil, cfg_reglas)["activada"] is False
+
+
+def test_cifras_nulos_porcentaje(perfil, cfg_reglas):
+    assert regla("CIFRAS", "El 31,6 % son nulos.", perfil, cfg_reglas, "COLOR_2")["activada"] is False
+    r = regla("CIFRAS", "Solo el 5 % son nulos.", perfil, cfg_reglas, "COLOR_2")
+    assert r["activada"] is True and r["regla_id"] == "CIFRAS.nulos" and r["valor_esperado"] == "31.6"
+
+
+def test_cifras_conteo_y_nulos_absolutos(perfil, cfg_reglas):
+    assert regla("CIFRAS", "Tiene 1.000 registros.", perfil, cfg_reglas)["activada"] is False
+    assert regla("CIFRAS", "Tiene 950 valores distintos.", perfil, cfg_reglas)["activada"] is False
+    assert regla("CIFRAS", "Tiene 500 registros.", perfil, cfg_reglas)["regla_id"] == "CIFRAS.conteo"
+    assert regla("CIFRAS", "Hay 316 nulos.", perfil, cfg_reglas, "COLOR_2")["activada"] is False
+
+
+def test_cifras_no_evaluable(perfil, cfg_reglas):
+    r = regla("CIFRAS", "El máximo es 50.", perfil, cfg_reglas, "COMBUSTIBLE")
+    assert r["evaluable"] is False and r["activada"] is False
+
+
+def test_cifras_promedio_de_codigo_no_es_cifra(perfil, cfg_reglas):
+    assert regla("CIFRAS", "el promedio de la zona es 4,6", perfil, cfg_reglas, "COD_ZONA")["activada"] is False
