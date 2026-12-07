@@ -24,7 +24,7 @@ Depende del spec 01 (perfiles, muestras y tablas normalizadas).
   - Cubre: GEN-004, GEN-005 · Toca: `src/ia5/generacion.py`, `tests/test_entradas.py` · Verifica: `python -m pytest tests/test_entradas.py -q`
 - [ ] **T02-11** Verificación de datos personales previa a cada llamada.
   - Cubre: GEN-013 · Toca: `src/ia5/generacion.py`, `src/ia5/exclusion.py`, `tests/test_datos_personales.py` · Verifica: `python -m pytest tests/test_datos_personales.py -q`
-- [ ] **T02-12** Registro `descriptions.jsonl`: esquema, escritura atómica, `id_descripcion`.
+- [x] **T02-12** Registro `descriptions.jsonl`: esquema, escritura atómica, `id_descripcion`.
   - Cubre: GEN-008, GEN-016 · Toca: `src/ia5/registro.py`, `tests/test_registro.py` · Verifica: `python -m pytest tests/test_registro.py -q`
 - [ ] **T02-13** Orquestador `generate` con reanudación, reintentos, comprobación de idioma y estados de fallo.
   - Cubre: GEN-009, GEN-014, GEN-015 · Toca: `src/ia5/generacion.py`, `src/ia5/cli.py`, `tests/test_generacion.py` · Verifica: `python -m pytest tests/test_generacion.py -q`
