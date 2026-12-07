@@ -1,3 +1,99 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Tokens de web/DESIGN.md. Único lugar con hex; los componentes usan clases de Tailwind. */
+:root {
+  --color-fondo: #f5f2ea;
+  --color-superficie: #fffefb;
+  --color-hundido: #ece8dc;
+  --color-texto: #1c2024;
+  --color-texto-suave: #4a505a;
+  --color-acento: #14566a;
+  --color-acento-texto: #ffffff;
+  --color-acento-suave: #dcebee;
+  --color-borde: #7d7766;
+  --color-linea: #dad5c6;
+  --color-con-error: #a52f1c;
+  --color-con-error-fondo: #f8e3dd;
+  --color-sin-error: #2f6420;
+  --color-sin-error-fondo: #e3eedb;
+  --color-foco: #1d4ed8;
+  --color-marca: #f9de8f;
+  --color-aviso: #7a4b00;
+  --color-aviso-fondo: #fbefd0;
+  --color-matriz-0: #fffefb;
+  --color-matriz-1: #d5e6ea;
+  --color-matriz-2: #a3c8d1;
+  --color-matriz-3: #6ba2b0;
+
+  --movimiento-veredicto: 220ms;
+  --movimiento-marca: 180ms;
+  --curva-salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    scroll-padding-top: 5rem;
+    accent-color: var(--color-acento);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+  }
+  h1, h2, h3 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  h1 { font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.01em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; }
+  h3 { font-size: 1.25rem; line-height: 1.3; }
+  code, kbd, samp, .dato {
+    font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
+    font-size: 0.9375rem;
+  }
+  a { color: var(--color-acento); text-underline-offset: 0.2em; }
+  :focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+  ::selection { background-color: var(--color-acento-suave); color: var(--color-texto); }
+  button:disabled { cursor: not-allowed; }
+}
+
+/* Movimiento: solo la aparición del veredicto y el resaltado del fragmento. */
+@layer components {
+  .aparece-veredicto {
+    animation: aparece var(--movimiento-veredicto) var(--curva-salida) both;
+  }
+  .marca-fragmento {
+    background-image: linear-gradient(var(--color-marca), var(--color-marca));
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    color: var(--color-texto);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    animation: resalta var(--movimiento-marca) var(--curva-salida) both;
+  }
+}
+
+@keyframes aparece {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes resalta {
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aparece-veredicto, .marca-fragmento { animation: none; }
+  * { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
