@@ -1,4 +1,5 @@
 """FIXTURE: instala la familia de juguete `fam_fixture` en el árbol de datos de un directorio temporal."""
+import json
 import shutil
 from pathlib import Path
 
@@ -14,3 +15,7 @@ def instalar_fixture(raiz: Path, familia_id: str = FAMILIA, archivo_id: str = AR
     ):
         (raiz / destino).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(AQUI / origen, raiz / destino)
+    perfil = raiz / f"data/profiles/{familia_id}/{archivo_id}.json"
+    datos = json.loads(perfil.read_text(encoding="utf-8"))
+    datos.update(familia_id=familia_id, archivo_id=archivo_id)
+    perfil.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

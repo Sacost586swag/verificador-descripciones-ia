@@ -28,7 +28,7 @@ Depende del spec 01 (perfiles, muestras y tablas normalizadas).
   - Cubre: GEN-008, GEN-016 · Toca: `src/ia5/registro.py`, `tests/test_registro.py` · Verifica: `python -m pytest tests/test_registro.py -q`
 - [x] **T02-13** Orquestador `generate` con reanudación, reintentos, comprobación de idioma y estados de fallo.
   - Cubre: GEN-009, GEN-014, GEN-015 · Toca: `src/ia5/generacion.py`, `src/ia5/cli.py`, `tests/test_generacion.py` · Verifica: `python -m pytest tests/test_generacion.py -q`
-- [ ] **T02-14** Selección del piloto (20 columnas, semilla 42) y `generate --piloto`.
+- [x] **T02-14** Selección del piloto (20 columnas, semilla 42) y `generate --piloto`.
   - Cubre: GEN-011 · Toca: `src/ia5/piloto.py`, `tests/test_piloto.py` · Verifica: `python -m pytest tests/test_piloto.py -q`
 - [ ] **T02-15** [HUMANO] Generar el piloto con los tres modelos reales y revisar `descriptions.jsonl` (60 líneas, estados).
   - Cubre: GEN-011, GEN-008 · Toca: `data/descriptions/descriptions.jsonl`, `data/descriptions/piloto.json` · Verifica: `python -m ia5 generate --piloto` y luego `python -m ia5 generate --verificar`

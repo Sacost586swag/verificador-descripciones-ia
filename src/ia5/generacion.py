@@ -20,6 +20,7 @@ from ia5.exclusion import _CORREO, texto_tiene_dato_personal
 from ia5.muestreo import ruta_muestra
 from ia5.normalizacion import clave_canonica, leer_csv, ruta_procesado
 from ia5.perfilado import cargar_perfil, ruta_perfil
+from ia5.piloto import columnas_piloto
 from ia5.prompts_es import aplicar_prompts
 from ia5.registro import RUTA_DESCRIPCIONES, anadir_descripcion, id_descripcion, leer_descripciones, ultimo_por_id
 
@@ -207,7 +208,7 @@ def generar(cfg_models: dict, prompts: dict, condicion: str, *, piloto: bool = F
     for e in estado:
         if not e["disponible"]:
             print(f"modelo omitido: {e['alias']}: falta {', '.join(e['falta'])}", file=sys.stderr)
-    cols = columnas if columnas is not None else columnas_corpus()
+    cols = columnas if columnas is not None else columnas_piloto() if piloto else columnas_corpus()
     if columnas_limite:
         cols = cols[:columnas_limite]
     pend = pendientes(combinaciones(cfg_models, condicion, cols, [e["alias"] for e in estado if e["disponible"]]))
