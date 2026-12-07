@@ -10,7 +10,7 @@ Depende de los specs 01 y 02. Las tareas de calibración dependen de la partici�
   - Cubre: VER-002 · Toca: `src/ia5/afirmaciones.py`, `tests/test_afirmaciones.py` · Verifica: `python -m pytest tests/test_afirmaciones.py -q -k numero`
 - [x] **T03-04** Extracción de fechas, años y períodos con rol (inicio, fin, suelta).
   - Cubre: VER-002 · Toca: `src/ia5/afirmaciones.py`, `tests/test_afirmaciones.py` · Verifica: `python -m pytest tests/test_afirmaciones.py -q -k fecha`
-- [ ] **T03-05** Extracción de valores citados, unidades y palabras de tipo.
+- [x] **T03-05** Extracción de valores citados, unidades y palabras de tipo.
   - Cubre: VER-002 · Toca: `src/ia5/afirmaciones.py`, `tests/test_afirmaciones.py` · Verifica: `python -m pytest tests/test_afirmaciones.py -q -k "valor or unidad or tipo"`
 - [ ] **T03-06** `configs/reglas.yaml` con palabras clave, ventana y tolerancias iniciales, y comando `rules --calibrar` (solo familias de entrenamiento).
   - Cubre: VER-011 · Toca: `configs/reglas.yaml`, `src/ia5/reglas.py`, `tests/test_calibracion.py` · Verifica: `python -m pytest tests/test_calibracion.py -q`

@@ -127,3 +127,41 @@ def test_cantidad_con_miles_no_es_fecha(cfg_reglas):
 def test_fecha_rango_con_guion(cfg_reglas):
     assert fechas("Datos 2017-2025.", cfg_reglas) == [("2017", "anio", "inicio_periodo"), ("2025", "anio", "fin_periodo")]
     assert fechas("Mes 2024-12.", cfg_reglas) == []
+
+
+def formas(texto, cfg):
+    return [a["forma_normalizada"] for a in de_tipo(texto, cfg, "valor_citado")]
+
+
+def test_valor_comillas(cfg_reglas):
+    texto = "Incluye «HÍBRIDO», “DIESEL”, \"GASOLINA\" y 'ELECTRICO'."
+    vals = de_tipo(texto, cfg_reglas, "valor_citado")
+    assert [v["forma_normalizada"] for v in vals] == ["hibrido", "diesel", "gasolina", "electrico"]
+    assert [v["texto"] for v in vals] == ["HÍBRIDO", "DIESEL", "GASOLINA", "ELECTRICO"]
+
+
+@pytest.mark.parametrize("clave", ["como", "por ejemplo", "tales como", "incluye", "valores"])
+def test_valor_enumeraciones(cfg_reglas, clave):
+    assert formas(f"Toma {clave} GASOLINA, DIESEL y GAS NATURAL.", cfg_reglas) == ["gasolina", "diesel", "gas natural"]
+
+
+def test_valor_sin_enumeracion(cfg_reglas):
+    assert formas("Tiene valores nulos.", cfg_reglas) == []
+    assert formas("como se observa en la tabla", cfg_reglas) == []
+
+
+def test_unidad_miles_de_dolares(cfg_reglas):
+    [u] = de_tipo("Precio en miles de dólares.", cfg_reglas, "unidad")
+    assert (u["unidad_canonica"], u["factor"], u["texto"]) == ("USD", 1000, "miles de dólares")
+
+
+def test_unidad_dolares(cfg_reglas):
+    [u] = de_tipo("en dólares", cfg_reglas, "unidad")
+    assert u["factor"] == 1
+
+
+def test_tipo_declarado(cfg_reglas):
+    assert {a["tipo_declarado"] for a in de_tipo("Variable numérica continua", cfg_reglas, "tipo")} == {"numerico"}
+    [t] = de_tipo("Código de zona", cfg_reglas, "tipo")
+    assert t["tipo_declarado"] == "codigo" and t["texto"] == "Código"
+    assert de_tipo("Columna FECHA_REGISTRO con texto libre", cfg_reglas, "tipo")[0]["texto"] == "texto libre"

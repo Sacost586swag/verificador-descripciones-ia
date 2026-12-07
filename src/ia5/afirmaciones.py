@@ -24,6 +24,8 @@ _FECHA = re.compile(
     rf")(?!\w|[.,/]\d|-\d{{2}}\b)", re.IGNORECASE)
 _PREFIJO = re.compile(r"(?:^|\s)(de|del|desde|entre|hasta)(?:\s+(?:el|la|los|las))?$")
 _ENLACE = re.compile(r"^(a|al|hasta|y|[-–—])(?:\s+(?:el|la|los|las))?$")
+_COMILLAS = re.compile(r"«([^»\n]+)»|“([^”\n]+)”|\"([^\"\n]+)\"|(?<!\w)'([^'\n]+)'(?!\w)")
+_SEPARADOR = re.compile(r"\s*,\s*|\s+(?:y|e|o)\s+|\s*:\s*")
 _ESCALAS = {"mil": 1000, "millon": 1000000, "millones": 1000000}
 
 
@@ -143,7 +145,51 @@ def _fechas(texto: str) -> list[dict]:
     return salida
 
 
+def _pliegue(texto: str) -> str:
+    """Minúsculas y sin tildes carácter a carácter: conserva la longitud para buscar con posiciones."""
+    return "".join(unicodedata.normalize("NFD", c.lower())[0] for c in texto)
+
+
+def _alternancia(frases) -> str:
+    """Patrón de palabras o frases completas, la más larga primero."""
+    return r"(?<!\w)(?:" + "|".join(re.escape(f).replace(r"\ ", r"\s+") for f in sorted(frases, key=len, reverse=True)) + r")(?!\w)"
+
+
+def _frases(texto: str, frases: dict[str, object]) -> list[tuple[int, int, object]]:
+    por_clave = {plegar(f): v for f, v in frases.items()}
+    return [(m.start(), m.end(), por_clave[plegar(m.group())]) for m in re.finditer(_alternancia(por_clave), _pliegue(texto))]
+
+
+def _valores(texto: str, cfg: dict) -> list[dict]:
+    spans = {(m.start(g), m.end(g)) for m in _COMILLAS.finditer(texto) for g in range(1, 5) if m.group(g)}
+    for m in re.finditer(_alternancia(cfg["claves_enumeracion"]), texto, re.IGNORECASE):
+        fin = re.search(r"[.;!?](?=\s|$)|\n", texto[m.end():])
+        seg = texto[m.end():m.end() + fin.start() if fin else len(texto)]
+        previo = 0
+        for corte in [*_SEPARADOR.finditer(seg), None]:
+            a, b = previo, corte.start() if corte else len(seg)
+            previo = corte.end() if corte else 0
+            while a < b and seg[a] in " \t«»“”\"'":
+                a += 1
+            while b > a and seg[b - 1] in " \t«»“”\"'":
+                b -= 1
+            if a < b and (seg[a].isupper() or seg[a].isdigit()):
+                spans.add((m.end() + a, m.end() + b))
+    return [{"tipo": "valor_citado", "texto": texto[i:f], "inicio": i, "fin": f, "forma_normalizada": plegar(texto[i:f])}
+            for i, f in sorted(spans)]
+
+
+def _unidades_y_tipos(texto: str, cfg: dict) -> list[dict]:
+    unidades = [{"tipo": "unidad", "texto": texto[i:f], "inicio": i, "fin": f, "unidad_canonica": u["unidad"], "factor": u["factor"]}
+                for i, f, u in _frases(texto, cfg["unidades_canonicas"])]
+    palabras = {p: clave for clave, ps in cfg["palabras_tipo"].items() for p in ps}
+    tipos = [{"tipo": "tipo", "texto": texto[i:f], "inicio": i, "fin": f, "tipo_declarado": clave}
+             for i, f, clave in _frases(texto, palabras)]
+    return unidades + tipos
+
+
 def extraer_afirmaciones(texto: str, cfg_reglas: dict) -> list[dict]:
     fechas = _fechas(texto)
-    afirmaciones = fechas + _numeros(texto, cfg_reglas, [(f["inicio"], f["fin"]) for f in fechas])
+    afirmaciones = (fechas + _numeros(texto, cfg_reglas, [(f["inicio"], f["fin"]) for f in fechas])
+                    + _valores(texto, cfg_reglas) + _unidades_y_tipos(texto, cfg_reglas))
     return sorted(afirmaciones, key=lambda a: (a["inicio"], a["fin"]))
