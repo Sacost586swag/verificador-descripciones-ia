@@ -1,0 +1,45 @@
+# Parámetros de las reglas y de la extracción de afirmaciones (spec 03).
+# Todos los valores iniciales son POR DECIDIR con el piloto (T03-18); solo se calibran con familias de entrenamiento.
+# x_desv_rel_rango: definición del diseño, POR CONFIRMAR (humano, T03-13).
+
+ventana_contexto: 3  # POR DECIDIR (piloto, T03-18). Tokens; no cruza fin de oración (. ; :)
+
+palabras_clave:  # POR DECIDIR (piloto, T03-18)
+  maximo: [máximo, máxima, mayor, hasta]
+  minimo: [mínimo, mínima, menor, desde]
+  conteo: [registros, filas, valores distintos, categorías, observaciones]
+  nulos: [nulos, vacíos, faltantes, sin dato]
+  media: [media, promedio]
+  mediana: [mediana]
+  desviacion: [desviación]
+
+tolerancia_relativa: 0.01  # POR DECIDIR (piloto, T03-18)
+distancia_max: 0  # POR DECIDIR (piloto, T03-18)
+min_cifras_significativas: 2  # POR DECIDIR (piloto, T03-18)
+max_unicos_discreto_categorico: 20  # POR DECIDIR (piloto, T03-18)
+
+unidades_canonicas:  # POR DECIDIR (piloto, T03-18). Variante: unidad canónica y factor
+  dólares: {unidad: USD, factor: 1}
+  USD: {unidad: USD, factor: 1}
+  dólares estadounidenses: {unidad: USD, factor: 1}
+  miles de dólares: {unidad: USD, factor: 1000}
+  millones de dólares: {unidad: USD, factor: 1000000}
+  euros: {unidad: EUR, factor: 1}
+  litros: {unidad: L, factor: 1}
+  centímetros cúbicos: {unidad: CC, factor: 1}
+  cc: {unidad: CC, factor: 1}
+
+palabras_tipo:  # POR DECIDIR (piloto, T03-18)
+  numerico: [numérica, numérico, continua, cuantitativa]
+  categorico: [categórica, categórico, categoría]
+  fecha: [fecha, temporal]
+  codigo: [código, identificador]
+  texto: [texto, texto libre]
+  booleano: [booleana, binaria, sí o no]
+
+claves_enumeracion: [tales como, por ejemplo, como, incluye, valores]  # POR DECIDIR (piloto, T03-18). Más largas primero
+
+rejilla_tolerancia_relativa: [0.0, 0.005, 0.01, 0.02, 0.05]  # POR DECIDIR (piloto, T03-18)
+
+# Lo escribe `python -m ia5 rules --calibrar`; debe seguir siendo la última clave del archivo.
+calibrado: null

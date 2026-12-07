@@ -1,0 +1,184 @@
+{
+  "familia_id": "FIXTURE_matriculas",
+  "archivo_id": "FIXTURE_2024",
+  "sha256_origen": "0000000000000000000000000000000000000000000000000000000000000000",
+  "n_filas": 1000,
+  "n_columnas": 5,
+  "codificacion": "utf-8",
+  "separador": ",",
+  "normalizacion": {
+    "fechas": {},
+    "decimales": {},
+    "alias_aplicados": {}
+  },
+  "columna_temporal_principal": "FECHA_REGISTRO",
+  "columnas": [
+    {
+      "clave": "FECHA_REGISTRO",
+      "nombre_original": "FECHA_REGISTRO",
+      "tipo_logico": "fecha",
+      "tipo_origen": "config",
+      "es_codigo": false,
+      "unidad": null,
+      "n_nulos": 0,
+      "pct_nulos": 0.0,
+      "n_unicos": 300,
+      "cardinalidad_rel": 0.3,
+      "numerico": null,
+      "fecha": {
+        "min": "2024-01-03",
+        "max": "2024-12-28",
+        "formato_origen": "DD/MM/AAAA"
+      },
+      "valores_unicos": null,
+      "valores_unicos_completos": false,
+      "texto": null
+    },
+    {
+      "clave": "PRECIO_USD",
+      "nombre_original": "PRECIO_USD",
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "config",
+      "es_codigo": false,
+      "unidad": "USD",
+      "n_nulos": 0,
+      "pct_nulos": 0.0,
+      "n_unicos": 950,
+      "cardinalidad_rel": 0.95,
+      "numerico": {
+        "min": 4500,
+        "max": 82000,
+        "media": 21300,
+        "mediana": 18000,
+        "desv": 9000,
+        "cuantiles": {
+          "p05": 5000,
+          "p25": 12000,
+          "p50": 18000,
+          "p75": 26000,
+          "p95": 52000
+        }
+      },
+      "fecha": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false,
+      "texto": null
+    },
+    {
+      "clave": "COMBUSTIBLE",
+      "nombre_original": "COMBUSTIBLE",
+      "tipo_logico": "categorico",
+      "tipo_origen": "config",
+      "es_codigo": false,
+      "unidad": null,
+      "n_nulos": 0,
+      "pct_nulos": 0.0,
+      "n_unicos": 4,
+      "cardinalidad_rel": 0.004,
+      "numerico": null,
+      "fecha": null,
+      "valores_unicos": [
+        {
+          "valor": "GASOLINA",
+          "frecuencia": 600
+        },
+        {
+          "valor": "DIESEL",
+          "frecuencia": 300
+        },
+        {
+          "valor": "ELECTRICO",
+          "frecuencia": 60
+        },
+        {
+          "valor": "HIBRIDO",
+          "frecuencia": 40
+        }
+      ],
+      "valores_unicos_completos": true,
+      "texto": null
+    },
+    {
+      "clave": "COD_ZONA",
+      "nombre_original": "COD_ZONA",
+      "tipo_logico": "categorico",
+      "tipo_origen": "config",
+      "es_codigo": true,
+      "unidad": null,
+      "n_nulos": 0,
+      "pct_nulos": 0.0,
+      "n_unicos": 9,
+      "cardinalidad_rel": 0.009,
+      "numerico": null,
+      "fecha": null,
+      "valores_unicos": [
+        {
+          "valor": "1",
+          "frecuencia": 111
+        },
+        {
+          "valor": "2",
+          "frecuencia": 111
+        },
+        {
+          "valor": "3",
+          "frecuencia": 111
+        },
+        {
+          "valor": "4",
+          "frecuencia": 111
+        },
+        {
+          "valor": "5",
+          "frecuencia": 111
+        },
+        {
+          "valor": "6",
+          "frecuencia": 111
+        },
+        {
+          "valor": "7",
+          "frecuencia": 111
+        },
+        {
+          "valor": "8",
+          "frecuencia": 111
+        },
+        {
+          "valor": "9",
+          "frecuencia": 112
+        }
+      ],
+      "valores_unicos_completos": true,
+      "texto": null
+    },
+    {
+      "clave": "COLOR_2",
+      "nombre_original": "COLOR_2",
+      "tipo_logico": "categorico",
+      "tipo_origen": "config",
+      "es_codigo": false,
+      "unidad": null,
+      "n_nulos": 316,
+      "pct_nulos": 31.6,
+      "n_unicos": 12,
+      "cardinalidad_rel": 0.017543859649122806,
+      "numerico": null,
+      "fecha": null,
+      "valores_unicos": [
+        {
+          "valor": "BLANCO",
+          "frecuencia": 400
+        },
+        {
+          "valor": "NEGRO",
+          "frecuencia": 284
+        }
+      ],
+      "valores_unicos_completos": false,
+      "texto": null
+    }
+  ],
+  "excluidas": [],
+  "datos_origen": "fixture"
+}

@@ -316,3 +316,37 @@ def cargar_models(ruta: Path = Path("configs/models.yaml")) -> dict:
     if errores:
         raise ErrorConfig("\n".join(f"{ruta}: {e}" for e in errores))
     return cfg
+
+
+_PALABRAS_CLAVE = ("maximo", "minimo", "conteo", "nulos", "media", "mediana", "desviacion")
+_PALABRAS_TIPO = ("numerico", "categorico", "fecha", "codigo", "texto", "booleano")
+_LISTA_TEXTOS = lambda v: isinstance(v, list) and bool(v) and all(_texto(x) for x in v)  # noqa: E731
+_MAPA_LISTAS = lambda claves: lambda v: (  # noqa: E731
+    isinstance(v, dict) and set(claves) <= set(v) and all(_LISTA_TEXTOS(v[k]) for k in claves))
+_UNIDADES = lambda v: isinstance(v, dict) and bool(v) and all(  # noqa: E731
+    _texto(k) and isinstance(u, dict) and _texto(u.get("unidad")) and _numero(u.get("factor"), math.inf) and u["factor"] > 0
+    for k, u in v.items())
+_REGLAS = (
+    ("ventana_contexto", lambda v: _entero(v, 1), "un entero >= 1"),
+    ("palabras_clave", _MAPA_LISTAS(_PALABRAS_CLAVE), f"un mapa de listas de textos con {_PALABRAS_CLAVE}"),
+    ("tolerancia_relativa", lambda v: _numero(v, math.inf), "un número >= 0"),
+    ("distancia_max", _entero, "un entero >= 0"),
+    ("min_cifras_significativas", lambda v: _entero(v, 1), "un entero >= 1"),
+    ("max_unicos_discreto_categorico", lambda v: _entero(v, 1), "un entero >= 1"),
+    ("unidades_canonicas", _UNIDADES, "un mapa variante a {unidad, factor > 0}"),
+    ("palabras_tipo", _MAPA_LISTAS(_PALABRAS_TIPO), f"un mapa de listas de textos con {_PALABRAS_TIPO}"),
+    ("claves_enumeracion", _LISTA_TEXTOS, "una lista de textos"),
+    ("rejilla_tolerancia_relativa", lambda v: isinstance(v, list) and bool(v) and all(_numero(x, math.inf) for x in v),
+     "una lista de números >= 0"),
+    ("calibrado", _nulo_o(_es(dict)), "un mapa o null"),
+)
+
+
+def cargar_reglas(ruta: Path = Path("configs/reglas.yaml")) -> dict:
+    cfg = cargar_yaml(ruta)
+    errores = [f"{ruta}: {campo}: es obligatorio" if campo not in cfg
+               else f"{ruta}: {campo}: debe ser {esperado}, no {cfg[campo]!r}"
+               for campo, ok, esperado in _REGLAS if campo not in cfg or not ok(cfg[campo])]
+    if errores:
+        raise ErrorConfig("\n".join(errores))
+    return cfg
