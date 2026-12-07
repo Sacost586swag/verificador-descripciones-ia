@@ -1,7 +1,14 @@
 """Cinco reglas deterministas contra el perfil de verdad (spec 03). No leen etiquetas ni anotaciones."""
+import json
+import sys
+from pathlib import Path
+
 from ia5.afirmaciones import extraer_afirmaciones, plegar
 from ia5.catalogo import TIPOS_ERROR
-from ia5.perfilado import columna_perfil
+from ia5.config import ErrorConfig, cargar_reglas, cargar_units, unidad_confirmada
+from ia5.normalizacion import _escribir, ruta_diagnostico
+from ia5.perfilado import cargar_perfil, columna_perfil, ruta_perfil
+from ia5.registro import ErrorRegistro, leer_descripciones, ultimo_por_id
 from ia5.tipos import TIPOS_LOGICOS
 
 # palabra clave -> (regla_id, nombre del estadístico)
@@ -174,3 +181,40 @@ def evaluar_reglas(descripcion: str, perfil: dict, columna: str, unidad: dict | 
     resultados["TIPO_COLUMNA"] = _tipo_columna(afs, col, cfg_reglas)
     resultados["VALOR_INEXISTENTE"] = _valor_inexistente(afs, col, cfg_reglas, plegar_enie)
     return [resultados[t] for t in TIPOS_ERROR]
+
+
+def veredicto(resultados: list[dict]) -> str:
+    return "con_error" if any(r["activada"] for r in resultados) else "sin_error"
+
+
+def _plegar_enie(familia_id: str) -> bool:
+    """La Ñ se pliega a N solo si el diagnóstico (spec 01) confirmó su pérdida (H5)."""
+    ruta = ruta_diagnostico(familia_id)
+    if not ruta.exists():
+        return False
+    return any(h["id"] == "H5" and h["estado"] == "confirmada" for h in json.loads(ruta.read_text(encoding="utf-8"))["hipotesis"])
+
+
+def ejecutar_rules(ruta_salida: Path = Path("data/features/reglas.jsonl")) -> int:
+    try:
+        cfg = cargar_reglas()
+        units = cargar_units() if Path("configs/units.yaml").exists() else {}  # sin units.yaml: ninguna unidad confirmada
+        regs = sorted((r for r in ultimo_por_id(leer_descripciones()).values() if r["estado"] == "ok"),
+                      key=lambda r: r["id_descripcion"])
+        lineas = []
+        for r in regs:
+            ruta = ruta_perfil(r["familia_id"], r["archivo_id"])
+            if not ruta.exists():
+                print(f"perfil de verdad ausente: se esperaba {ruta.as_posix()} (familia {r['familia_id']})", file=sys.stderr)
+                return 1
+            unidad = unidad_confirmada(units, r["familia_id"], r["columna"])
+            resultados = evaluar_reglas(r["descripcion"], cargar_perfil(r["familia_id"], r["archivo_id"]), r["columna"],
+                                        unidad, cfg, _plegar_enie(r["familia_id"]))
+            lineas.append(json.dumps({"id_descripcion": r["id_descripcion"], "resultados": resultados,
+                                      "veredicto": veredicto(resultados)}, ensure_ascii=False))
+    except (ErrorConfig, ErrorRegistro, KeyError) as e:
+        print(f"rules: {e}", file=sys.stderr)
+        return 1
+    _escribir(ruta_salida, lambda p: p.write_text("".join(l + "\n" for l in lineas), encoding="utf-8", newline="\n"))
+    print(f"rules: {len(lineas)} descripciones -> {ruta_salida}")
+    return 0

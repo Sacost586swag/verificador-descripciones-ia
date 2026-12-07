@@ -210,5 +210,8 @@ def main(argv: list[str] | None = None) -> int:
         return _normalizar(args.familia, args.aceptar_cambio)
     if args.subcomando == "generate":
         return _generar(args)
+    if args.subcomando == "rules":
+        from ia5.reglas import ejecutar_rules
+        return ejecutar_rules()
     print(f"{args.subcomando}: no implementado", file=sys.stderr)
     return 1
