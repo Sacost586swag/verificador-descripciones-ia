@@ -3,6 +3,7 @@ import json
 import os
 import re
 import tempfile
+from collections import Counter
 from pathlib import Path
 
 RUTA_DESCRIPCIONES = Path("data/descriptions/descriptions.jsonl")
@@ -121,3 +122,33 @@ def reescribir_descripciones(regs: list[dict], ruta: Path = RUTA_DESCRIPCIONES) 
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
         raise
+
+
+def verificar_registro(ruta: Path = RUTA_DESCRIPCIONES, piloto: dict | None = None, modelos=None) -> dict:
+    """Integridad del jsonl (T02-20). Lanza ErrorRegistro si hay una línea corrupta.
+
+    Los conteos van por id (última línea de cada id). `piloto_completo`: para alguna condición, todas las columnas de
+    piloto.json y todos los `modelos` (por defecto, los vistos en las líneas piloto) tienen su última línea en `ok`.
+    """
+    regs = leer_descripciones(ruta)
+    ultimos = ultimo_por_id(regs)
+    oks = Counter(r["id_descripcion"] for r in regs if r["estado"] == "ok")
+    resultado = {
+        "n_lineas": len(regs), "n_ids": len(ultimos),
+        "por_modelo": dict(Counter(r["modelo_alias"] for r in ultimos.values())),
+        "por_familia": dict(Counter(r["familia_id"] for r in ultimos.values())),
+        "por_estado": dict(Counter(r["estado"] for r in ultimos.values())),
+        "duplicados_ok": sum(n - 1 for n in oks.values() if n > 1),
+        "no_ok": [i for i, r in ultimos.items() if r["estado"] != "ok"],
+        "errores_esquema": [f"línea {n}: {e}" for n, r in enumerate(regs, start=1) for e in validar_descripcion(r)],
+        "piloto_completo": None,
+    }
+    if piloto is not None:
+        lineas = [r for r in ultimos.values() if r["piloto"]]
+        aliases = set(modelos) if modelos else {r["modelo_alias"] for r in lineas}
+        columnas = {(c["familia_id"], c["columna"]) for c in piloto["columnas"]}
+        resultado["piloto_completo"] = bool(aliases) and any(
+            {(r["familia_id"], r["columna"], r["modelo_alias"]) for r in lineas if r["condicion"] == cond and r["estado"] == "ok"}
+            >= {(f, c, m) for f, c in columnas for m in aliases}
+            for cond in {r["condicion"] for r in lineas})
+    return resultado

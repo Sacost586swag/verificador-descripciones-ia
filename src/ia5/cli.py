@@ -1,4 +1,5 @@
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -15,7 +16,8 @@ from ia5.normalizacion import (
 from ia5.generacion import GeneracionAbortada, congelar, generar
 from ia5.perfilado import ruta_perfil
 from ia5.prompts_es import PromptsIncompatibles, cargar_prompts
-from ia5.registro import ErrorRegistro
+from ia5.piloto import RUTA_PILOTO, cargar_piloto
+from ia5.registro import ErrorRegistro, verificar_registro
 
 SUBCOMANDOS = (
     "download", "normalize", "profile", "generate", "rules", "annotation-sheet",
@@ -167,6 +169,11 @@ def _generar(args) -> int:
             for e in comprobar_clientes(cfg):
                 print(f"{e['alias']}: " + ("disponible" if e["disponible"] else "no disponible, falta " + ", ".join(e["falta"])))
             return 0
+        if args.verificar:
+            resultado = verificar_registro(piloto=cargar_piloto() if RUTA_PILOTO.exists() else None,
+                                           modelos=[m["alias"] for m in cfg["modelos"]])
+            print(json.dumps(resultado, ensure_ascii=False, indent=2))
+            return 1 if resultado["duplicados_ok"] or resultado["errores_esquema"] else 0
         if args.congelar:
             marcadas = congelar(args.congelar, forzar=args.forzar)
             print(f"congelado: {args.congelar}; {marcadas} descripciones del piloto marcadas con analisis=false")

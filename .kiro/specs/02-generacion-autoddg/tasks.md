@@ -40,5 +40,5 @@ Depende del spec 01 (perfiles, muestras y tablas normalizadas).
   - Cubre: GEN-012 · Toca: `src/ia5/generacion.py`, `tests/test_congelado.py` · Verifica: `python -m pytest tests/test_congelado.py -q`
 - [ ] **T02-19** [HUMANO] Ejecutar la generación completa y vigilar fallos y límites de uso.
   - Cubre: GEN-009, GEN-015 · Toca: `data/descriptions/descriptions.jsonl` · Verifica: `python -m ia5 generate`
-- [ ] **T02-20** Comprobación de integridad: conteo por modelo y familia, duplicados, estados distintos de `ok`, líneas corruptas.
+- [x] **T02-20** Comprobación de integridad: conteo por modelo y familia, duplicados, estados distintos de `ok`, líneas corruptas.
   - Cubre: GEN-008, GEN-009, GEN-016 · Toca: `src/ia5/registro.py`, `src/ia5/cli.py` · Verifica: `python -m ia5 generate --verificar`

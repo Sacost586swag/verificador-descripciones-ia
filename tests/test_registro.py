@@ -99,3 +99,83 @@ def test_reescribir_atomico(tmp_path, monkeypatch):
     monkeypatch.undo()
     reescribir_descripciones([reg("B")], ruta)
     assert [r["columna"] for r in leer_descripciones(ruta)] == ["B"]
+
+
+# --- verificar_registro (T02-20) ---
+import json  # noqa: E402
+import shutil  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+from ia5.cli import main  # noqa: E402
+from ia5.registro import verificar_registro  # noqa: E402
+
+
+def _en_tmp(tmp_path, monkeypatch):
+    """cwd temporal con copia de configs/ (generate --verificar lee models.yaml)."""
+    shutil.copytree(Path(__file__).parent.parent / "configs", tmp_path / "configs")
+    monkeypatch.chdir(tmp_path)
+
+
+def _escribir(ruta, regs):
+    for r in regs:
+        anadir_descripcion(r, ruta)
+
+
+def test_verificar_conteos(tmp_path):
+    ruta = tmp_path / "d.jsonl"
+    _escribir(ruta, [reg("A", "claude"), reg("A", "ollama"), reg("B", "claude", estado="fallo", descripcion="", mensaje_error="x"),
+                     reg("B", "claude"), reg("C", "ollama", estado="fallo_idioma"), reg("D", "claude", estado="omitido_datos_personales", prompt="", descripcion="")])
+    v = verificar_registro(ruta)
+    assert v["n_lineas"] == 6 and v["n_ids"] == 5 and v["duplicados_ok"] == 0
+    assert v["por_modelo"] == {"claude": 3, "ollama": 2}
+    assert v["por_familia"] == {"fam": 5}
+    assert v["por_estado"] == {"ok": 3, "fallo_idioma": 1, "omitido_datos_personales": 1}
+    assert sorted(v["no_ok"]) == sorted([reg("C", "ollama")["id_descripcion"], reg("D", "claude")["id_descripcion"]])
+    assert v["errores_esquema"] == [] and v["piloto_completo"] is None
+
+
+def test_duplicado_ok_detectado(tmp_path, monkeypatch, capsys):
+    _en_tmp(tmp_path, monkeypatch)
+    ruta = tmp_path / "data/descriptions/descriptions.jsonl"
+    _escribir(ruta, [reg("A"), reg("A")])
+    assert verificar_registro(ruta)["duplicados_ok"] == 1
+    assert main(["generate", "--verificar"]) == 1
+
+
+def test_errores_de_esquema_listados_con_linea(tmp_path):
+    ruta = tmp_path / "d.jsonl"
+    _escribir(ruta, [reg("A")])
+    mala = {k: v for k, v in reg("B").items() if k != "prompt"}
+    with open(ruta, "a", encoding="utf-8") as f:
+        f.write(json.dumps(mala) + "\n")
+    assert any(e.startswith("línea 2") and "prompt" in e for e in verificar_registro(ruta)["errores_esquema"])
+
+
+def test_linea_corrupta_codigo_1(tmp_path, monkeypatch, capsys):
+    _en_tmp(tmp_path, monkeypatch)
+    ruta = tmp_path / "data/descriptions/descriptions.jsonl"
+    _escribir(ruta, [reg("A"), reg("B")])
+    lineas = ruta.read_text(encoding="utf-8").splitlines()
+    ruta.write_text(lineas[0] + "\n" + lineas[1][:25] + "\n", encoding="utf-8")
+    assert main(["generate", "--verificar"]) == 1
+    assert "línea 2" in capsys.readouterr().err
+
+
+def test_verificar_ok_codigo_0(tmp_path, monkeypatch, capsys):
+    _en_tmp(tmp_path, monkeypatch)
+    _escribir(tmp_path / "data/descriptions/descriptions.jsonl", [reg("A")])
+    assert main(["generate", "--verificar"]) == 0
+    assert json.loads(capsys.readouterr().out)["n_ids"] == 1
+
+
+def test_piloto_completo(tmp_path):
+    ruta = tmp_path / "d.jsonl"
+    cols = [{"familia_id": "fam", "archivo_id": "arch", "columna": f"C{i}", "tipo_logico": "categorico"} for i in range(20)]
+    modelos = ("claude", "openrouter", "ollama")
+    _escribir(ruta, [reg(c["columna"], m, piloto=True) for c in cols for m in modelos])
+    piloto = {"semilla": 42, "fecha_utc": "x", "columnas": cols}
+    assert verificar_registro(ruta, piloto)["piloto_completo"] is True
+    assert verificar_registro(ruta, piloto, modelos)["piloto_completo"] is True
+    assert verificar_registro(ruta, piloto, modelos + ("otro",))["piloto_completo"] is False
+    _escribir(ruta, [reg("C0", "claude", piloto=True, estado="fallo", descripcion="", mensaje_error="x")])  # el último estado manda
+    assert verificar_registro(ruta, piloto)["piloto_completo"] is False
