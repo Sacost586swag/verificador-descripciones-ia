@@ -20,7 +20,7 @@ Depende de los specs 01 a 04 para datos reales. Las primeras tareas se pueden ha
   - Cubre: INT-015 · Toca: `tests/api/` · Verifica: `python -m pytest tests/api -q`
 - [x] **T05-09** Andamiaje web: Vite, React, TypeScript estricto, Tailwind, herramienta de pruebas (Vitest y Testing Library, aprobados) y proxy a la API.
   - Cubre: INT-009, INT-018, MAT-10 · Toca: `web/package.json`, `web/vite.config.ts`, `web/tailwind.config.js`, `web/tsconfig.json`, `web/src/main.tsx` · Verifica: `npm --prefix web run build`
-- [ ] **T05-10** Cliente API tipado, tipos de respuesta y manejo de errores en español.
+- [x] **T05-10** Cliente API tipado, tipos de respuesta y manejo de errores en español.
   - Cubre: INT-013 · Toca: `web/src/api/cliente.ts`, `web/src/tipos/` · Verifica: `npm --prefix web run typecheck`
 - [ ] **T05-11** Vista Verificar con `SelectorTabla`, `FragmentoResaltado` y tabla de features.
   - Cubre: INT-009, INT-016 · Toca: `web/src/vistas/Verificar.tsx`, `web/src/componentes/` , `web/tests/FragmentoResaltado.test.tsx` · Verifica: `npm --prefix web test -- FragmentoResaltado`
