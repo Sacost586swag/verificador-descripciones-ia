@@ -2,7 +2,7 @@
 
 Depende de los specs 01 y 02. Las tareas de calibración dependen de la partición congelada del spec 04 (T04-02, T04-03).
 
-- [ ] **T03-01** Catálogo de errores y prueba de consistencia con la guía y las columnas `err_*`.
+- [x] **T03-01** Catálogo de errores y prueba de consistencia con la guía y las columnas `err_*`.
   - Cubre: VER-001, TEMA-1 · Toca: `src/ia5/catalogo.py`, `tests/test_catalogo.py` · Verifica: `python -m pytest tests/test_catalogo.py -q`
 - [ ] **T03-02** [HUMANO] Leer y ajustar `docs/guia_anotacion.md` (definiciones, casos dudosos, columnas). Los ejemplos de la guía son ilustrativos y no provienen del corpus.
   - Cubre: VER-001, TEMA-1 · Toca: `docs/guia_anotacion.md` · Verifica: lectura conjunta del grupo; registrar la versión de la guía en su tabla de cambios
