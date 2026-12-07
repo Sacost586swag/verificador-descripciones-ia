@@ -12,7 +12,7 @@ Depende de los specs 01 y 02. Las tareas de calibración dependen de la partici�
   - Cubre: VER-002 · Toca: `src/ia5/afirmaciones.py`, `tests/test_afirmaciones.py` · Verifica: `python -m pytest tests/test_afirmaciones.py -q -k fecha`
 - [x] **T03-05** Extracción de valores citados, unidades y palabras de tipo.
   - Cubre: VER-002 · Toca: `src/ia5/afirmaciones.py`, `tests/test_afirmaciones.py` · Verifica: `python -m pytest tests/test_afirmaciones.py -q -k "valor or unidad or tipo"`
-- [ ] **T03-06** `configs/reglas.yaml` con palabras clave, ventana y tolerancias iniciales, y comando `rules --calibrar` (solo familias de entrenamiento).
+- [x] **T03-06** `configs/reglas.yaml` con palabras clave, ventana y tolerancias iniciales, y comando `rules --calibrar` (solo familias de entrenamiento).
   - Cubre: VER-011 · Toca: `configs/reglas.yaml`, `src/ia5/reglas.py`, `tests/test_calibracion.py` · Verifica: `python -m pytest tests/test_calibracion.py -q`
 - [x] **T03-07** Regla CIFRAS (máximo, mínimo, conteos, nulos, media y mediana).
   - Cubre: VER-003, VER-008 · Toca: `src/ia5/reglas.py`, `tests/test_reglas.py` · Verifica: `python -m pytest tests/test_reglas.py -q -k cifras`

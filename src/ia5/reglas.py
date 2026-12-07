@@ -1,11 +1,15 @@
 """Cinco reglas deterministas contra el perfil de verdad (spec 03). No leen etiquetas ni anotaciones."""
+import csv
 import json
 import sys
+from datetime import date
 from pathlib import Path
+
+import yaml
 
 from ia5.afirmaciones import extraer_afirmaciones, plegar
 from ia5.catalogo import TIPOS_ERROR
-from ia5.config import ErrorConfig, cargar_reglas, cargar_units, unidad_confirmada
+from ia5.config import ErrorConfig, cargar_reglas, cargar_yaml, cargar_units, unidad_confirmada
 from ia5.normalizacion import _escribir, ruta_diagnostico
 from ia5.perfilado import cargar_perfil, columna_perfil, ruta_perfil
 from ia5.registro import ErrorRegistro, leer_descripciones, ultimo_por_id
@@ -195,6 +199,15 @@ def _plegar_enie(familia_id: str) -> bool:
     return any(h["id"] == "H5" and h["estado"] == "confirmada" for h in json.loads(ruta.read_text(encoding="utf-8"))["hipotesis"])
 
 
+def _caso(r: dict, units: dict) -> dict:
+    ruta = ruta_perfil(r["familia_id"], r["archivo_id"])
+    if not ruta.exists():
+        raise ErrorRegistro(0, f"perfil de verdad ausente: se esperaba {ruta.as_posix()} (familia {r['familia_id']})")
+    return {"id_descripcion": r["id_descripcion"], "descripcion": r["descripcion"], "columna": r["columna"],
+            "perfil": cargar_perfil(r["familia_id"], r["archivo_id"]), "familia_id": r["familia_id"],
+            "unidad": unidad_confirmada(units, r["familia_id"], r["columna"]), "plegar_enie": _plegar_enie(r["familia_id"])}
+
+
 def ejecutar_rules(ruta_salida: Path = Path("data/features/reglas.jsonl")) -> int:
     try:
         cfg = cargar_reglas()
@@ -203,13 +216,8 @@ def ejecutar_rules(ruta_salida: Path = Path("data/features/reglas.jsonl")) -> in
                       key=lambda r: r["id_descripcion"])
         lineas = []
         for r in regs:
-            ruta = ruta_perfil(r["familia_id"], r["archivo_id"])
-            if not ruta.exists():
-                print(f"perfil de verdad ausente: se esperaba {ruta.as_posix()} (familia {r['familia_id']})", file=sys.stderr)
-                return 1
-            unidad = unidad_confirmada(units, r["familia_id"], r["columna"])
-            resultados = evaluar_reglas(r["descripcion"], cargar_perfil(r["familia_id"], r["archivo_id"]), r["columna"],
-                                        unidad, cfg, _plegar_enie(r["familia_id"]))
+            c = _caso(r, units)
+            resultados = evaluar_reglas(c["descripcion"], c["perfil"], c["columna"], c["unidad"], cfg, c["plegar_enie"])
             lineas.append(json.dumps({"id_descripcion": r["id_descripcion"], "resultados": resultados,
                                       "veredicto": veredicto(resultados)}, ensure_ascii=False))
     except (ErrorConfig, ErrorRegistro, KeyError) as e:
@@ -217,4 +225,55 @@ def ejecutar_rules(ruta_salida: Path = Path("data/features/reglas.jsonl")) -> in
         return 1
     _escribir(ruta_salida, lambda p: p.write_text("".join(l + "\n" for l in lineas), encoding="utf-8", newline="\n"))
     print(f"rules: {len(lineas)} descripciones -> {ruta_salida}")
+    return 0
+
+
+def calibrar_tolerancia(casos: list[dict], etiquetas: dict[str, int], cfg_reglas: dict) -> dict:
+    """Tolerancia de la rejilla con mayor F1 de `con_error` (empate: la menor). No escribe etiquetas."""
+    rejilla = []
+    for tol in sorted(cfg_reglas["rejilla_tolerancia_relativa"]):
+        cfg = {**cfg_reglas, "tolerancia_relativa": tol}
+        tp = fp = fn = 0
+        for c in casos:
+            pred = veredicto(evaluar_reglas(c["descripcion"], c["perfil"], c["columna"], c["unidad"], cfg,
+                                            c.get("plegar_enie", False))) == "con_error"
+            real = etiquetas[c["id_descripcion"]] == 1
+            tp, fp, fn = tp + (pred and real), fp + (pred and not real), fn + (real and not pred)
+        rejilla.append({"tolerancia_relativa": tol, "f1": 2 * tp / (2 * tp + fp + fn) if tp else 0.0})  # sin aciertos: 0.0 explícito
+    mejor = max(rejilla, key=lambda r: (r["f1"], -r["tolerancia_relativa"]))
+    return {**mejor, "rejilla": rejilla}
+
+
+def ejecutar_calibrar() -> int:
+    """Calibra la tolerancia solo con descripciones de `familias_train` del split congelado."""
+    ruta_split, ruta_reglas = Path("configs/split.yaml"), Path("configs/reglas.yaml")
+    try:
+        split = cargar_yaml(ruta_split) if ruta_split.exists() else {}
+        if split.get("congelado") is not True:
+            print("configs/split.yaml no está congelado", file=sys.stderr)
+            return 1
+        cfg, train = cargar_reglas(ruta_reglas), list(split["familias_train"])
+        units = cargar_units() if Path("configs/units.yaml").exists() else {}
+        etiquetas = {}
+        ruta_etiquetas = Path("data/annotations/anotaciones_finales.csv")  # solo lectura; las reglas nunca las usan
+        if ruta_etiquetas.exists():
+            with ruta_etiquetas.open(encoding="utf-8-sig", newline="") as f:
+                etiquetas = {r["id_descripcion"]: int(r["etiqueta_final"] == "con_error")
+                             for r in csv.DictReader(f) if r["etiqueta_final"] in ("con_error", "sin_error")}
+        regs = [r for r in ultimo_por_id(leer_descripciones()).values() if r["estado"] == "ok" and r["familia_id"] in train]
+        casos = [_caso(r, units) for r in regs if r["id_descripcion"] in etiquetas]
+    except (ErrorConfig, ErrorRegistro, KeyError) as e:
+        print(f"rules --calibrar: {e}", file=sys.stderr)
+        return 1
+    if not casos:
+        print("rules --calibrar: ninguna descripción de familias_train tiene etiqueta final; no se calibra", file=sys.stderr)
+        return 1
+    print(f"calibración: {len(casos)} etiquetadas, {len(regs) - len(casos)} sin etiqueta omitidas")
+    r = calibrar_tolerancia(casos, etiquetas, cfg)
+    bloque = {"calibrado": {"fecha": date.today().isoformat(), "familias_train": train,
+                            "valores": {"tolerancia_relativa": r["tolerancia_relativa"], "f1": r["f1"]}}}
+    texto = ruta_reglas.read_text(encoding="utf-8")
+    texto = texto[:texto.rindex("calibrado:")] + yaml.safe_dump(bloque, allow_unicode=True, sort_keys=False)  # calibrado es la última clave
+    ruta_reglas.write_text(texto, encoding="utf-8", newline="\n")
+    print(f"calibrado: tolerancia_relativa={r['tolerancia_relativa']} (F1 con_error {r['f1']:.3f}) -> {ruta_reglas}")
     return 0

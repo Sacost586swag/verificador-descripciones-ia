@@ -29,6 +29,7 @@ OPCIONES = {
     "profile": (("--validar-config", True), ("--resumen", True), ("--familia", False)),
     "normalize": (("--familia", False), ("--diagnostico", True), ("--aceptar-cambio", True)),
     "download": (("--familia", False), ("--aceptar-cambio", True)),
+    "rules": (("--calibrar", True),),
     "generate": (("--piloto", True), ("--condicion", False), ("--columnas", False), ("--si", True),
                  ("--comprobar-clientes", True), ("--verificar", True), ("--congelar", False), ("--forzar", True)),
 }
@@ -211,7 +212,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.subcomando == "generate":
         return _generar(args)
     if args.subcomando == "rules":
-        from ia5.reglas import ejecutar_rules
-        return ejecutar_rules()
+        from ia5.reglas import ejecutar_calibrar, ejecutar_rules
+        return ejecutar_calibrar() if args.calibrar else ejecutar_rules()
     print(f"{args.subcomando}: no implementado", file=sys.stderr)
     return 1
