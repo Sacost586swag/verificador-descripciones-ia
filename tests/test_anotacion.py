@@ -6,8 +6,9 @@ import pytest
 
 from ia5.anotacion import (
     COLUMNAS_CLAVE, COLUMNAS_HOJA, armar_clave, armar_hoja, guardar_fila_atomica, kappa_cohen, leer_hoja,
-    resumen_perfil_verdad, seleccionar_doble, validar_fila,
+    faltantes_etiqueta, resumen_perfil_verdad, seleccionar_doble, validar_fila,
 )
+from ia5.catalogo import COLUMNAS_ERR
 from ia5.cli import main
 from ia5.registro import leer_descripciones
 
@@ -191,3 +192,168 @@ def test_guardar_fila_atomica(tmp_path):
     with pytest.raises(ValueError, match="descripcion"):
         guardar_fila_atomica(ruta, {**base, "descripcion": "otra"})
     assert ruta.read_bytes() == bytes_antes
+
+
+# --- merge-annotations (T03-17)
+
+def anotar(anotador, id_item, con_error=False, tipo="err_CIFRAS", **extra):
+    """Rellena una fila de una hoja de tmp_path como lo haría una persona (solo en pruebas, datos FIXTURE)."""
+    ruta = ANOT / "hojas" / f"{anotador}.csv"
+    fila = leer_hoja(ruta).set_index("id_item").loc[id_item].to_dict()
+    fila.update(CERO, id_item=id_item, anotador=anotador, fecha_anotacion="2026-12-06", etiqueta="con_error" if con_error else "sin_error",
+                fragmento_error="fragmento" if con_error else "", **({tipo: "1"} if con_error else {}))
+    guardar_fila_atomica(ruta, {**fila, **extra})
+
+
+def doble_ids():
+    return json.loads((ANOT / "doble.json").read_text(encoding="utf-8"))["id_items"]
+
+
+@pytest.fixture
+def hojas(corpus_tmp):
+    """Hoja A completa (10 ítems) y hoja B con los 2 del 20 % doble; ambas con un `con_error` en el primer ítem doble."""
+    assert main(["annotation-sheet", "--anotador", "A"]) == 0
+    assert main(["annotation-sheet", "--anotador", "B", "--doble"]) == 0
+    primero, doble = doble_ids()[0], doble_ids()
+    for fila in leer_hoja(ANOT / "hojas" / "A.csv")["id_item"]:
+        anotar("A", fila, con_error=fila == primero)
+    for fila in doble:
+        anotar("B", fila, con_error=fila == primero)
+    return doble
+
+
+def leer_finales():
+    return pd.read_csv(ANOT / "anotaciones_finales.csv", dtype=str, keep_default_na=False)
+
+
+def reporte():
+    return json.loads((ANOT / "reporte_acuerdo.json").read_text(encoding="utf-8"))
+
+
+def test_merge_acuerdo_y_unico(hojas):
+    assert main(["merge-annotations"]) == 0
+    f = leer_finales()
+    assert len(f) == 10 and (f["fuente_etiqueta"] == "acuerdo").sum() == 2 and (f["fuente_etiqueta"] == "unico").sum() == 8
+    doble = f[f["doble"] == "1"]
+    assert len(doble) == 2 and (doble["n_anotadores"] == "2").all() and (f[f["doble"] == "0"]["n_anotadores"] == "1").all()
+    assert sorted(doble["etiqueta_final"]) == ["con_error", "sin_error"] and (f["etiqueta_final"] != "").all()
+    r = reporte()
+    assert r["kappa_etiqueta"] == 1.0 and r["acuerdo_observado"] == 1.0 and r["n_doble"] == 2
+    assert r["matriz_2x2"] == [[1, 0], [0, 1]] and r["kappa_por_tipo"]["CIFRAS"] == 1.0
+    assert r["kappa_por_tipo"]["UNIDADES"] == "indefinido" and r["n_pendientes"] == 0 and r["n_sin_etiqueta_final"] == 0
+    assert list(f.columns) == [
+        "id_descripcion", *COLUMNAS_ERR, "otro_error", "etiqueta_final", "n_anotadores", "doble", "fuente_etiqueta",
+        "fragmento_error_final", "notas_resolucion"]
+
+
+def test_merge_desacuerdo_sin_resolucion(hojas):
+    anotar("B", hojas[0], con_error=False)  # A dice con_error
+    assert main(["merge-annotations"]) == 0
+    des = pd.read_csv(ANOT / "desacuerdos.csv", dtype=str, keep_default_na=False)
+    assert len(des) == 1 and des.loc[0, "id_item"] == hojas[0] and des.loc[0, "etiqueta_a"] == "con_error" and des.loc[0, "etiqueta_b"] == "sin_error"
+    assert des.loc[0, "anotador_a"] == "A" and des.loc[0, "res_etiqueta"] == ""
+    f = leer_finales()
+    fila = f[f["id_descripcion"] == des.loc[0, "id_descripcion"]].iloc[0]
+    assert fila["etiqueta_final"] == "" and fila["fuente_etiqueta"] == "" and fila["doble"] == "1"
+    assert reporte()["n_sin_etiqueta_final"] == 1
+
+
+def test_merge_conserva_resolucion(hojas):
+    anotar("B", hojas[0], con_error=False)
+    assert main(["merge-annotations"]) == 0
+    ruta = ANOT / "desacuerdos.csv"
+    des = pd.read_csv(ruta, dtype=str, keep_default_na=False)
+    des.loc[0, [c for c in des.columns if c.startswith("res_")]] = "0"
+    des.loc[0, ["res_etiqueta", "res_err_CIFRAS", "resolucion", "notas_resolucion"]] = ["con_error", "1", "consenso A y B", "se confirmó el máximo"]
+    des.to_csv(ruta, index=False, encoding="utf-8", lineterminator="\n")
+    for _ in range(2):  # repetir la fusión no borra lo que escribió una persona
+        assert main(["merge-annotations"]) == 0
+        nueva = pd.read_csv(ruta, dtype=str, keep_default_na=False)
+        assert nueva.loc[0, "resolucion"] == "consenso A y B" and nueva.loc[0, "res_etiqueta"] == "con_error"
+        f = leer_finales()
+        fila = f[f["id_descripcion"] == nueva.loc[0, "id_descripcion"]].iloc[0]
+        assert fila["fuente_etiqueta"] == "resolucion" and fila["etiqueta_final"] == "con_error" and fila["err_CIFRAS"] == "1"
+        assert fila["notas_resolucion"] == "se confirmó el máximo" and reporte()["n_sin_etiqueta_final"] == 0
+
+
+def test_merge_resolucion_incoherente_aborta(hojas, capsys):
+    anotar("B", hojas[0], con_error=False)
+    assert main(["merge-annotations"]) == 0
+    ruta = ANOT / "desacuerdos.csv"
+    des = pd.read_csv(ruta, dtype=str, keep_default_na=False)
+    des.loc[0, "res_etiqueta"] = "con_error"  # sin res_err_*: incompleta
+    des.to_csv(ruta, index=False, encoding="utf-8", lineterminator="\n")
+    antes = leer_finales().to_csv()
+    assert main(["merge-annotations"]) == 1 and "resolución" in capsys.readouterr().err
+    assert leer_finales().to_csv() == antes
+
+
+def test_merge_pendiente_sin_etiqueta(hojas):
+    ruta = ANOT / "hojas" / "A.csv"
+    hoja = leer_hoja(ruta)
+    sin_doble = next(i for i in hoja["id_item"] if i not in hojas)
+    hoja.loc[hoja["id_item"] == sin_doble, [*CERO, "etiqueta", "fragmento_error", "anotador", "fecha_anotacion"]] = ""
+    hoja.to_csv(ruta, index=False, encoding="utf-8", lineterminator="\n")
+    assert main(["merge-annotations"]) == 0
+    f = leer_finales()
+    pendiente = f[f["id_descripcion"] == pd.read_csv(ANOT / "clave_anotacion.csv", dtype=str).set_index("id_item").loc[sin_doble, "id_descripcion"]]
+    assert pendiente["etiqueta_final"].iloc[0] == "" and pendiente["n_anotadores"].iloc[0] == "0"
+    assert reporte()["n_pendientes"] == 1 and reporte()["n_sin_etiqueta_final"] == 1
+
+
+def test_merge_kappa_indefinido_json(hojas):
+    anotar("A", hojas[0], con_error=False)
+    anotar("B", hojas[0], con_error=False)
+    assert main(["merge-annotations"]) == 0
+    texto = (ANOT / "reporte_acuerdo.json").read_text(encoding="utf-8")
+    assert '"kappa_etiqueta": "indefinido"' in texto and reporte()["acuerdo_observado"] == 1.0
+
+
+def test_merge_id_desconocido_aborta(hojas, capsys):
+    ruta = ANOT / "hojas" / "A.csv"
+    ruta.write_text(ruta.read_text(encoding="utf-8").replace("item_0002", "item_9999", 1), encoding="utf-8")
+    assert main(["merge-annotations"]) == 1
+    err = capsys.readouterr().err
+    assert "item_9999" in err and "fila" in err
+    assert not (ANOT / "anotaciones_finales.csv").exists() and not (ANOT / "desacuerdos.csv").exists()
+
+
+def test_merge_validacion_aborta_con_fila_y_columna(hojas, capsys):
+    anotar("A", hojas[0], con_error=True)
+    ruta = ANOT / "hojas" / "A.csv"
+    hoja = leer_hoja(ruta)
+    hoja.loc[hoja["id_item"] == hojas[0], "err_UNIDADES"] = "2"
+    hoja.to_csv(ruta, index=False, encoding="utf-8", lineterminator="\n")
+    assert main(["merge-annotations"]) == 1
+    err = capsys.readouterr().err
+    assert "err_UNIDADES" in err and "fila" in err and hojas[0] in err and not (ANOT / "anotaciones_finales.csv").exists()
+
+
+def test_merge_columna_fija_modificada(hojas, capsys):
+    ruta = ANOT / "hojas" / "A.csv"
+    hoja = leer_hoja(ruta)
+    hoja.loc[0, "descripcion"] = "Texto editado a mano"
+    hoja.to_csv(ruta, index=False, encoding="utf-8", lineterminator="\n")
+    assert main(["merge-annotations"]) == 1
+    assert "descripcion" in capsys.readouterr().err and not (ANOT / "anotaciones_finales.csv").exists()
+
+
+def test_merge_piloto(corpus_tmp):
+    assert main(["annotation-sheet", "--anotador", "P", "--piloto"]) == 0
+    items = list(leer_hoja(ANOT / "hojas" / "P.csv")["id_item"])
+    clave = pd.read_csv(ANOT / "clave_anotacion.csv", dtype=str).set_index("id_item")
+    modelos = [clave.loc[i, "modelo_alias"] for i in items]
+    assert set(modelos) == {"m1", "m2"}
+    elegidos = [next(i for i in items if clave.loc[i, "modelo_alias"] == m) for m in ("m1", "m2")]  # el tercero queda pendiente
+    for i in elegidos:
+        anotar("P", i, con_error=clave.loc[i, "modelo_alias"] == "m1")
+    assert main(["merge-annotations", "--piloto"]) == 0
+    r = json.loads((ANOT / "resumen_piloto.json").read_text(encoding="utf-8"))
+    assert r["n_items"] == 2 and r["n_pendientes"] == 1 and r["tasa_con_error"] == pytest.approx(0.5)
+    assert r["por_modelo"] == {"m1": {"n": 1, "tasa_con_error": 1.0}, "m2": {"n": 1, "tasa_con_error": 0.0}}
+    assert not (ANOT / "anotaciones_finales.csv").exists()
+
+
+def test_faltantes_etiqueta():
+    finales = pd.DataFrame({"id_descripcion": ["a", "b", "c"], "etiqueta_final": ["con_error", "", "sin_error"]})
+    assert faltantes_etiqueta(["a", "b", "c", "d"], finales) == ["b", "d"]

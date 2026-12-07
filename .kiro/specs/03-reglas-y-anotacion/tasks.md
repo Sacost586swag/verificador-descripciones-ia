@@ -34,7 +34,7 @@ Depende de los specs 01 y 02. Las tareas de calibración dependen de la partici�
   - Cubre: VER-012, VER-013, VER-014 · Toca: `src/ia5/anotacion.py`, `src/ia5/cli.py`, `tests/test_anotacion.py` · Verifica: `python -m pytest tests/test_anotacion.py -q -k hoja`
 - [ ] **T03-16** [HUMANO] Anotar las 60 descripciones del piloto con la guía. Quien arma la hoja no anota. Anotar sin ver el modelo ni las reglas.
   - Cubre: VER-012, VER-016 · Toca: `data/annotations/hojas/<anotador>.csv` · Verifica: `python -m ia5 merge-annotations --piloto`
-- [ ] **T03-17** `merge-annotations`: validación, kappa de Cohen, desacuerdos, etiquetas finales, resumen del piloto. Sin inferencia de etiquetas.
+- [x] **T03-17** `merge-annotations`: validación, kappa de Cohen, desacuerdos, etiquetas finales, resumen del piloto. Sin inferencia de etiquetas.
   - Cubre: VER-015, VER-016, VER-017, VER-018 · Toca: `src/ia5/anotacion.py`, `tests/test_anotacion.py` · Verifica: `python -m pytest tests/test_anotacion.py -q -k "merge or kappa or validacion"`
 - [ ] **T03-18** [HUMANO] Revisar el catálogo y la guía con los resultados del piloto: errores que no encajan, frontera RANGO_FECHAS y CIFRAS, tolerancia de redondeo, regla de `otro_error`. Congelar la versión de la guía antes de la anotación completa.
   - Cubre: VER-001, VER-008, TEMA-1 · Toca: `docs/guia_anotacion.md`, `configs/reglas.yaml` · Verifica: versión de la guía registrada en su tabla de cambios

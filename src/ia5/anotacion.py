@@ -14,7 +14,7 @@ from pathlib import Path
 import pandas as pd
 
 from ia5.azar import SEMILLA, rng
-from ia5.catalogo import COLUMNAS_ERR
+from ia5.catalogo import COLUMNAS_ERR, TIPOS_ERROR
 from ia5.config import ErrorConfig
 from ia5.normalizacion import _escribir
 from ia5.perfilado import cargar_perfil, columna_perfil, ruta_perfil
@@ -227,3 +227,178 @@ def guardar_fila_atomica(ruta_hoja: Path, fila: dict) -> None:
         if c in fila:
             hoja.at[previo[0], c] = str(fila[c])
     _escribir_csv(hoja, Path(ruta_hoja))
+
+
+COLUMNAS_FINALES = ("id_descripcion", *COLUMNAS_ERR, "otro_error", "etiqueta_final", "n_anotadores", "doble", "fuente_etiqueta",
+                    "fragmento_error_final", "notas_resolucion")
+CAMPOS_ACUERDO = ("etiqueta", *COLUMNAS_ERR, "otro_error")
+COLUMNAS_RES = tuple(f"res_{c}" for c in (*COLUMNAS_ERR, "otro_error"))
+COLUMNAS_HUMANAS = ("res_etiqueta", *COLUMNAS_RES, "resolucion", "notas_resolucion")
+COLUMNAS_DESACUERDO = ("id_item", "id_descripcion", "anotador_a", "anotador_b",
+                       *(f"{c}_{lado}" for c in CAMPOS_ACUERDO for lado in "ab"), *COLUMNAS_HUMANAS)
+_NORMAL = lambda t: str(t).replace("\r\n", "\n").strip()  # noqa: E731
+
+
+def _anotaciones(hojas: list[pd.DataFrame], clave: pd.DataFrame, descripciones: list[dict] | None = None) -> tuple[dict, int]:
+    """Filas anotadas por `id_item` y número de filas pendientes. Una fila pendiente (etiqueta y binarios vacíos) no se valida."""
+    por_item_clave = dict(zip(clave["id_item"], clave["id_descripcion"]))
+    por_id = {r["id_descripcion"]: r for r in descripciones} if descripciones is not None else None
+    anotadas: dict[str, list[dict]] = {}
+    pendientes = 0
+    for h in hojas:
+        nombre, vistos = h.attrs.get("ruta", "hoja"), set()
+        for i, fila in h.iterrows():
+            donde = f"{nombre}: fila {i + 2}"
+            id_item = fila["id_item"]
+            if id_item not in por_item_clave:
+                raise ValueError(f"{donde}: id_item desconocido: {id_item!r}")
+            if id_item in vistos:
+                raise ValueError(f"{donde}: id_item repetido: {id_item!r}")
+            vistos.add(id_item)
+            if por_id is not None:
+                desc = por_id[por_item_clave[id_item]]
+                for c in ("familia_id", "columna", "descripcion"):
+                    if _NORMAL(fila[c]) != _NORMAL(desc[c]):
+                        raise ValueError(f"{donde}: {id_item}: la columna fija {c} fue modificada")
+            anotadas.setdefault(id_item, [])
+            if all(fila[c] == "" for c in ("etiqueta", *COLUMNAS_BINARIAS)):
+                pendientes += 1
+                continue
+            errores = validar_fila(fila.to_dict())
+            if errores:
+                raise ValueError(f"{donde}: {id_item}: " + "; ".join(errores))
+            if any(a["anotador"] == fila["anotador"] for a in anotadas[id_item]):
+                raise ValueError(f"{donde}: {id_item}: el anotador {fila['anotador']!r} aparece dos veces")
+            anotadas[id_item].append(fila.to_dict())
+    return anotadas, pendientes
+
+
+def _resolucion(previo: dict) -> dict | None:
+    """Resolución humana de un desacuerdo; None si no se ha escrito. Aborta si está incompleta o es incoherente."""
+    if previo.get("res_etiqueta", "") == "":
+        return None
+    fila = {"etiqueta": previo["res_etiqueta"], "anotador": "resolucion", "fecha_anotacion": "2000-01-01",
+            **{c: previo.get(f"res_{c}", "") for c in (*COLUMNAS_ERR, "otro_error")}, "no_verificable": "0", "duda": "0"}
+    errores = validar_fila(fila)
+    if errores:
+        raise ValueError(f"desacuerdos.csv: {previo['id_item']}: resolución incompleta o incoherente: " + "; ".join(errores))
+    return fila
+
+
+def _binario(valor) -> int:
+    return int(str(valor).strip() == "1")
+
+
+def fusionar(hojas: list[pd.DataFrame], clave: pd.DataFrame, descripciones: list[dict],
+             desacuerdos_previos: pd.DataFrame | None) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """(finales, desacuerdos, reporte). Nunca infiere etiquetas: un ítem sin anotación humana queda sin etiqueta."""
+    anotadas, pendientes = _anotaciones(hojas, clave, descripciones)
+    id_de = dict(zip(clave["id_item"], clave["id_descripcion"]))
+    previos = ({f["id_item"]: f for f in desacuerdos_previos.to_dict("records")} if desacuerdos_previos is not None else {})
+    finales, desacuerdos, dobles = [], [], []
+    for id_item in sorted(anotadas, key=lambda i: id_de[i]):
+        anots = sorted(anotadas[id_item], key=lambda a: a["anotador"])
+        final = {c: "" for c in COLUMNAS_FINALES} | {"id_descripcion": id_de[id_item], "n_anotadores": len(anots), "doble": int(len(anots) == 2)}
+        if len(anots) > 2:
+            raise ValueError(f"{id_item}: más de dos anotadores ({', '.join(a['anotador'] for a in anots)})")
+        fragmentos = " || ".join(dict.fromkeys(f for a in anots for f in [a["fragmento_error"].strip()] if f))
+        origen = None
+        if len(anots) == 1:
+            origen, final["fuente_etiqueta"] = anots[0], "unico"
+        elif len(anots) == 2:
+            a, b = anots
+            dobles.append((a, b))
+            if all(a[c] == b[c] for c in CAMPOS_ACUERDO):
+                origen, final["fuente_etiqueta"] = a, "acuerdo"
+            else:
+                previo = previos.get(id_item, {})
+                desacuerdos.append({"id_item": id_item, "id_descripcion": id_de[id_item], "anotador_a": a["anotador"], "anotador_b": b["anotador"],
+                                    **{f"{c}_{lado}": x[c] for c in CAMPOS_ACUERDO for lado, x in (("a", a), ("b", b))},
+                                    **{c: previo.get(c, "") for c in COLUMNAS_HUMANAS}})
+                origen = _resolucion(previo)
+                if origen:
+                    final["fuente_etiqueta"], final["notas_resolucion"] = "resolucion", previo.get("notas_resolucion", "")
+        if origen:
+            final.update({c: origen[c] for c in (*COLUMNAS_ERR, "otro_error")}, etiqueta_final=origen["etiqueta"], fragmento_error_final=fragmentos)
+        finales.append(final)
+    finales_df = pd.DataFrame(finales, columns=list(COLUMNAS_FINALES))
+    desacuerdos_df = pd.DataFrame(desacuerdos, columns=list(COLUMNAS_DESACUERDO))
+    etiqueta = lambda x: int(x["etiqueta"] == "con_error")  # noqa: E731
+    reporte = {
+        "n_doble": len(dobles),
+        "acuerdo_observado": sum(etiqueta(a) == etiqueta(b) for a, b in dobles) / len(dobles) if dobles else None,
+        "kappa_etiqueta": kappa_cohen([etiqueta(a) for a, _ in dobles], [etiqueta(b) for _, b in dobles]),
+        "kappa_por_tipo": {t: kappa_cohen([_binario(a[f"err_{t}"]) for a, _ in dobles], [_binario(b[f"err_{t}"]) for _, b in dobles])
+                           for t in TIPOS_ERROR},
+        "matriz_2x2": [[sum(etiqueta(a) == i and etiqueta(b) == j for a, b in dobles) for j in (0, 1)] for i in (0, 1)],
+        "n_pendientes": pendientes, "n_sin_etiqueta_final": int((finales_df["etiqueta_final"] == "").sum()),
+        "fecha_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+    return finales_df, desacuerdos_df, reporte
+
+
+def resumen_piloto(hojas: list[pd.DataFrame], clave: pd.DataFrame) -> dict:
+    """Tasa de `con_error` del piloto con las etiquetas humanas. Un ítem sin etiqueta única (pendiente o en desacuerdo) cuenta como pendiente."""
+    anotadas, _ = _anotaciones(hojas, clave)
+    n = {"total": 0, "con": 0}
+    por_modelo: dict[str, dict] = {}
+    pendientes = 0
+    for f in clave[clave["piloto"].astype(int) == 1].itertuples():
+        etiquetas = {a["etiqueta"] for a in anotadas.get(f.id_item, [])}
+        if len(etiquetas) != 1:
+            pendientes += 1
+            continue
+        con = int(etiquetas == {"con_error"})
+        n["total"], n["con"] = n["total"] + 1, n["con"] + con
+        m = por_modelo.setdefault(f.modelo_alias, {"n": 0, "con": 0})
+        m["n"], m["con"] = m["n"] + 1, m["con"] + con
+    return {"n_items": n["total"], "n_pendientes": pendientes, "tasa_con_error": n["con"] / n["total"] if n["total"] else None,
+            "por_modelo": {a: {"n": m["n"], "tasa_con_error": m["con"] / m["n"]} for a, m in sorted(por_modelo.items())}}
+
+
+def faltantes_etiqueta(ids_analisis: list[str], finales: pd.DataFrame) -> list[str]:
+    """`id_descripcion` de análisis sin `etiqueta_final` (VER-018: `train` y `evaluate` abortan salvo `--parcial`)."""
+    con_etiqueta = set(finales.loc[finales["etiqueta_final"] != "", "id_descripcion"])
+    return [i for i in ids_analisis if i not in con_etiqueta]
+
+
+def _json_indefinido(obj):
+    """None (kappa o acuerdo indefinido) se escribe como "indefinido", nunca como 0 ni 1."""
+    if isinstance(obj, dict):
+        return {k: _json_indefinido(v) for k, v in obj.items()}
+    return "indefinido" if obj is None else obj
+
+
+def ejecutar_merge(piloto: bool = False) -> int:
+    ruta_clave = RUTA_ANOTACIONES / "clave_anotacion.csv"
+    rutas = sorted((RUTA_ANOTACIONES / "hojas").glob("*.csv"))
+    if not ruta_clave.exists() or not rutas:
+        print("merge-annotations: faltan data/annotations/clave_anotacion.csv u hojas en data/annotations/hojas/", file=sys.stderr)
+        return 1
+    try:
+        clave = pd.read_csv(ruta_clave, dtype=str, keep_default_na=False)
+        hojas = []
+        for r in rutas:
+            h = leer_hoja(r)
+            h.attrs["ruta"] = r.as_posix()
+            hojas.append(h)
+        if piloto:
+            resumen = resumen_piloto(hojas, clave)
+            _escribir(RUTA_ANOTACIONES / "resumen_piloto.json", lambda p: p.write_text(
+                json.dumps(_json_indefinido(resumen), ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"))
+            print(f"piloto: {resumen['n_items']} anotados, {resumen['n_pendientes']} pendientes, tasa con_error {resumen['tasa_con_error']}")
+            return 0
+        ruta_des = RUTA_ANOTACIONES / "desacuerdos.csv"
+        previos = pd.read_csv(ruta_des, dtype=str, keep_default_na=False, encoding="utf-8-sig") if ruta_des.exists() else None
+        finales, desacuerdos, reporte = fusionar(hojas, clave, [r for r in ultimo_por_id(leer_descripciones()).values()], previos)
+    except (ValueError, KeyError, ErrorRegistro) as e:
+        print(f"merge-annotations: {e}", file=sys.stderr)
+        return 1
+    _escribir_csv(finales, RUTA_ANOTACIONES / "anotaciones_finales.csv")
+    _escribir_csv(desacuerdos, RUTA_ANOTACIONES / "desacuerdos.csv")
+    _escribir(RUTA_ANOTACIONES / "reporte_acuerdo.json", lambda p: p.write_text(
+        json.dumps(_json_indefinido(reporte), ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"))
+    print(f"merge-annotations: {len(finales)} ítems, {len(desacuerdos)} desacuerdos, {reporte['n_pendientes']} filas pendientes, "
+          f"{reporte['n_sin_etiqueta_final']} sin etiqueta final; kappa {_json_indefinido(reporte)['kappa_etiqueta']}, "
+          f"acuerdo observado {_json_indefinido(reporte)['acuerdo_observado']}")
+    return 0

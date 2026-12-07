@@ -30,6 +30,7 @@ OPCIONES = {
     "normalize": (("--familia", False), ("--diagnostico", True), ("--aceptar-cambio", True)),
     "download": (("--familia", False), ("--aceptar-cambio", True)),
     "rules": (("--calibrar", True),),
+    "merge-annotations": (("--piloto", True),),
     "annotation-sheet": (("--anotador", False), ("--piloto", True), ("--doble", True)),
     "generate": (("--piloto", True), ("--condicion", False), ("--columnas", False), ("--si", True),
                  ("--comprobar-clientes", True), ("--verificar", True), ("--congelar", False), ("--forzar", True)),
@@ -212,6 +213,9 @@ def main(argv: list[str] | None = None) -> int:
         return _normalizar(args.familia, args.aceptar_cambio)
     if args.subcomando == "generate":
         return _generar(args)
+    if args.subcomando == "merge-annotations":
+        from ia5.anotacion import ejecutar_merge
+        return ejecutar_merge(args.piloto)
     if args.subcomando == "annotation-sheet":
         from ia5.anotacion import ejecutar_annotation_sheet
         return ejecutar_annotation_sheet(args.anotador, args.piloto, args.doble)
