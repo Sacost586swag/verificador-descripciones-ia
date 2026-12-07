@@ -7,7 +7,7 @@ import { SALUD, simularApi } from "./ayudas";
 describe("App", () => {
   beforeEach(() => {
     window.location.hash = "";
-    simularApi((_m, url) => (url === "/api/salud" ? { cuerpo: SALUD } : { cuerpo: [] }));
+    simularApi((_m, url) => (url === "/api/salud" ? { cuerpo: SALUD } : url === "/api/metricas" ? { estado: 404, cuerpo: { detalle: "Sin métricas." } } : { cuerpo: [] }));
   });
   afterEach(() => vi.unstubAllGlobals());
 
