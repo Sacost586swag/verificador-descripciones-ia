@@ -77,7 +77,7 @@ Nota para quien llene esta entrada: los ejemplos de `docs/guia_anotacion.md` los
 | Campo | Contenido |
 |---|---|
 | Fecha | 2026-12-06 (fecha de registro de la entrada) |
-| Herramienta | Claude Code. Subagente Claude Sonnet 5.5 (constructor del plan 02) |
+| Herramienta | Claude Code. Orquestación: Claude Opus 5.5. Construcción del plan 02 y ola de arreglos: subagente Claude Sonnet 5.5. Los commits llevan `Co-Authored-By: Claude Opus 5.5` por instrucción del orquestador; la persona que llena la entrada confirma el modelo real |
 | Sesión o enlace | (llenar) |
 | Rol | Asistente de desarrollo del spec 02 (generación con AutoDDG) |
 | Prompt | El encargo pidió ejecutar las tareas no humanas del plan `docs/superpowers/plans/2026-12-04-02-generacion-autoddg.md` con TDD, sin red, sin claves y sin llamadas reales a modelos. Tarea 1: leer el código instalado de AutoDDG (commit `f286ac6`) y documentar su interfaz con citas `archivo:línea`. Resumen fiel; el texto íntegro no está pegado aquí |

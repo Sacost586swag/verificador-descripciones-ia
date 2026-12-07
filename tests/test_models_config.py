@@ -48,3 +48,12 @@ def test_sin_secretos():
     assert "sk-" not in texto and not re.search(r"://[^\s@/]+@", texto)
     cfg["modelos"][1]["api_key_env"] = "sk-abc123"
     assert any("modelos[1].api_key_env" in e for e in validar_models(cfg))
+
+
+def test_max_llamadas_y_aviso_de_id():
+    cfg = _cfg()
+    assert cfg["max_llamadas"] == 0 and cfg["modelos"][0]["model_id_por_verificar"] is True
+    cfg["max_llamadas"] = -1
+    cfg["modelos"][0]["model_id_por_verificar"] = "si"
+    errores = validar_models(cfg)
+    assert any("max_llamadas" in e for e in errores) and any("modelos[0].model_id_por_verificar" in e for e in errores)

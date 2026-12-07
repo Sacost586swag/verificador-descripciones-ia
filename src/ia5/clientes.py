@@ -37,7 +37,8 @@ def comprobar_clientes(cfg_models: dict, entorno: Mapping[str, str] = os.environ
         falta = _faltan_variables(m, entorno)
         if m["model_id"] is None:
             falta.append("model_id (POR DECIDIR, T02-08)")
-        estado.append({"alias": m["alias"], "disponible": not falta, "falta": falta})
+        avisos = ["model_id POR VERIFICAR (T02-08)"] if m.get("model_id_por_verificar") else []
+        estado.append({"alias": m["alias"], "disponible": not falta, "falta": falta, "avisos": avisos})
     return estado
 
 

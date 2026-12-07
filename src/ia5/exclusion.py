@@ -17,7 +17,9 @@ PATRONES_NOMBRE_DEFECTO = [
 
 _CORREO = r"[^@\s]+@[^@\s]+\.[^@\s]+"
 _VALOR_IDENTIFICADOR = re.compile(rf"\d{{10}}|\d{{13}}|{_CORREO}")
-_TEXTO_DATO_PERSONAL = re.compile(rf"(?<!\d)(\d{{10}}|\d{{13}})(?!\d)|{_CORREO}")
+# en un texto, 10 o 13 dígitos solo cuentan si no son parte de una cifra más larga
+_PATRONES_TEXTO = (("ruc", re.compile(r"(?<!\d)\d{13}(?!\d)")), ("cedula", re.compile(r"(?<!\d)\d{10}(?!\d)")),
+                   ("correo", re.compile(_CORREO)))
 
 
 class ErrorIdentificador(Exception):
@@ -51,5 +53,10 @@ def comprobar_contenido(df: pd.DataFrame, umbral: float) -> None:
             raise ErrorIdentificador(col)
 
 
+def motivo_dato_personal(texto: str) -> str | None:
+    """'ruc', 'cedula' o 'correo' si el texto contiene ese formato (nunca el valor); None si está limpio."""
+    return next((nombre for nombre, rx in _PATRONES_TEXTO if rx.search(texto)), None)
+
+
 def texto_tiene_dato_personal(texto: str) -> bool:
-    return _TEXTO_DATO_PERSONAL.search(texto) is not None
+    return motivo_dato_personal(texto) is not None

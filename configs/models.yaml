@@ -5,6 +5,7 @@ semilla_muestra: 42
 description_words: 100             # POR DECIDIR en el piloto (T02-17)
 temperatura: 0.7                   # POR DECIDIR en el piloto (T02-17); la misma para OpenRouter y Ollama
 reintentos: 3
+max_llamadas: 0                    # POR DECIDIR (grupo): tope de descripciones pendientes para correr sin --columnas. 0 = nunca en masa; la regla que elige ~150 columnas del corpus (2179) falta
 espera_base_s: 2.0
 tiempo_limite_s: 120
 umbral_idioma: 0.15                # POR DECIDIR: proporción mínima de palabras vacías del español
@@ -12,6 +13,7 @@ umbral_idioma: 0.15                # POR DECIDIR: proporción mínima de palabra
 modelos:
   - alias: claude
     cliente: claude_code
+    model_id_por_verificar: true   # generate --comprobar-clientes lo avisa hasta que una persona lo confirme (T02-08)
     model_id: claude-sonnet-5-5    # POR VERIFICAR (T02-08): ejemplo de ClaudeCodeClient en AutoDDG (llm/cli.py:123); "" usa el modelo por defecto del CLI
     base_url_env: null
     api_key_env: null

@@ -32,12 +32,12 @@ def motivo_fuera(f: dict) -> str:
     return f"excluida ({f.get('motivo_exclusion') or 'sin motivo'})" if f["excluida"] else f"licencia {f['licencia'].strip() or 'vacía'}"
 
 
-def _descriptibles(perfil: dict) -> list[dict]:
+def descriptibles(perfil: dict) -> list[dict]:
     return [c for c in perfil["columnas"] if c["tipo_logico"] in TIPOS_LOGICOS and c["n_unicos"] > 0]
 
 
 def resumen_corpus(cfg: dict, perfiles: dict[str, dict]) -> dict:
-    por_familia = {fid: len(_descriptibles(p)) for fid, p in sorted(perfiles.items())}
+    por_familia = {fid: len(descriptibles(p)) for fid, p in sorted(perfiles.items())}
     n_columnas = sum(por_familia.values())
     advertencias = []
     if len(perfiles) < META_FAMILIAS:

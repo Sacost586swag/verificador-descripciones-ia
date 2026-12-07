@@ -6,9 +6,10 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
+from ia5.config import CONDICIONES
+
 RUTA_DESCRIPCIONES = Path("data/descriptions/descriptions.jsonl")
 ESTADOS = ("ok", "fallo", "fallo_idioma", "omitido_datos_personales")
-CONDICIONES = ("con_perfil", "sin_perfil")
 ORIGENES = ("real", "fixture")
 
 _TEXTO = lambda v: isinstance(v, str)  # noqa: E731

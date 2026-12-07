@@ -170,7 +170,8 @@ def _generar(args) -> int:
         cfg = cargar_models()
         if args.comprobar_clientes:
             for e in comprobar_clientes(cfg):
-                print(f"{e['alias']}: " + ("disponible" if e["disponible"] else "no disponible, falta " + ", ".join(e["falta"])))
+                print(f"{e['alias']}: " + ("disponible" if e["disponible"] else "no disponible, falta " + ", ".join(e["falta"]))
+                      + "".join(f"; aviso: {a}" for a in e["avisos"]))
             return 0
         if args.verificar:
             resultado = verificar_registro(piloto=cargar_piloto() if RUTA_PILOTO.exists() else None,

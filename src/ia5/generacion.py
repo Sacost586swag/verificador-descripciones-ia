@@ -15,8 +15,8 @@ from ia5.clientes import (
     version_modelo,
 )
 from ia5.config import CONDICIONES, cargar_models, cargar_sources, familias_admitidas
-from ia5.corpus import _descriptibles
-from ia5.exclusion import _CORREO, texto_tiene_dato_personal
+from ia5.corpus import descriptibles
+from ia5.exclusion import motivo_dato_personal
 from ia5.muestreo import ruta_muestra
 from ia5.normalizacion import clave_canonica, leer_csv, ruta_procesado
 from ia5.perfilado import cargar_perfil, ruta_perfil
@@ -25,6 +25,9 @@ from ia5.prompts_es import aplicar_prompts
 from ia5.registro import (
     RUTA_DESCRIPCIONES, anadir_descripcion, id_descripcion, leer_descripciones, reescribir_descripciones, ultimo_por_id,
 )
+
+
+COMMIT_AUTODDG_FIJADO = "f286ac697bdb0a199eac1ce0778401f30341b4bb"
 
 
 def commit_autoddg() -> str | None:
@@ -93,7 +96,6 @@ def construir_entradas(familia_id: str, archivo_id: str, autoddg) -> dict:
             "columnas_excluidas": [e["nombre_original"] for e in perfil_verdad["excluidas"]]}
 
 
-_PATRONES_PERSONALES = (("ruc", r"(?<!\d)\d{13}(?!\d)"), ("cedula", r"(?<!\d)\d{10}(?!\d)"), ("correo", _CORREO))
 
 
 def revisar_datos_personales(texto: str, columnas_excluidas: list[str]) -> str | None:
@@ -102,9 +104,8 @@ def revisar_datos_personales(texto: str, columnas_excluidas: list[str]) -> str |
         for candidato in {nombre, clave_canonica(nombre)}:
             if candidato and re.search(rf"(?<![A-Za-z0-9_]){re.escape(candidato)}(?![A-Za-z0-9_])", texto):
                 return f"columna_excluida:{nombre}"
-    if texto_tiene_dato_personal(texto):
-        return next((f"patron:{n}" for n, rx in _PATRONES_PERSONALES if re.search(rx, texto)), "patron:desconocido")
-    return None
+    patron = motivo_dato_personal(texto)
+    return f"patron:{patron}" if patron else None
 
 
 def prompt_final(autoddg, entradas: dict, use_profile: bool) -> str:
@@ -213,7 +214,7 @@ def columnas_corpus() -> list[dict]:
             continue
         perfil = cargar_perfil(f["familia_id"])
         cols += [{"familia_id": perfil["familia_id"], "archivo_id": perfil["archivo_id"], "columna": c["clave"],
-                  "nombre_original": c["nombre_original"], "tipo_logico": c["tipo_logico"]} for c in _descriptibles(perfil)]
+                  "nombre_original": c["nombre_original"], "tipo_logico": c["tipo_logico"]} for c in descriptibles(perfil)]
     return cols
 
 
@@ -235,22 +236,30 @@ def generar(cfg_models: dict, prompts: dict, condicion: str, *, piloto: bool = F
     if condicion not in CONDICIONES:
         raise GeneracionAbortada(f"condicion debe ser una de {CONDICIONES}, no {condicion!r}")
     comprobar_congelado(cfg_models, condicion)
+    if confirmar and commit_autoddg() != COMMIT_AUTODDG_FIJADO:  # antes de cualquier llamada pagada
+        raise GeneracionAbortada(f"el commit de AutoDDG instalado ({commit_autoddg()}) no es el fijado ({COMMIT_AUTODDG_FIJADO})")
     estado = comprobar_clientes(cfg_models, entorno)
     omitidos = [e["alias"] for e in estado if not e["disponible"]]
     for e in estado:
         if not e["disponible"]:
             print(f"modelo omitido: {e['alias']}: falta {', '.join(e['falta'])}", file=sys.stderr)
-    cols = columnas if columnas is not None else columnas_piloto() if piloto else columnas_corpus()
+    cols = columnas if columnas is not None else columnas_piloto(guardar=confirmar) if piloto else columnas_corpus()
     if columnas_limite:
         cols = cols[:columnas_limite]
     pend = pendientes(combinaciones(cfg_models, condicion, cols, [e["alias"] for e in estado if e["disponible"]]))
     llamadas_max = len(pend) * (cfg_models["reintentos"] + 1)
+    acotado = columnas is not None or bool(columnas_limite) or piloto
     res = {"pendientes": len(pend), "llamadas_max": llamadas_max, "ok": 0, "fallo": 0, "fallo_idioma": 0,
            "omitido_datos_personales": 0, "modelos_omitidos": omitidos}
     print(f"pendientes: {len(pend)}\nllamadas_max: {llamadas_max}")
     if not confirmar:
         print("Sin llamadas. Añada --si para llamar a los modelos.")
         return res
+    # POR DECIDIR (grupo): la regla que elige ~150 columnas del corpus; hasta entonces no se corre en masa por descuido
+    tope = cfg_models["max_llamadas"]
+    if not acotado and len(pend) > tope:
+        raise GeneracionAbortada(f"se planificaron {len(pend)} descripciones (hasta {llamadas_max} llamadas) y max_llamadas es {tope} en "
+                                 "configs/models.yaml; use --columnas N, o fije max_llamadas cuando el grupo decida la selección de columnas")
 
     def nueva_instancia(modelo: dict):
         if fabrica_autoddg is not None:

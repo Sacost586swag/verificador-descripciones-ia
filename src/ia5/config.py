@@ -258,6 +258,7 @@ _MODELS = (
     ("description_words", lambda v: _entero(v, 1), "un entero >= 1"),
     ("temperatura", lambda v: _numero(v, 2), "un número entre 0 y 2"),
     ("reintentos", _entero, "un entero >= 0"),
+    ("max_llamadas", _entero, "un entero >= 0"),
     ("espera_base_s", lambda v: _numero(v, 3600), "un número >= 0"),
     ("tiempo_limite_s", lambda v: _numero(v, 3600) and v > 0, "un número > 0"),
     ("umbral_idioma", lambda v: _numero(v, 1), "un número entre 0 y 1"),
@@ -270,6 +271,7 @@ _MODELO = (
     ("api_key_env", _nulo_o(lambda v: isinstance(v, str) and _NOMBRE_ENV.fullmatch(v)), "un nombre de variable de entorno o null"),
     ("version", _nulo_o(_texto), "un texto o null"),
     ("temperatura_aplica", _es(bool), "true o false"),
+    ("model_id_por_verificar", lambda v: isinstance(v, bool), "true o false"),
 )
 
 
@@ -291,7 +293,8 @@ def validar_models(cfg: dict) -> list[str]:
             continue
         for campo, ok, esperado in _MODELO:
             if campo not in m:
-                errores.append(f"{p}.{campo}: es obligatorio")
+                if campo != "model_id_por_verificar":  # opcional
+                    errores.append(f"{p}.{campo}: es obligatorio")
             elif not ok(m[campo]):
                 errores.append(f"{p}.{campo}: debe ser {esperado}, no {m[campo]!r}")
         if m.get("alias") in vistos:
