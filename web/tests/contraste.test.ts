@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 
-const diseno = readFileSync("DESIGN.md", "utf8");
-const css = readFileSync("src/index.css", "utf8");
+const diseno = readFileSync("DESIGN.md", "utf8").replace(/\r\n/g, "\n");
+const css = readFileSync("src/index.css", "utf8").replace(/\r\n/g, "\n");
 
 function colores(): Record<string, string> {
   const bloque = /^colors:\n((?:  [a-z0-9-]+: "#[0-9A-Fa-f]{6}"\n)+)/m.exec(diseno);
