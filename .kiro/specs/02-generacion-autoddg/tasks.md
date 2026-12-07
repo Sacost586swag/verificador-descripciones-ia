@@ -36,7 +36,7 @@ Depende del spec 01 (perfiles, muestras y tablas normalizadas).
   - Cubre: GEN-012, VER-016 · Toca: `data/annotations/` · Verifica: `python -m ia5 merge-annotations --piloto`
 - [ ] **T02-17** [HUMANO] Si la tasa de error del piloto es menor que 20 %: escribir el criterio de decisión en `docs/decision_piloto.md` antes de ver la tasa sin perfil, generar el piloto `sin_perfil`, decidir una sola vez, y congelar. Registrar `description_words`, `temperatura` y si el piloto cuenta en las 450.
   - Cubre: GEN-012 · Toca: `docs/decision_piloto.md`, `configs/models.yaml` · Verifica: `python -m ia5 generate --piloto --condicion sin_perfil` y `python -m ia5 merge-annotations --piloto`
-- [ ] **T02-18** Guarda de congelado: `generate` rechaza una condición distinta de la congelada y `models.yaml` con `congelado: true` no se modifica sin `--forzar`.
+- [x] **T02-18** Guarda de congelado: `generate` rechaza una condición distinta de la congelada y `models.yaml` con `congelado: true` no se modifica sin `--forzar`.
   - Cubre: GEN-012 · Toca: `src/ia5/generacion.py`, `tests/test_congelado.py` · Verifica: `python -m pytest tests/test_congelado.py -q`
 - [ ] **T02-19** [HUMANO] Ejecutar la generación completa y vigilar fallos y límites de uso.
   - Cubre: GEN-009, GEN-015 · Toca: `data/descriptions/descriptions.jsonl` · Verifica: `python -m ia5 generate`

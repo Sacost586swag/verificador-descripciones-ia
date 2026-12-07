@@ -12,7 +12,7 @@ from ia5.exclusion import ErrorIdentificador
 from ia5.normalizacion import (
     ErrorAlias, ErrorColumna, ErrorDecimal, ErrorFecha, ErrorLectura, diagnosticar, escribir_diagnostico, normalizar_familia,
 )
-from ia5.generacion import GeneracionAbortada, generar
+from ia5.generacion import GeneracionAbortada, congelar, generar
 from ia5.perfilado import ruta_perfil
 from ia5.prompts_es import PromptsIncompatibles, cargar_prompts
 from ia5.registro import ErrorRegistro
@@ -166,6 +166,10 @@ def _generar(args) -> int:
         if args.comprobar_clientes:
             for e in comprobar_clientes(cfg):
                 print(f"{e['alias']}: " + ("disponible" if e["disponible"] else "no disponible, falta " + ", ".join(e["falta"])))
+            return 0
+        if args.congelar:
+            marcadas = congelar(args.congelar, forzar=args.forzar)
+            print(f"congelado: {args.congelar}; {marcadas} descripciones del piloto marcadas con analisis=false")
             return 0
         condicion = args.condicion or cfg["condicion_generacion"]
         limite = int(args.columnas) if args.columnas else None

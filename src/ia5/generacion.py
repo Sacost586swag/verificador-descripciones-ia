@@ -14,7 +14,7 @@ from ia5.clientes import (
     ClienteNoDisponible, ClienteRegistrador, comprobar_clientes, crear_cliente, ocultar_secretos, temperatura_efectiva,
     version_modelo,
 )
-from ia5.config import CONDICIONES, cargar_sources, familias_admitidas
+from ia5.config import CONDICIONES, cargar_models, cargar_sources, familias_admitidas
 from ia5.corpus import _descriptibles
 from ia5.exclusion import _CORREO, texto_tiene_dato_personal
 from ia5.muestreo import ruta_muestra
@@ -22,7 +22,9 @@ from ia5.normalizacion import clave_canonica, leer_csv, ruta_procesado
 from ia5.perfilado import cargar_perfil, ruta_perfil
 from ia5.piloto import columnas_piloto
 from ia5.prompts_es import aplicar_prompts
-from ia5.registro import RUTA_DESCRIPCIONES, anadir_descripcion, id_descripcion, leer_descripciones, ultimo_por_id
+from ia5.registro import (
+    RUTA_DESCRIPCIONES, anadir_descripcion, id_descripcion, leer_descripciones, reescribir_descripciones, ultimo_por_id,
+)
 
 
 def commit_autoddg() -> str | None:
@@ -173,6 +175,35 @@ class GeneracionAbortada(Exception):
     pass
 
 
+def comprobar_congelado(cfg_models: dict, condicion: str) -> None:
+    if cfg_models["congelado"] and condicion != cfg_models["condicion_generacion"]:
+        raise GeneracionAbortada(f"la condición está congelada en {cfg_models['condicion_generacion']!r}; "
+                                 f"no se genera con {condicion!r} (para cambiarla: --congelar COND --forzar)")
+
+
+def congelar(condicion: str, *, forzar: bool = False, ruta_models: Path = Path("configs/models.yaml"),
+             ruta_decision: Path = Path("docs/decision_piloto.md"), ruta_desc: Path = RUTA_DESCRIPCIONES) -> int:
+    """Fija condicion_generacion y congelado en models.yaml (solo esas dos líneas) y marca analisis=false en las
+    descripciones del piloto con otra condición. Devuelve cuántas marcó."""
+    if condicion not in CONDICIONES:
+        raise GeneracionAbortada(f"condicion debe ser una de {CONDICIONES}, no {condicion!r}")
+    if not Path(ruta_decision).exists():
+        raise GeneracionAbortada(f"falta {ruta_decision}: escriba el criterio y la decisión antes de congelar (T02-17)")
+    if cargar_models(ruta_models)["congelado"] and not forzar:
+        raise GeneracionAbortada("la condición ya está congelada; use --forzar para cambiarla")
+    regs = leer_descripciones(ruta_desc)
+    marcadas = [r for r in regs if r["piloto"] and r["condicion"] != condicion and r["analisis"] is True]
+    for r in marcadas:
+        r["analisis"] = False
+    if marcadas:
+        reescribir_descripciones(regs, ruta_desc)
+    texto = Path(ruta_models).read_text(encoding="utf-8")
+    texto = re.sub(r"(?m)^(condicion_generacion:[ \t]*)\S+", rf"\g<1>{condicion}", texto)
+    texto = re.sub(r"(?m)^(congelado:[ \t]*)\S+", r"\g<1>true", texto)
+    Path(ruta_models).write_text(texto, encoding="utf-8", newline="\n")
+    return len(marcadas)
+
+
 def columnas_corpus() -> list[dict]:
     """Columnas descriptibles de los archivos principales de las familias admitidas (perfiles de verdad)."""
     cols = []
@@ -203,6 +234,7 @@ def generar(cfg_models: dict, prompts: dict, condicion: str, *, piloto: bool = F
     """Genera las descripciones pendientes. Sin `confirmar` solo cuenta. `fabrica_autoddg(cliente, modelo)` es para pruebas."""
     if condicion not in CONDICIONES:
         raise GeneracionAbortada(f"condicion debe ser una de {CONDICIONES}, no {condicion!r}")
+    comprobar_congelado(cfg_models, condicion)
     estado = comprobar_clientes(cfg_models, entorno)
     omitidos = [e["alias"] for e in estado if not e["disponible"]]
     for e in estado:
