@@ -1,0 +1,33 @@
+# Generadores de descripciones (spec 02). Sin claves: solo nombres de variables de entorno (.env).
+condicion_generacion: con_perfil   # con_perfil | sin_perfil
+congelado: false                   # true tras la decisión del piloto (docs/decision_piloto.md)
+semilla_muestra: 42
+description_words: 100             # POR DECIDIR en el piloto (T02-17)
+temperatura: 0.7                   # POR DECIDIR en el piloto (T02-17); la misma para OpenRouter y Ollama
+reintentos: 3
+espera_base_s: 2.0
+tiempo_limite_s: 120
+umbral_idioma: 0.15                # POR DECIDIR: proporción mínima de palabras vacías del español
+
+modelos:
+  - alias: claude
+    cliente: claude_code
+    model_id: claude-sonnet-5-5    # POR VERIFICAR (T02-08): ejemplo de ClaudeCodeClient en AutoDDG (llm/cli.py:123); "" usa el modelo por defecto del CLI
+    base_url_env: null
+    api_key_env: null
+    version: null                  # POR VERIFICAR (T02-09): ClaudeCodeClient no expone la versión
+    temperatura_aplica: false
+  - alias: openrouter
+    cliente: openai_compatible
+    model_id: null                 # POR DECIDIR (T02-08)
+    base_url_env: OPENROUTER_BASE_URL
+    api_key_env: OPENROUTER_API_KEY
+    version: null
+    temperatura_aplica: true
+  - alias: ollama
+    cliente: openai_compatible
+    model_id: null                 # POR DECIDIR (T02-08)
+    base_url_env: OLLAMA_BASE_URL
+    api_key_env: OLLAMA_API_KEY
+    version: null
+    temperatura_aplica: true

@@ -246,3 +246,73 @@ def familia(cfg: dict, familia_id: str) -> dict:
         if f["familia_id"] == familia_id:
             return f
     raise ErrorConfig(f"familia_id desconocida: {familia_id!r}")
+
+
+CONDICIONES = ("con_perfil", "sin_perfil")
+CLIENTES = ("claude_code", "openai_compatible")
+_NOMBRE_ENV = re.compile(r"[A-Z][A-Z0-9_]*")
+_MODELS = (
+    ("condicion_generacion", lambda v: v in CONDICIONES, f"uno de {CONDICIONES}"),
+    ("congelado", _es(bool), "true o false"),
+    ("semilla_muestra", _entero, "un entero >= 0"),
+    ("description_words", lambda v: _entero(v, 1), "un entero >= 1"),
+    ("temperatura", lambda v: _numero(v, 2), "un número entre 0 y 2"),
+    ("reintentos", _entero, "un entero >= 0"),
+    ("espera_base_s", lambda v: _numero(v, 3600), "un número >= 0"),
+    ("tiempo_limite_s", lambda v: _numero(v, 3600) and v > 0, "un número > 0"),
+    ("umbral_idioma", lambda v: _numero(v, 1), "un número entre 0 y 1"),
+)
+_MODELO = (
+    ("alias", _texto, "un texto"),
+    ("cliente", lambda v: v in CLIENTES, f"uno de {CLIENTES}"),
+    ("model_id", _nulo_o(_es(str)), "un texto o null (POR DECIDIR)"),
+    ("base_url_env", _nulo_o(lambda v: isinstance(v, str) and _NOMBRE_ENV.fullmatch(v)), "un nombre de variable de entorno o null"),
+    ("api_key_env", _nulo_o(lambda v: isinstance(v, str) and _NOMBRE_ENV.fullmatch(v)), "un nombre de variable de entorno o null"),
+    ("version", _nulo_o(_texto), "un texto o null"),
+    ("temperatura_aplica", _es(bool), "true o false"),
+)
+
+
+def validar_models(cfg: dict) -> list[str]:
+    errores: list[str] = []
+    for campo, ok, esperado in _MODELS:
+        if campo not in cfg:
+            errores.append(f"{campo}: es obligatorio")
+        elif not ok(cfg[campo]):
+            errores.append(f"{campo}: debe ser {esperado}, no {cfg[campo]!r}")
+    modelos = cfg.get("modelos")
+    if not isinstance(modelos, list) or not modelos:
+        return errores + ["modelos: debe ser una lista no vacía"]
+    vistos: set = set()
+    for i, m in enumerate(modelos):
+        p = f"modelos[{i}]"
+        if not isinstance(m, dict):
+            errores.append(f"{p}: debe ser un mapa")
+            continue
+        for campo, ok, esperado in _MODELO:
+            if campo not in m:
+                errores.append(f"{p}.{campo}: es obligatorio")
+            elif not ok(m[campo]):
+                errores.append(f"{p}.{campo}: debe ser {esperado}, no {m[campo]!r}")
+        if m.get("alias") in vistos:
+            errores.append(f"{p}.alias: {m['alias']!r} repetido")
+        vistos.add(m.get("alias"))
+        if m.get("cliente") == "claude_code":
+            if m.get("temperatura_aplica") is True:
+                errores.append(f"{p}.temperatura_aplica: claude_code ignora la temperatura; debe ser false")
+            for campo in ("base_url_env", "api_key_env"):
+                if m.get(campo) is not None:
+                    errores.append(f"{p}.{campo}: claude_code usa su propia sesión; debe ser null")
+        elif m.get("cliente") == "openai_compatible":
+            for campo in ("base_url_env", "api_key_env"):
+                if m.get(campo) is None:
+                    errores.append(f"{p}.{campo}: es obligatorio con openai_compatible")
+    return errores
+
+
+def cargar_models(ruta: Path = Path("configs/models.yaml")) -> dict:
+    cfg = cargar_yaml(ruta)
+    errores = validar_models(cfg)
+    if errores:
+        raise ErrorConfig("\n".join(f"{ruta}: {e}" for e in errores))
+    return cfg

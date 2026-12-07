@@ -14,7 +14,7 @@ Depende del spec 01 (perfiles, muestras y tablas normalizadas).
   - Cubre: GEN-002 · Toca: `configs/prompts_es.yaml` · Verifica: lectura y visto bueno del grupo; registrar en `docs/declaracion_uso_ia.md`
 - [ ] **T02-06** Módulo `prompts_es` con validación de claves, reemplazo y reescritura de `introduction` por columna. Prueba obligatoria de reemplazo.
   - Cubre: GEN-002, GEN-003 · Toca: `src/ia5/prompts_es.py`, `tests/test_prompts_es.py`, `tests/fixtures/FIXTURE_cliente_falso.py` · Verifica: `python -m pytest tests/test_prompts_es.py -q`
-- [ ] **T02-07** Esquema y validador de `configs/models.yaml`.
+- [x] **T02-07** Esquema y validador de `configs/models.yaml`.
   - Cubre: GEN-006, GEN-010 · Toca: `configs/models.yaml`, `src/ia5/config.py`, `tests/test_models_config.py` · Verifica: `python -m pytest tests/test_models_config.py -q`
 - [ ] **T02-08** [HUMANO] Elegir el modelo de OpenRouter y el modelo pequeño de Ollama, instalar Ollama, bajar el modelo, iniciar sesión en Claude Code, crear la cuenta de OpenRouter y poner las claves en `.env`.
   - Cubre: GEN-006, GEN-007 · Toca: `configs/models.yaml`, `.env` (local, sin versionar) · Verifica: `python -m ia5 generate --comprobar-clientes`
