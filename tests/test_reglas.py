@@ -121,3 +121,39 @@ def test_unidades_otra_moneda(perfil, cfg_reglas, unidad_usd):
 def test_unidades_no_confirmada(perfil, cfg_reglas):
     r = regla("UNIDADES", D_ERR, perfil, cfg_reglas, unidad=None)
     assert r["evaluable"] is False and r["activada"] is False
+
+
+def test_valor_activada(perfil, cfg_reglas):
+    texto = "Toma valores como GASOLINA, DIESEL y GAS NATURAL."
+    r = regla("VALOR_INEXISTENTE", texto, perfil, cfg_reglas, "COMBUSTIBLE")
+    assert r["activada"] is True and r["regla_id"] == "VALOR.ausente"
+    assert [f["texto"] for f in r["fragmentos"]] == ["GAS NATURAL"]
+    assert all(texto[f["inicio"]:f["fin"]] == f["texto"] for f in r["fragmentos"])
+
+
+def test_valor_tildes_no_activa(perfil, cfg_reglas):
+    r = regla("VALOR_INEXISTENTE", "Valores como Eléctrico e Híbrido.", perfil, cfg_reglas, "COMBUSTIBLE")
+    assert r["activada"] is False and r["evaluable"] is True
+
+
+def test_valor_enie_perdida(perfil, cfg_reglas):
+    p = copy.deepcopy(perfil)
+    p["columnas"][2]["valores_unicos"] = [{"valor": "MUNOZ", "frecuencia": 5}]
+    texto = "Toma valores como MUÑOZ."
+    assert regla("VALOR_INEXISTENTE", texto, p, cfg_reglas, "COMBUSTIBLE", plegar_enie=True)["activada"] is False
+    assert regla("VALOR_INEXISTENTE", texto, p, cfg_reglas, "COMBUSTIBLE", plegar_enie=False)["activada"] is True
+
+
+def test_valor_no_evaluable(perfil, cfg_reglas):
+    r = regla("VALOR_INEXISTENTE", "Toma valores como ROJO.", perfil, cfg_reglas, "COLOR_2")
+    assert r["evaluable"] is False and r["activada"] is False
+
+
+def test_valor_sin_citas_es_evaluable(perfil, cfg_reglas):
+    assert regla("VALOR_INEXISTENTE", "Color secundario.", perfil, cfg_reglas, "COLOR_2")["evaluable"] is True
+
+
+def test_valor_distancia_max(perfil, cfg_reglas):
+    cfg = {**cfg_reglas, "distancia_max": 1}
+    assert regla("VALOR_INEXISTENTE", "Valores como DIESELL.", perfil, cfg, "COMBUSTIBLE")["activada"] is False
+    assert regla("VALOR_INEXISTENTE", "Valores como DIESELL.", perfil, cfg_reglas, "COMBUSTIBLE")["activada"] is True

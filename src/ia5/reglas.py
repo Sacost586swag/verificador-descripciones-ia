@@ -1,5 +1,5 @@
 """Cinco reglas deterministas contra el perfil de verdad (spec 03). No leen etiquetas ni anotaciones."""
-from ia5.afirmaciones import extraer_afirmaciones
+from ia5.afirmaciones import extraer_afirmaciones, plegar
 from ia5.catalogo import TIPOS_ERROR
 from ia5.perfilado import columna_perfil
 
@@ -106,6 +106,29 @@ def _unidades(afs: list[dict], unidad: dict | None) -> dict:
     return _resultado("UNIDADES", activadas=activadas)
 
 
+def _levenshtein(a: str, b: str) -> int:
+    previa = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        actual = [i]
+        for j, cb in enumerate(b, 1):
+            actual.append(min(previa[j] + 1, actual[-1] + 1, previa[j - 1] + (ca != cb)))
+        previa = actual
+    return previa[-1]
+
+
+def _valor_inexistente(afs: list[dict], col: dict, cfg: dict, plegar_enie: bool) -> dict:
+    citados = [a for a in afs if a["tipo"] == "valor_citado"]
+    if citados and (not col["valores_unicos"] or not col["valores_unicos_completos"]):
+        return _resultado("VALOR_INEXISTENTE", evaluable=False)
+    reales = [plegar(v["valor"], plegar_enie) for v in col["valores_unicos"] or []]
+    activadas = []
+    for a in citados:
+        c = plegar(a["texto"], plegar_enie)
+        if not any(_levenshtein(c, r) <= cfg["distancia_max"] for r in reales):
+            activadas.append(("VALOR.ausente", a, a["texto"], None, f"El valor citado ({a['texto']}) no aparece en la columna."))
+    return _resultado("VALOR_INEXISTENTE", activadas=activadas)
+
+
 def evaluar_reglas(descripcion: str, perfil: dict, columna: str, unidad: dict | None, cfg_reglas: dict,
                    plegar_enie: bool = False) -> list[dict]:
     afs = extraer_afirmaciones(descripcion, cfg_reglas)
@@ -114,4 +137,5 @@ def evaluar_reglas(descripcion: str, perfil: dict, columna: str, unidad: dict | 
     resultados["CIFRAS"] = _cifras(afs, perfil, col, cfg_reglas)
     resultados["RANGO_FECHAS"] = _rango_fechas(afs, perfil)
     resultados["UNIDADES"] = _unidades(afs, unidad)
+    resultados["VALOR_INEXISTENTE"] = _valor_inexistente(afs, col, cfg_reglas, plegar_enie)
     return [resultados[t] for t in TIPOS_ERROR]
