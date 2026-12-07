@@ -20,7 +20,7 @@ Depende del spec 01 (perfiles, muestras y tablas normalizadas).
   - Cubre: GEN-006, GEN-007 · Toca: `configs/models.yaml`, `.env` (local, sin versionar) · Verifica: `python -m ia5 generate --comprobar-clientes`
 - [x] **T02-09** Fábrica de clientes y adaptadores (OpenRouter, Ollama, Claude Code) con registro de versión y temperatura efectiva.
   - Cubre: GEN-006, GEN-007, GEN-010 · Toca: `src/ia5/clientes.py`, `tests/test_clientes.py` · Verifica: `python -m pytest tests/test_clientes.py -q`
-- [ ] **T02-10** Construcción de entradas: tabla normalizada sin columnas excluidas, muestra de 20 filas y perfil de AutoDDG con caché.
+- [x] **T02-10** Construcción de entradas: tabla normalizada sin columnas excluidas, muestra de 20 filas y perfil de AutoDDG con caché.
   - Cubre: GEN-004, GEN-005 · Toca: `src/ia5/generacion.py`, `tests/test_entradas.py` · Verifica: `python -m pytest tests/test_entradas.py -q`
 - [ ] **T02-11** Verificación de datos personales previa a cada llamada.
   - Cubre: GEN-013 · Toca: `src/ia5/generacion.py`, `src/ia5/exclusion.py`, `tests/test_datos_personales.py` · Verifica: `python -m pytest tests/test_datos_personales.py -q`

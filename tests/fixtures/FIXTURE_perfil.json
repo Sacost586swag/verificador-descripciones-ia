@@ -1,0 +1,84 @@
+{
+  "familia_id": "fam_fixture",
+  "archivo_id": "fam_fixture_2025",
+  "n_filas": 24,
+  "n_columnas": 3,
+  "columna_temporal_principal": "FECHA_COMPRA",
+  "datos_origen": "fixture",
+  "columnas": [
+    {
+      "clave": "MARCA",
+      "nombre_original": "MARCA",
+      "tipo_logico": "categorico",
+      "tipo_origen": "inferido",
+      "es_codigo": false,
+      "unidad": null,
+      "n_nulos": 0,
+      "pct_nulos": 0.0,
+      "n_unicos": 4,
+      "cardinalidad_rel": 0.17,
+      "numerico": null,
+      "fecha": null,
+      "valores_unicos": [
+        {
+          "valor": "CHERY",
+          "frecuencia": 6
+        },
+        {
+          "valor": "HYUNDAI",
+          "frecuencia": 6
+        },
+        {
+          "valor": "KIA",
+          "frecuencia": 6
+        },
+        {
+          "valor": "TOYOTA",
+          "frecuencia": 6
+        }
+      ],
+      "valores_unicos_completos": true,
+      "texto": null
+    },
+    {
+      "clave": "AVALUO",
+      "nombre_original": "AVALUO",
+      "tipo_logico": "numerico_continuo",
+      "tipo_origen": "inferido",
+      "es_codigo": false,
+      "unidad": null,
+      "n_nulos": 0,
+      "pct_nulos": 0.0,
+      "n_unicos": 24,
+      "cardinalidad_rel": 1.0,
+      "numerico": null,
+      "fecha": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false,
+      "texto": null
+    },
+    {
+      "clave": "FECHA_COMPRA",
+      "nombre_original": "FECHA_COMPRA",
+      "tipo_logico": "fecha",
+      "tipo_origen": "inferido",
+      "es_codigo": false,
+      "unidad": null,
+      "n_nulos": 0,
+      "pct_nulos": 0.0,
+      "n_unicos": 24,
+      "cardinalidad_rel": 1.0,
+      "numerico": null,
+      "fecha": null,
+      "valores_unicos": null,
+      "valores_unicos_completos": false,
+      "texto": null
+    }
+  ],
+  "excluidas": [
+    {
+      "nombre_original": "RUC",
+      "motivo": "patron_nombre"
+    }
+  ]
+}
