@@ -66,3 +66,37 @@ def test_cifras_no_evaluable(perfil, cfg_reglas):
 
 def test_cifras_promedio_de_codigo_no_es_cifra(perfil, cfg_reglas):
     assert regla("CIFRAS", "el promedio de la zona es 4,6", perfil, cfg_reglas, "COD_ZONA")["activada"] is False
+
+
+def test_rango_activada_inicio(perfil, cfg_reglas):
+    r = regla("RANGO_FECHAS", D_ERR, perfil, cfg_reglas)
+    assert r["activada"] is True and r["regla_id"] == "RANGO.fuera"
+    assert [f["texto"] for f in r["fragmentos"]] == ["2017", "2025"]
+    assert all(D_ERR[f["inicio"]:f["fin"]] == f["texto"] for f in r["fragmentos"])
+
+
+def test_rango_no_activada(perfil, cfg_reglas):
+    r = regla("RANGO_FECHAS", D_OK, perfil, cfg_reglas)
+    assert r["activada"] is False and r["evaluable"] is True
+
+
+def test_rango_extremo_distinto(perfil, cfg_reglas):
+    r = regla("RANGO_FECHAS", "desde enero de 2024 hasta noviembre de 2024", perfil, cfg_reglas)
+    assert r["activada"] is True and r["regla_id"] == "RANGO.extremo"
+    assert [f["texto"] for f in r["fragmentos"]] == ["noviembre de 2024"] and r["valor_esperado"] == "2024-12"
+
+
+def test_rango_extremo_correcto_no_activa(perfil, cfg_reglas):
+    assert regla("RANGO_FECHAS", "desde enero de 2024 hasta diciembre de 2024", perfil, cfg_reglas)["activada"] is False
+    assert regla("RANGO_FECHAS", "entre el 3 de enero de 2024 y el 28 de diciembre de 2024", perfil, cfg_reglas)["activada"] is False
+
+
+def test_rango_suelta_fuera(perfil, cfg_reglas):
+    assert regla("RANGO_FECHAS", "durante 2023", perfil, cfg_reglas)["activada"] is True
+
+
+def test_rango_no_evaluable(perfil, cfg_reglas):
+    p = copy.deepcopy(perfil)
+    p["columna_temporal_principal"] = None
+    r = regla("RANGO_FECHAS", D_ERR, p, cfg_reglas)
+    assert r["evaluable"] is False and r["activada"] is False

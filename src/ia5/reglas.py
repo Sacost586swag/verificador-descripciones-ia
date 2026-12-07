@@ -68,10 +68,33 @@ def _cifras(afs: list[dict], perfil: dict, col: dict, cfg: dict) -> dict:
     return _resultado("CIFRAS", evaluable=bool(juzgadas) or not sin_estadistico, activadas=activadas)
 
 
+_LARGO_ISO = {"anio": 4, "mes": 7, "dia": 10}
+
+
+def _rango_fechas(afs: list[dict], perfil: dict) -> dict:
+    temporal = perfil.get("columna_temporal_principal")
+    col = next((c for c in perfil["columnas"] if c["clave"] == temporal), None) if temporal else None
+    if not col or not col.get("fecha"):
+        return _resultado("RANGO_FECHAS", evaluable=False)
+    activadas = []
+    for a in (a for a in afs if a["tipo"] == "fecha"):
+        n = _LARGO_ISO[a["granularidad"]]
+        minimo, maximo, citado = col["fecha"]["min"][:n], col["fecha"]["max"][:n], a["valor_iso"]
+        real = {"inicio_periodo": minimo, "fin_periodo": maximo}.get(a["rol"])
+        if citado < minimo or citado > maximo:
+            activadas.append(("RANGO.fuera", a, a["texto"], f"{minimo} a {maximo}",
+                              f"La fecha citada ({a['texto']}) queda fuera del intervalo real ({minimo} a {maximo})."))
+        elif real is not None and citado != real:
+            activadas.append(("RANGO.extremo", a, a["texto"], real,
+                              f"El extremo citado ({a['texto']}) no es el extremo real ({real})."))
+    return _resultado("RANGO_FECHAS", activadas=activadas)
+
+
 def evaluar_reglas(descripcion: str, perfil: dict, columna: str, unidad: dict | None, cfg_reglas: dict,
                    plegar_enie: bool = False) -> list[dict]:
     afs = extraer_afirmaciones(descripcion, cfg_reglas)
     col = columna_perfil(perfil, columna)
     resultados = {t: _resultado(t, evaluable=False) for t in TIPOS_ERROR}
     resultados["CIFRAS"] = _cifras(afs, perfil, col, cfg_reglas)
+    resultados["RANGO_FECHAS"] = _rango_fechas(afs, perfil)
     return [resultados[t] for t in TIPOS_ERROR]
