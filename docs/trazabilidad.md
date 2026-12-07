@@ -100,3 +100,10 @@ Un requisito que no aparezca en esta tabla no tiene justificación y debe retira
 | Licencia del código del grupo | T06-07 |
 | Criterios A1 a A8, V5 y V6 de la rúbrica | T06-18 |
 | Plantilla LNCS y referencias | T06-15, T06-16 |
+
+## 6. Decisiones de herramientas web
+
+| Decisión | Fecha | Origen | Justifica |
+|---|---|---|---|
+| Se aprueban Vitest, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom` y `jsdom` como herramientas de prueba de `web/`. Cierra el POR CONFIRMAR de T05-09. | 2026-12-06 | Aprobación explícita del usuario en la sesión de construcción del plan 05 | INT-015, MAT-10 |
+| No se instalan librerías de animación (GSAP, Framer Motion) ni de gráficos. El movimiento usa transiciones CSS y los gráficos son SVG escrito a mano. | 2026-12-06 | Decisión del usuario; `alcance.md` y `frontend.md` (sin librerías pesadas sin requisito) | INT-016 |
