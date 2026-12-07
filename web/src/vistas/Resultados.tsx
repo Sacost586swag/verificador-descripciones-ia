@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import { aErrorApi, ErrorApi, obtenerMetricas } from "../api/cliente";
-import { aBarras, aFilasReglas, aplanar, textoIntervalo, textoValor } from "../api/guardas";
+import { aBarras, aFilasReglas, aplanar, textoValor } from "../api/guardas";
 import BannerEjemplo, { useBannerGlobal } from "../componentes/BannerEjemplo";
 import BarrasTasa from "../componentes/BarrasTasa";
 import EstadoVacio from "../componentes/EstadoVacio";
@@ -57,7 +57,8 @@ export default function Resultados() {
   }
 
   const { datos } = estado;
-  if (datos.datos_origen === "fixture") {
+  // Fail-closed: solo `real` se muestra; fixture o cualquier otro valor se bloquea.
+  if (datos.datos_origen !== "real") {
     return (
       <>
         {!bannerGlobal && <BannerEjemplo />}
@@ -71,7 +72,7 @@ export default function Resultados() {
   const indicador = (v: boolean | undefined) => (v === undefined ? "no disponible" : v ? "Sí" : "No");
   const grupos = Object.entries(datos.tasas_error).map(([clave, v]) => ({ clave, barras: aBarras(v) })).filter((g) => g.barras.length > 0);
   const filasReglas = aFilasReglas(datos.reglas_por_tipo);
-  const intervalos = actual ? Object.entries(actual.ic95) : [];
+  const intervalos = actual ? aplanar(actual.ic95) : [];
 
   return (
     <div className="space-y-8">
@@ -124,10 +125,10 @@ export default function Resultados() {
           <div className="mt-6">
             <h3>Intervalos del 95 % de <code>{modelo}</code></h3>
             <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
-              {intervalos.map(([clave, ic]) => (
-                <div key={clave} className="contents">
-                  <dt><code>{clave}</code></dt>
-                  <dd>{textoIntervalo(ic)}</dd>
+              {intervalos.map((f) => (
+                <div key={f.clave} className="contents">
+                  <dt><code>{f.clave}</code></dt>
+                  <dd>{f.texto}</dd>
                 </div>
               ))}
             </dl>

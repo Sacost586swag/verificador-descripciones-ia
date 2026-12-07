@@ -103,6 +103,14 @@ describe("Anotar", () => {
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "10");
   });
 
+  it("terminado sin progreso (como en design.md) no rompe", async () => {
+    localStorage.setItem("ia5_anotador", "ana");
+    simularApi(() => ({ cuerpo: { terminado: true } }));
+    render(<Anotar />);
+    expect(await screen.findByText("No quedan ítems por anotar")).toBeInTheDocument();
+    expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+  });
+
   it("sin hoja (404) muestra el mensaje del servidor", async () => {
     localStorage.setItem("ia5_anotador", "ana");
     simularApi(() => ({ estado: 404, cuerpo: { detalle: "No existe la hoja. Ejecute python -m ia5 annotation-sheet" } }));

@@ -1,3 +1,4 @@
+import { esMetricas } from "./guardas";
 import type {
   ColumnaResumen,
   DescripcionGuardada,
@@ -98,6 +99,9 @@ export async function obtenerMetricas(): Promise<{ tipo: "ok"; datos: Metricas }
   const r = await pedir("/api/metricas");
   if (r.estado === 404) return { tipo: "vacio", mensaje: mensajeDe(r.cuerpo) ?? "Aún no hay métricas." };
   if (!r.ok) throw new ErrorApi(mensajeDe(r.cuerpo) ?? `La API respondió con el estado ${r.estado}`, r.estado);
+  if (!esMetricas(r.cuerpo)) {
+    throw new ErrorApi("metrics.json no tiene el formato esperado; vuelva a ejecutar python -m ia5 evaluate", 0);
+  }
   return { tipo: "ok", datos: r.cuerpo as Metricas };
 }
 
@@ -107,6 +111,10 @@ export const siguienteAnotacion = (anotador: string) =>
 export const guardarAnotacion = (p: PeticionAnotacion) =>
   pedirOk<{ guardado: true; progreso: Progreso }>("/api/anotacion", enJson(p));
 
-/** Convierte cualquier fallo en ErrorApi para mostrarlo; un AbortError no debe llegar aqui. */
-export const aErrorApi = (e: unknown): ErrorApi => (e instanceof ErrorApi ? e : new ErrorApi(SIN_API, 0));
+/** Los fallos de red ya son ErrorApi (ver `pedir`); cualquier otra excepcion es un fallo de la interfaz y no se disfraza de red. */
+export const aErrorApi = (e: unknown): ErrorApi => {
+  if (e instanceof ErrorApi) return e;
+  console.error(e);
+  return new ErrorApi("Error inesperado en la interfaz; recargue la página.", 0);
+};
 export const esAborto = (e: unknown): boolean => e instanceof DOMException && e.name === "AbortError";

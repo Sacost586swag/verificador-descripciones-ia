@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { obtenerSalud } from "./api/cliente";
+import LimiteError from "./componentes/LimiteError";
 import BannerEjemplo, { BannerGlobal } from "./componentes/BannerEjemplo";
 import Anotar from "./vistas/Anotar";
 import Resultados from "./vistas/Resultados";
@@ -67,7 +68,9 @@ export default function App() {
         <main id="contenido" tabIndex={-1} className="mx-auto max-w-contenido px-4 py-8 sm:px-6">
           <h1>{vista.titulo}</h1>
           <p className="mb-8 mt-2 max-w-[70ch] text-texto-suave">{vista.resumen}</p>
-          {ruta === "verificar" ? <Verificar /> : ruta === "resultados" ? <Resultados /> : <Anotar />}
+          <LimiteError key={ruta}>
+            {ruta === "verificar" ? <Verificar /> : ruta === "resultados" ? <Resultados /> : <Anotar />}
+          </LimiteError>
         </main>
       </div>
     </BannerGlobal.Provider>

@@ -80,7 +80,7 @@ export default function Anotar() {
       {siguiente && "terminado" in siguiente ? (
         <div className="space-y-4">
           <EstadoVacio titulo="No quedan ítems por anotar" mensaje="Ha terminado su hoja. Gracias." />
-          <Barra progreso={siguiente.progreso} />
+          {siguiente.progreso && <Barra progreso={siguiente.progreso} />}
         </div>
       ) : siguiente ? (
         <div className="grid gap-8 lg:grid-cols-2">

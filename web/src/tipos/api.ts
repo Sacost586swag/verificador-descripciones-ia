@@ -94,7 +94,7 @@ export interface ItemAnotacion {
   progreso: Progreso;
 }
 
-export type SiguienteAnotacion = ItemAnotacion | { terminado: true; progreso: Progreso };
+export type SiguienteAnotacion = ItemAnotacion | { terminado: true; progreso?: Progreso };
 
 // Lista cerrada de lo que la vista Anotar puede mostrar: nunca el modelo generador ni las reglas.
 export const CLAVES_ITEM_ANOTACION = ["id_item", "familia_id", "columna", "descripcion", "perfil_verdad", "progreso"] as const;
@@ -133,7 +133,8 @@ export interface MetricasModelo {
   por_clase: Record<Etiqueta, MetricasClase>;
   macro: { precision: number | null; recall: number | null; f1: number | null };
   matriz: MatrizConfusion;
-  ic95: Record<string, [number, number] | null>;
+  // Anidado como en spec 04 (por_clase.con_error.f1, macro.f1...); se lee con `aplanar`.
+  ic95: Record<string, unknown>;
   indefinidas: string[];
 }
 

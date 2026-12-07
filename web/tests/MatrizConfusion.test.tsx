@@ -35,7 +35,7 @@ describe("MatrizConfusion", () => {
   it("una fila normalizada null muestra raya con la etiqueta sin datos en esta fila", () => {
     const m: Matriz = { ...FIXTURE_MATRIZ, absoluta: [[0, 0], [1, 9]], normalizada: [[null, null], [0.1, 0.9]] };
     render(<MatrizConfusion matriz={m} modo="normalizada" titulo="Prueba" />);
-    const sin = screen.getAllByLabelText("sin datos en esta fila");
+    const sin = screen.getAllByRole("img", { name: "sin datos en esta fila" });
     expect(sin).toHaveLength(2);
     expect(sin[0]).toHaveTextContent("—");
     expect(screen.queryByText("0")).not.toBeInTheDocument();

@@ -41,7 +41,7 @@ function Tabla({ matriz, modo, titulo }: { matriz: Matriz; modo: Modo; titulo: s
               if (valor === null || valor === undefined) {
                 return (
                   <td key={pred} className="border border-borde bg-hundido px-3 py-4 text-xl text-texto-suave">
-                    <span aria-label="sin datos en esta fila">—</span>
+                    <span role="img" aria-label="sin datos en esta fila">—</span>
                   </td>
                 );
               }

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ErrorApi, obtenerMetricas, verificar } from "../src/api/cliente";
+import { aErrorApi, ErrorApi, obtenerMetricas, verificar } from "../src/api/cliente";
 
 function respuesta(estado: number, cuerpo: unknown, comoJson = true): Response {
   return {
@@ -35,8 +35,27 @@ describe("cliente API", () => {
   });
 
   it("obtenerMetricas con 200 devuelve los datos tal cual", async () => {
-    const datos = { datos_origen: "real" };
+    const clase = { precision: 0.5, recall: 0.5, f1: 0.5, soporte: 2 };
+    const modelo = {
+      accuracy: 0.5, por_clase: { sin_error: clase, con_error: clase }, macro: { precision: 0.5, recall: 0.5, f1: 0.5 },
+      matriz: { etiquetas: ["sin_error", "con_error"], absoluta: [[1, 1], [1, 1]], normalizada: [[0.5, 0.5], [0.5, 0.5]] }, ic95: {}, indefinidas: [],
+    };
+    // Cuerpo minimo hecho a mano para la prueba; no son resultados del experimento.
+    const datos = { meta: { parcial: false, generado_utc: "x", cobertura_anotacion: null }, test: { reglas: modelo }, comparacion: {}, tasas_error: {}, reglas_por_tipo: {}, datos_origen: "real" };
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(respuesta(200, datos)));
     expect(await obtenerMetricas()).toEqual({ tipo: "ok", datos });
+  });
+
+  it("obtenerMetricas con un cuerpo sin nucleo lanza ErrorApi de formato", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(respuesta(200, { datos_origen: "real", test: {} })));
+    await expect(obtenerMetricas()).rejects.toThrow("no tiene el formato esperado");
+  });
+
+  it("aErrorApi no presenta un fallo de programa como fallo de red", () => {
+    const e = aErrorApi(new TypeError("x es undefined"));
+    expect(e.message).not.toContain("API local");
+    expect(e.message).toContain("inesperado");
+    const red = new ErrorApi("No se pudo contactar con la API local", 0);
+    expect(aErrorApi(red)).toBe(red);
   });
 });

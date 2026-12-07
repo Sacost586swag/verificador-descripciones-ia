@@ -58,6 +58,37 @@ describe("Resultados", () => {
     expect(screen.getByRole("status")).toHaveTextContent("EJEMPLO DE PRUEBA");
   });
 
+  it("fail-closed: cualquier datos_origen distinto de real bloquea las metricas", async () => {
+    simularApi(() => ({ cuerpo: { ...FIXTURE_METRICAS, datos_origen: "desconocido" } }));
+    render(<Resultados />);
+    expect(await screen.findByText(/no se muestran/)).toBeInTheDocument();
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  });
+
+  it("metricas sin el nucleo esperado dan estado de error, no pantalla en blanco", async () => {
+    const { test: _t, ...sinTest } = FIXTURE_METRICAS;
+    simularApi(() => ({ cuerpo: sinTest }));
+    render(<Resultados />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("no tiene el formato esperado");
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  });
+
+  it("una matriz mal formada tambien es error de formato", async () => {
+    const roto = { ...FIXTURE_METRICAS, test: { reglas: { ...modelo(0.7), matriz: { etiquetas: ["sin_error", "con_error"], absoluta: [[1]], normalizada: [] } } } };
+    simularApi(() => ({ cuerpo: roto }));
+    render(<Resultados />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("no tiene el formato esperado");
+  });
+
+  it("ic95 anidado como en spec 04 se muestra sin NaN y null como indefinida", async () => {
+    const anidado = { ...modelo(0.88), ic95: { accuracy: [0.8, 0.9], por_clase: { con_error: { f1: [0.7, 0.95], recall: null } }, macro: { f1: [0.6, 0.8] } } };
+    simularApi(() => ({ cuerpo: { ...FIXTURE_METRICAS, test: { random_forest: anidado } } }));
+    const { container } = render(<Resultados />);
+    expect(await screen.findByText("por_clase / con_error / f1")).toBeInTheDocument();
+    expect(screen.getByText("[0,7; 0,95]")).toBeInTheDocument();
+    expect(container.textContent).not.toContain("NaN");
+  });
+
   it("cambia de modelo con el selector", async () => {
     simularApi(() => ({ cuerpo: FIXTURE_METRICAS }));
     const user = userEvent.setup();
