@@ -83,6 +83,12 @@ def _cifras(afs: list[dict], perfil: dict, col: dict, cfg: dict) -> dict:
 _LARGO_ISO = {"anio": 4, "mes": 7, "dia": 10}
 
 
+def fecha_fuera(a: dict, fecha: dict) -> bool:
+    """La fecha citada cae fuera de [mín, máx] de la columna temporal, a la granularidad citada."""
+    n = _LARGO_ISO[a["granularidad"]]
+    return not fecha["min"][:n] <= a["valor_iso"] <= fecha["max"][:n]
+
+
 def _rango_fechas(afs: list[dict], perfil: dict) -> dict:
     temporal = perfil.get("columna_temporal_principal")
     col = next((c for c in perfil["columnas"] if c["clave"] == temporal), None) if temporal else None
@@ -93,7 +99,7 @@ def _rango_fechas(afs: list[dict], perfil: dict) -> dict:
         n = _LARGO_ISO[a["granularidad"]]
         minimo, maximo, citado = col["fecha"]["min"][:n], col["fecha"]["max"][:n], a["valor_iso"]
         real = {"inicio_periodo": minimo, "fin_periodo": maximo}.get(a["rol"])
-        if citado < minimo or citado > maximo:
+        if fecha_fuera(a, col["fecha"]):
             activadas.append(("RANGO.fuera", a, a["texto"], f"{minimo} a {maximo}",
                               f"La fecha citada ({a['texto']}) queda fuera del intervalo real ({minimo} a {maximo})."))
         elif real is not None and citado != real:
