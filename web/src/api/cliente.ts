@@ -106,3 +106,7 @@ export const siguienteAnotacion = (anotador: string) =>
 
 export const guardarAnotacion = (p: PeticionAnotacion) =>
   pedirOk<{ guardado: true; progreso: Progreso }>("/api/anotacion", enJson(p));
+
+/** Convierte cualquier fallo en ErrorApi para mostrarlo; un AbortError no debe llegar aqui. */
+export const aErrorApi = (e: unknown): ErrorApi => (e instanceof ErrorApi ? e : new ErrorApi(SIN_API, 0));
+export const esAborto = (e: unknown): boolean => e instanceof DOMException && e.name === "AbortError";

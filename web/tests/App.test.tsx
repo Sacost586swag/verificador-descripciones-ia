@@ -1,16 +1,19 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../src/App";
+import { SALUD, simularApi } from "./ayudas";
 
 describe("App", () => {
   beforeEach(() => {
     window.location.hash = "";
+    simularApi((_m, url) => (url === "/api/salud" ? { cuerpo: SALUD } : { cuerpo: [] }));
   });
+  afterEach(() => vi.unstubAllGlobals());
 
   it("muestra tres enlaces de navegacion accesibles por rol", () => {
     render(<App />);
-    const nombres = screen.getAllByRole("link").map((a) => a.textContent);
+    const nombres = within(screen.getByRole("navigation", { name: "Vistas" })).getAllByRole("link").map((a) => a.textContent);
     expect(nombres).toEqual(["Verificar", "Resultados", "Anotar"]);
   });
 
