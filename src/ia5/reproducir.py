@@ -212,7 +212,8 @@ def comprobar_entregables(raiz: Path = Path(".")) -> int:
         avisos.append("no se pudo consultar git: no se verificó qué está versionado")
     else:
         for prohibido in (".env", "data/raw/", "data/processed/"):
-            if any(v == prohibido or v.startswith(prohibido) for v in versionados):
+            # `.env` es un archivo (no un prefijo: `.env.example` sí se versiona); los otros son directorios
+            if any(v == prohibido or (prohibido.endswith("/") and v.startswith(prohibido)) for v in versionados):
                 faltas.append(f"{prohibido} está versionado y no debe estarlo")
         grandes = [v for v in versionados if (raiz / v).is_file() and (raiz / v).stat().st_size > TAMANO_MAX_GIT_MB * 1024 * 1024]
         if grandes:

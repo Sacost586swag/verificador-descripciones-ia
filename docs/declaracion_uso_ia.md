@@ -41,6 +41,7 @@ Antes de enviar muestras a un modelo externo se eliminan columnas con RUC, cédu
 | UIA-002 | 2026-12-05 | Claude Code | Spec 01: plan, módulos, pruebas, configuración, perfiles y muestras | No | No |
 | UIA-003 | 2026-12-06 | Claude Code | Spec 02: `docs/autoddg_interfaz.md` y código de generación, con `configs/prompts_es.yaml` | No | No |
 | UIA-004 | 2026-12-06 | Claude Code (subagente Claude Sonnet) con skills de diseño | Spec 05, parte web: `web/`, `web/DESIGN.md`, pruebas Vitest y notas en `docs/trazabilidad.md` | No | No |
+| UIA-005 | 2026-12-07 | Kiro IDE | Specs 04, 05 (API) y 06: partición, entrenamiento, evaluación, figuras, augment, API FastAPI, predict, reproduce, README y documentos de apoyo | No | No |
 
 ## Entradas
 
@@ -98,6 +99,18 @@ Nota para quien llene esta entrada: los ejemplos de `docs/guia_anotacion.md` los
 | Verificación por ejecución propia | (vacío: lo llena el grupo) |
 | Aporte del grupo | (vacío: lo llena el grupo) |
 
+### UIA-005
+
+| Campo | Contenido |
+|---|---|
+| Fecha | 2026-12-07 (fecha de registro de la entrada) |
+| Herramienta | Kiro IDE. Modelo indicado por el contexto de la sesión: Claude Sonnet 5.5. Versión exacta del modelo: (confirmar en la interfaz) |
+| Sesión o enlace | (llenar) |
+| Rol | Asistente de desarrollo: continuación de la construcción del proyecto (tareas de agente de los specs 04, 05 y 06) |
+| Prompt | El grupo pidió terminar la construcción respetando las decisiones ya tomadas, saltando las tareas que requieren una persona, y después subir el repositorio a GitHub sin archivos sensibles ni credenciales. Resumen fiel; el texto íntegro no está pegado aquí |
+| Resultado | Spec 04: configs/entrenamiento.yaml, src/ia5/{particion,entrenamiento,evaluacion,aumento,figuras}.py, comandos split, 	rain, evaluate, ugment y igures, y sus pruebas. Spec 05: src/ia5/{prediccion,perfil_subido}.py, paquete src/ia5/api/ y comando predict. Spec 06: src/ia5/{reproducir,fuentes}.py, comandos eproduce y eproduce --check, README.md, docs/{guion_demo,mapa_numeros_articulo,medidas_interfaz}.md y pruebas de semillas y de secretos. Todos los datos de las pruebas son FIXTURE_ y viven en directorios temporales. Ningún dato, etiqueta, métrica ni referencia fue generado: eports/, models/, data/annotations/ y data/descriptions/ siguen sin contenido real |
+| Verificación por ejecución propia | (vacío: lo llena el grupo) |
+| Aporte del grupo | (vacío: lo llena el grupo) |
 ## Plantilla de entrada
 
 Copiar este bloque, cambiar el ID y llenar.

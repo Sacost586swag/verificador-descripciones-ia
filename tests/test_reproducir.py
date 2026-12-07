@@ -157,3 +157,20 @@ def test_check_detecta_declaracion_incompleta_del_repo():
     lleno = texto.replace("(vacío: lo llena el grupo)", "Ejecuté pytest y revisé los archivos")
     assert _entradas_ia_vacias(lleno) < _entradas_ia_vacias(texto)
     assert _entradas_ia_vacias("### UIA-NNN\n| Verificación por ejecución propia | (vacío) |") == 0  # la plantilla no cuenta
+
+def test_check_env_example_versionado_no_es_env(tmp_path, capsys):
+    """`.env.example` se versiona (es la plantilla); solo `.env` y los datos crudos están prohibidos."""
+    def git(*a):
+        subprocess.run(["git", *a], cwd=tmp_path, check=True, capture_output=True)
+
+    git("init", "-q")
+    for ruta in (".env.example", "README.md"):
+        (tmp_path / ruta).write_text("OPENROUTER_API_KEY=\n", encoding="utf-8")
+    git("add", ".")
+    from ia5.reproducir import comprobar_entregables
+    comprobar_entregables(tmp_path)
+    assert ".env está versionado" not in capsys.readouterr().out
+    (tmp_path / ".env").write_text("OPENROUTER_API_KEY=x\n", encoding="utf-8")
+    git("add", "-f", ".env")
+    comprobar_entregables(tmp_path)
+    assert ".env está versionado" in capsys.readouterr().out
