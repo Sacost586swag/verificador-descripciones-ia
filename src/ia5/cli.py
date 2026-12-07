@@ -33,6 +33,8 @@ OPCIONES = {
     "merge-annotations": (("--piloto", True),),
     "split": (("--congelar", True), ("--forzar", True), ("--motivo", False), ("--tolerancia", False), ("--n-familias-test", False)),
     "train": (("--con-aumento", True), ("--parcial", True)),
+    "predict": (("--familia", False), ("--csv", False), ("--columna", False), ("--descripcion", False), ("--verificador", False),
+                ("--unidad", False)),
     "evaluate": (("--parcial", True),),
     "annotation-sheet": (("--anotador", False), ("--piloto", True), ("--doble", True)),
     "generate": (("--piloto", True), ("--condicion", False), ("--columnas", False), ("--si", True),
@@ -232,6 +234,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.subcomando == "split":
         from ia5.particion import comando_split
         return comando_split(args)
+    if args.subcomando == "predict":
+        from ia5.prediccion import comando_predict
+        return comando_predict(args)
     if args.subcomando == "figures":
         from ia5.figuras import comando_figures
         return comando_figures(args)

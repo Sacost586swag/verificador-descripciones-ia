@@ -2,21 +2,21 @@
 
 Depende de los specs 01 a 04 para datos reales. Las primeras tareas se pueden hacer con fixtures rotulados.
 
-- [ ] **T05-01** Núcleo de predicción compartido (`prediccion.py`) y comando `predict`.
+- [x] **T05-01** Núcleo de predicción compartido (`prediccion.py`) y comando `predict`.
   - Cubre: INT-005, MAT-10 · Toca: `src/ia5/prediccion.py`, `src/ia5/cli.py`, `tests/test_prediccion.py` · Verifica: `python -m pytest tests/test_prediccion.py -q`
-- [ ] **T05-02** Aplicación FastAPI: `salud`, CORS local, manejo central de errores, ligado a `127.0.0.1`.
+- [x] **T05-02** Aplicación FastAPI: `salud`, CORS local, manejo central de errores, ligado a `127.0.0.1`.
   - Cubre: INT-001, INT-014 · Toca: `src/ia5/api/app.py`, `src/ia5/api/__main__.py`, `tests/api/test_seguridad.py` · Verifica: `python -m pytest tests/api/test_seguridad.py -q`
-- [ ] **T05-03** `POST /api/perfil`, `GET /api/corpus` y `GET /api/perfiles/{id}/columnas` con almacén en memoria y TTL. Fijar `tamano_max_mb` y `ttl_perfil_min`.
+- [x] **T05-03** `POST /api/perfil`, `GET /api/corpus` y `GET /api/perfiles/{id}/columnas` con almacén en memoria y TTL. Fijar `tamano_max_mb` y `ttl_perfil_min`.
   - Cubre: INT-002, INT-003, INT-014 · Toca: `src/ia5/api/rutas/perfil.py`, `src/ia5/api/rutas/corpus.py`, `src/ia5/api/almacen.py`, `tests/api/test_perfil.py` · Verifica: `python -m pytest tests/api/test_perfil.py -q`
-- [ ] **T05-04** `POST /api/verificar` con esquema de respuesta, fragmentos y advertencias (unidad no evaluable en CSV subidos).
+- [x] **T05-04** `POST /api/verificar` con esquema de respuesta, fragmentos y advertencias (unidad no evaluable en CSV subidos).
   - Cubre: INT-005 · Toca: `src/ia5/api/rutas/verificar.py`, `src/ia5/api/esquemas.py`, `tests/api/test_verificar.py` · Verifica: `python -m pytest tests/api/test_verificar.py -q`
-- [ ] **T05-05** `GET /api/descripciones` y `POST /api/descripciones/generar` con 503 sin claves.
+- [x] **T05-05** `GET /api/descripciones` y `POST /api/descripciones/generar` con 503 sin claves.
   - Cubre: INT-004, INT-006 · Toca: `src/ia5/api/rutas/descripciones.py`, `tests/api/test_descripciones.py` · Verifica: `python -m pytest tests/api/test_descripciones.py -q`
-- [ ] **T05-06** `GET /api/metricas` con 404 informativo y `datos_origen`.
+- [x] **T05-06** `GET /api/metricas` con 404 informativo y `datos_origen`.
   - Cubre: INT-007, INT-012 · Toca: `src/ia5/api/rutas/metricas.py`, `tests/api/test_metricas.py` · Verifica: `python -m pytest tests/api/test_metricas.py -q`
-- [ ] **T05-07** `GET /api/anotacion/siguiente` y `POST /api/anotacion` con respuesta ciega y escritura atómica.
+- [x] **T05-07** `GET /api/anotacion/siguiente` y `POST /api/anotacion` con respuesta ciega y escritura atómica.
   - Cubre: INT-008, VER-012, VER-017 · Toca: `src/ia5/api/rutas/anotacion.py`, `tests/api/test_anotacion.py` · Verifica: `python -m pytest tests/api/test_anotacion.py -q`
-- [ ] **T05-08** Revisión del conjunto de pruebas de la API: todo corre sin red ni claves.
+- [x] **T05-08** Revisión del conjunto de pruebas de la API: todo corre sin red ni claves.
   - Cubre: INT-015 · Toca: `tests/api/` · Verifica: `python -m pytest tests/api -q`
 - [x] **T05-09** Andamiaje web: Vite, React, TypeScript estricto, Tailwind, herramienta de pruebas (Vitest y Testing Library, aprobados) y proxy a la API.
   - Cubre: INT-009, INT-018, MAT-10 · Toca: `web/package.json`, `web/vite.config.ts`, `web/tailwind.config.js`, `web/tsconfig.json`, `web/src/main.tsx` · Verifica: `npm --prefix web run build`
@@ -32,7 +32,7 @@ Depende de los specs 01 a 04 para datos reales. Las primeras tareas se pueden ha
   - Cubre: INT-012 · Toca: `web/src/componentes/BannerEjemplo.tsx`, `web/tests/Resultados.test.tsx` · Verifica: `npm --prefix web test -- Resultados`
 - [x] **T05-15** Pruebas web restantes y script `npm test`.
   - Cubre: INT-015 · Toca: `web/tests/`, `web/package.json` · Verifica: `npm --prefix web test`
-- [ ] **T05-16** Servir `web/dist` desde FastAPI y comando de arranque único (`python -m ia5.api`).
+- [x] **T05-16** Servir `web/dist` desde FastAPI y comando de arranque único (`python -m ia5.api`).
   - Cubre: INT-018 · Toca: `src/ia5/api/app.py`, `README.md` · Verifica: `npm --prefix web run build`, luego `python -m ia5.api` y abrir `http://127.0.0.1:8000`
 - [ ] **T05-17** Medir el tiempo de `/api/verificar` en una columna del corpus y registrar el resultado en `docs/medidas_interfaz.md`.
   - Cubre: INT-017 · Toca: `docs/medidas_interfaz.md` · Verifica: ejecutar tres veces la petición de verificación y anotar los tiempos medidos

@@ -298,3 +298,26 @@ def generar(cfg_models: dict, prompts: dict, condicion: str, *, piloto: bool = F
         res[reg["estado"]] += 1
         print(f"[{n}/{len(pend)}] {reg['estado']}: {c['modelo']} {c['familia_id']}.{c['columna']}")
     return res
+
+def crear_autoddg(modelo: dict, cfg_models: dict, entorno=os.environ):
+    """Una instancia de AutoDDG con el cliente del modelo (importa AutoDDG solo aquí)."""
+    from autoddg import AutoDDG
+    cliente = crear_cliente(modelo, entorno, cfg_models["tiempo_limite_s"])
+    if modelo["cliente"] == "openai_compatible":
+        cliente = ClienteRegistrador(cliente)
+    return AutoDDG(client=cliente, model_name=modelo["model_id"], description_words=cfg_models["description_words"],
+                   description_temperature=cfg_models["temperatura"] if modelo["temperatura_aplica"] else 0.0)
+
+
+def generar_una(familia_id: str, archivo_id: str, columna: str, nombre_original: str, modelo_alias: str, cfg_models: dict,
+                prompts: dict, condicion: str, *, entorno=os.environ, fabrica_autoddg=None, dormir=time.sleep) -> dict:
+    """Una descripción para la demostración: NO se escribe en descriptions.jsonl (no se mezcla con los datos del experimento)."""
+    modelo = next((m for m in cfg_models["modelos"] if m["alias"] == modelo_alias), None)
+    if modelo is None:
+        raise GeneracionAbortada(f"modelo desconocido: {modelo_alias!r}")
+    autoddg = fabrica_autoddg(None, modelo) if fabrica_autoddg is not None else crear_autoddg(modelo, cfg_models, entorno)
+    entradas = construir_entradas(familia_id, archivo_id, autoddg)
+    col = {"familia_id": familia_id, "archivo_id": archivo_id, "columna": columna, "nombre_original": nombre_original}
+    return describir_columna(autoddg, modelo, cfg_models, prompts, entradas, col, condicion,
+                             registrador=autoddg.client if isinstance(autoddg.client, ClienteRegistrador) else None,
+                             columnas_excluidas=entradas["columnas_excluidas"], dormir=dormir, entorno=entorno)
