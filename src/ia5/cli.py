@@ -232,5 +232,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.subcomando == "split":
         from ia5.particion import comando_split
         return comando_split(args)
+    if args.subcomando == "train":
+        from ia5.entrenamiento import comando_train
+        return comando_train(args)
+    if args.subcomando == "evaluate":
+        from ia5.evaluacion import comando_evaluate
+        return comando_evaluate(args)
     print(f"{args.subcomando}: no implementado", file=sys.stderr)
     return 1
