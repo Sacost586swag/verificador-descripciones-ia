@@ -1,6 +1,7 @@
 """Extracción de afirmaciones verificables de una descripción en español, con posiciones exactas (spec 03)."""
 import re
 import unicodedata
+from datetime import date
 
 _ESPACIO = "[ \u00a0\u202f]"  # espacio normal, no separable y fino: los LLM usan los tres como separador de miles
 _NUMERO = re.compile(
@@ -11,6 +12,18 @@ _NUMERO = re.compile(
     rf"|(?P<sim>\d+(?:[.,]\d+)?)"
     rf")(?!\d)"
     rf"(?P<sufijo>[ \t\u00a0\u202f]*%|{_ESPACIO}+(?:millones|millón|mil)\b)?", re.IGNORECASE)
+_MESES = {m: n for n, m in enumerate(
+    ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre",
+     "diciembre"), start=1)} | {"setiembre": 9}
+_FECHA = re.compile(
+    rf"(?<![\w.,/])(?:"
+    rf"(?P<iso>(?P<ia>\d{{4}})-(?P<im>\d{{2}})-(?P<id>\d{{2}}))"
+    rf"|(?P<dmy>(?P<dd>\d{{1,2}})/(?P<dm>\d{{1,2}})/(?P<da>\d{{4}}))"
+    rf"|(?:(?P<md>\d{{1,2}})\s+de\s+)?(?P<mes>{'|'.join(_MESES)})\s+(?:(?:de|del)\s+)?(?P<ma>(?:19|20)\d{{2}})"
+    rf"|(?P<anio>(?:19|20)\d{{2}})"
+    rf")(?!\w|[.,/]\d|-\d{{2}}\b)", re.IGNORECASE)
+_PREFIJO = re.compile(r"(?:^|\s)(de|del|desde|entre|hasta)(?:\s+(?:el|la|los|las))?$")
+_ENLACE = re.compile(r"^(a|al|hasta|y|[-–—])(?:\s+(?:el|la|los|las))?$")
 _ESCALAS = {"mil": 1000, "millon": 1000000, "millones": 1000000}
 
 
@@ -91,6 +104,46 @@ def _numeros(texto: str, cfg: dict, ocupado: list[tuple[int, int]]) -> list[dict
     return salida
 
 
+def _fechas(texto: str) -> list[dict]:
+    salida = []
+    for m in _FECHA.finditer(texto):
+        try:
+            if m.group("iso"):
+                y, mes, d = int(m.group("ia")), int(m.group("im")), int(m.group("id"))
+            elif m.group("dmy"):
+                y, mes, d = int(m.group("da")), int(m.group("dm")), int(m.group("dd"))
+            elif m.group("mes"):
+                y, mes, d = int(m.group("ma")), _MESES[plegar(m.group("mes"))], int(m.group("md") or 0)
+            else:
+                y, mes, d = int(m.group("anio")), 0, 0
+            if not 1900 <= y <= 2100:
+                continue
+            if mes:
+                date(y, mes, d or 1)
+        except ValueError:
+            continue
+        gran, iso = ("dia", f"{y}-{mes:02d}-{d:02d}") if d else ("mes", f"{y}-{mes:02d}") if mes else ("anio", f"{y}")
+        salida.append({"tipo": "fecha", "texto": m.group(), "inicio": m.start(), "fin": m.end(),
+                       "valor_iso": iso, "granularidad": gran, "rol": "suelta"})
+    saltar = False
+    for i, f in enumerate(salida):
+        if saltar:
+            saltar = False
+            continue
+        previo = _PREFIJO.search(plegar(texto[:f["inicio"]]))
+        previo = previo.group(1) if previo else None
+        sig = salida[i + 1] if i + 1 < len(salida) else None
+        enlace = _ENLACE.match(plegar(texto[f["fin"]:sig["inicio"]])) if sig else None
+        if enlace and (enlace.group(1) in "-–—" or previo in ("de", "del", "desde", "entre") and (enlace.group(1) != "y" or previo == "entre")):
+            f["rol"], sig["rol"], saltar = "inicio_periodo", "fin_periodo", True
+        elif previo == "desde":
+            f["rol"] = "inicio_periodo"
+        elif previo == "hasta":
+            f["rol"] = "fin_periodo"
+    return salida
+
+
 def extraer_afirmaciones(texto: str, cfg_reglas: dict) -> list[dict]:
-    afirmaciones = _numeros(texto, cfg_reglas, [])
+    fechas = _fechas(texto)
+    afirmaciones = fechas + _numeros(texto, cfg_reglas, [(f["inicio"], f["fin"]) for f in fechas])
     return sorted(afirmaciones, key=lambda a: (a["inicio"], a["fin"]))

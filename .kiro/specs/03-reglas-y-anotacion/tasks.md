@@ -8,7 +8,7 @@ Depende de los specs 01 y 02. Las tareas de calibración dependen de la partici�
   - Cubre: VER-001, TEMA-1 · Toca: `docs/guia_anotacion.md` · Verifica: lectura conjunta del grupo; registrar la versión de la guía en su tabla de cambios
 - [x] **T03-03** Extracción de números en formato español con interpretaciones alternativas y posiciones.
   - Cubre: VER-002 · Toca: `src/ia5/afirmaciones.py`, `tests/test_afirmaciones.py` · Verifica: `python -m pytest tests/test_afirmaciones.py -q -k numero`
-- [ ] **T03-04** Extracción de fechas, años y períodos con rol (inicio, fin, suelta).
+- [x] **T03-04** Extracción de fechas, años y períodos con rol (inicio, fin, suelta).
   - Cubre: VER-002 · Toca: `src/ia5/afirmaciones.py`, `tests/test_afirmaciones.py` · Verifica: `python -m pytest tests/test_afirmaciones.py -q -k fecha`
 - [ ] **T03-05** Extracción de valores citados, unidades y palabras de tipo.
   - Cubre: VER-002 · Toca: `src/ia5/afirmaciones.py`, `tests/test_afirmaciones.py` · Verifica: `python -m pytest tests/test_afirmaciones.py -q -k "valor or unidad or tipo"`

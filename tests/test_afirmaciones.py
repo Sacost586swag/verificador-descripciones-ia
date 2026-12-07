@@ -77,3 +77,53 @@ def test_plegar():
     assert plegar("  Eléctrico  HÍBRIDO ") == "electrico hibrido"
     assert plegar("MUÑOZ") == "muñoz"
     assert plegar("MUÑOZ", plegar_enie=True) == "munoz"
+
+
+def fechas(texto, cfg):
+    return [(a["valor_iso"], a["granularidad"], a["rol"]) for a in de_tipo(texto, cfg, "fecha")]
+
+
+def test_fecha_periodo_anios(cfg_reglas):
+    texto = "Datos de 2017 a 2025."
+    assert fechas(texto, cfg_reglas) == [("2017", "anio", "inicio_periodo"), ("2025", "anio", "fin_periodo")]
+    assert de_tipo(texto, cfg_reglas, "numero") == []
+
+
+def test_fecha_desde_hasta(cfg_reglas):
+    assert fechas("desde enero de 2024 hasta noviembre de 2024", cfg_reglas) == [
+        ("2024-01", "mes", "inicio_periodo"), ("2024-11", "mes", "fin_periodo")]
+
+
+def test_fecha_mes_anio_suelta(cfg_reglas):
+    [a] = de_tipo("en enero de 2023", cfg_reglas, "fecha")
+    assert (a["valor_iso"], a["rol"], a["texto"]) == ("2023-01", "suelta", "enero de 2023")
+
+
+def test_fecha_dia_con_mes_en_letras(cfg_reglas):
+    assert fechas("entre el 3 de enero de 2024 y el 28 de diciembre de 2024", cfg_reglas) == [
+        ("2024-01-03", "dia", "inicio_periodo"), ("2024-12-28", "dia", "fin_periodo")]
+
+
+def test_fecha_iso(cfg_reglas):
+    assert fechas("hasta 2024-12-28", cfg_reglas) == [("2024-12-28", "dia", "fin_periodo")]
+
+
+def test_fecha_dd_mm_aaaa(cfg_reglas):
+    assert fechas("el 03/04/2025", cfg_reglas) == [("2025-04-03", "dia", "suelta")]
+
+
+def test_fecha_posiciones(cfg_reglas):
+    a, b = de_tipo("Datos de 2017 a 2025.", cfg_reglas, "fecha")
+    assert (a["inicio"], b["inicio"]) == (9, 16)
+
+
+def test_cantidad_con_miles_no_es_fecha(cfg_reglas):
+    texto = "tiene 2.025 filas"
+    assert de_tipo(texto, cfg_reglas, "fecha") == []
+    [n] = de_tipo(texto, cfg_reglas, "numero")
+    assert 2025.0 in n["valores"] and n["palabra_clave"] == "conteo"
+
+
+def test_fecha_rango_con_guion(cfg_reglas):
+    assert fechas("Datos 2017-2025.", cfg_reglas) == [("2017", "anio", "inicio_periodo"), ("2025", "anio", "fin_periodo")]
+    assert fechas("Mes 2024-12.", cfg_reglas) == []
