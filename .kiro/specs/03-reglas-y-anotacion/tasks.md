@@ -30,7 +30,7 @@ Depende de los specs 01 y 02. Las tareas de calibración dependen de la partici�
   - Cubre: VER-010, MAT-04 · Toca: `src/ia5/rasgos.py`, `tests/test_rasgos.py` · Verifica: `python -m pytest tests/test_rasgos.py -q`
 - [x] **T03-14** Comando `features` y prueba de ausencia de modelo, condición y fecha entre las columnas `x_*`.
   - Cubre: VER-010 · Toca: `src/ia5/rasgos.py`, `src/ia5/cli.py`, `tests/test_rasgos.py` · Verifica: `python -m pytest tests/test_rasgos.py -q -k "sin_modelo or columnas"`
-- [ ] **T03-15** `annotation-sheet`: hoja ciega barajada, clave aparte, resumen del perfil de verdad por ítem, selección del 20 % doble.
+- [x] **T03-15** `annotation-sheet`: hoja ciega barajada, clave aparte, resumen del perfil de verdad por ítem, selección del 20 % doble.
   - Cubre: VER-012, VER-013, VER-014 · Toca: `src/ia5/anotacion.py`, `src/ia5/cli.py`, `tests/test_anotacion.py` · Verifica: `python -m pytest tests/test_anotacion.py -q -k hoja`
 - [ ] **T03-16** [HUMANO] Anotar las 60 descripciones del piloto con la guía. Quien arma la hoja no anota. Anotar sin ver el modelo ni las reglas.
   - Cubre: VER-012, VER-016 · Toca: `data/annotations/hojas/<anotador>.csv` · Verifica: `python -m ia5 merge-annotations --piloto`

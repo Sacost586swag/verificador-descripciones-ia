@@ -23,3 +23,8 @@ def test_columnas_err_iguales_a_guia():
 def test_catalogo_tiene_definicion():
     assert set(CATALOGO) == set(TIPOS_ERROR)
     assert all(v["nombre"] and v["definicion"] for v in CATALOGO.values())
+
+
+def test_columnas_err_en_hoja():
+    from ia5.anotacion import COLUMNAS_HOJA
+    assert [c for c in COLUMNAS_HOJA if c.startswith("err_")] == list(COLUMNAS_ERR)
