@@ -232,6 +232,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.subcomando == "split":
         from ia5.particion import comando_split
         return comando_split(args)
+    if args.subcomando == "figures":
+        from ia5.figuras import comando_figures
+        return comando_figures(args)
+    if args.subcomando == "augment":
+        from ia5.aumento import comando_augment
+        return comando_augment(args)
     if args.subcomando == "train":
         from ia5.entrenamiento import comando_train
         return comando_train(args)

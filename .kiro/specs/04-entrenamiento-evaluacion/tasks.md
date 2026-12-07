@@ -32,11 +32,11 @@ Depende de los specs 01, 02 y 03. Orden de ejecución sobre datos reales: `merge
   - Cubre: ENT-016 · Toca: `src/ia5/evaluacion.py`, `tests/test_analisis_errores.py` · Verifica: `python -m pytest tests/test_analisis_errores.py -q`
 - [x] **T04-15** Comando `evaluate` integrado: `metrics.json`, `reports/tablas/`, `comparacion`, guardas.
   - Cubre: ENT-001, ENT-002, ENT-011, ENT-018, ENT-021, ENT-025, MAT-02 · Toca: `src/ia5/evaluacion.py`, `src/ia5/cli.py`, `tests/test_evaluate_cli.py` · Verifica: `python -m pytest tests/test_evaluate_cli.py -q`
-- [ ] **T04-16** `augment`: errores sintéticos por tipo a partir de descripciones `sin_error` de familias de entrenamiento, con features recalculadas.
+- [x] **T04-16** `augment`: errores sintéticos por tipo a partir de descripciones `sin_error` de familias de entrenamiento, con features recalculadas.
   - Cubre: ENT-017 · Toca: `src/ia5/aumento.py`, `tests/test_aumento.py` · Verifica: `python -m pytest tests/test_aumento.py -q`
-- [ ] **T04-17** `train --con-aumento` y comparación sobre el mismo test real.
+- [x] **T04-17** `train --con-aumento` y comparación sobre el mismo test real.
   - Cubre: ENT-017 · Toca: `src/ia5/entrenamiento.py`, `src/ia5/evaluacion.py`, `tests/test_entrenamiento.py` · Verifica: `python -m pytest tests/test_entrenamiento.py -q -k aumento`
-- [ ] **T04-18** `figures`: las diez figuras de `reports/figures/`.
+- [x] **T04-18** `figures`: las diez figuras de `reports/figures/`.
   - Cubre: ENT-020, MAT-09 · Toca: `src/ia5/figuras.py`, `tests/test_figuras.py` · Verifica: `python -m pytest tests/test_figuras.py -q`
 - [x] **T04-19** `reports/matriz_confusion.md` generado: matrices, definición y costo cualitativo de FP y FN, relación con precision, recall y F1.
   - Cubre: ENT-023, MAT-09 · Toca: `src/ia5/evaluacion.py`, `tests/test_matriz_md.py` · Verifica: `python -m pytest tests/test_matriz_md.py -q`
