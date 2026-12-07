@@ -1,0 +1,79 @@
+import pytest
+
+from ia5.afirmaciones import extraer_afirmaciones, plegar
+
+
+def de_tipo(texto, cfg, tipo):
+    afs = extraer_afirmaciones(texto, cfg)
+    for a in afs:
+        assert texto[a["inicio"]:a["fin"]] == a["texto"]
+    return [a for a in afs if a["tipo"] == tipo]
+
+
+def un_numero(texto, cfg):
+    nums = de_tipo(texto, cfg, "numero")
+    assert len(nums) == 1
+    return nums[0]
+
+
+def test_numero_miles_y_decimal(cfg_reglas):
+    a = un_numero("El máximo es 1.234,5 dólares.", cfg_reglas)
+    assert a["valores"] == [1234.5] and (a["inicio"], a["fin"]) == (13, 20)
+    assert a["decimales_citados"] == 1 and a["palabra_clave"] == "maximo"
+
+
+def test_numero_miles_con_espacio(cfg_reglas):
+    a = un_numero("Hay 1 234 filas.", cfg_reglas)
+    assert a["valores"] == [1234.0] and a["texto"] == "1 234"
+
+
+@pytest.mark.parametrize("espacio", ["\u00a0", "\u202f"])
+def test_numero_espacio_no_separable(cfg_reglas, espacio):
+    a = un_numero(f"Hay 1{espacio}234 filas.", cfg_reglas)
+    assert a["valores"] == [1234.0]
+
+
+def test_numero_porcentaje(cfg_reglas):
+    a = un_numero("El 31,6 % son nulos.", cfg_reglas)
+    assert a["valores"] == [31.6] and a["es_porcentaje"] is True
+    assert a["texto"] == "31,6 %" and a["palabra_clave"] == "nulos"
+
+
+def test_numero_millones(cfg_reglas):
+    a = un_numero("Suma 2,5 millones.", cfg_reglas)
+    assert a["valores"] == [2500000.0] and a["escala"] == 1000000
+    assert a["decimales_citados"] == 1 and a["texto"] == "2,5 millones"
+
+
+def test_numero_mil(cfg_reglas):
+    a = un_numero("Llega a 85 mil.", cfg_reglas)
+    assert a["valores"] == [85000.0] and a["escala"] == 1000 and a["decimales_citados"] == 0
+
+
+def test_numero_ambiguo_punto(cfg_reglas):
+    assert set(un_numero("1.234", cfg_reglas)["valores"]) == {1234.0, 1.234}
+
+
+def test_numero_ambiguo_coma(cfg_reglas):
+    assert set(un_numero("1,234", cfg_reglas)["valores"]) == {1.234, 1234.0}
+
+
+def test_numero_decimal_corto_no_ambiguo(cfg_reglas):
+    assert un_numero("31.6", cfg_reglas)["valores"] == [31.6]
+
+
+def test_numero_varios_grupos_y_ceros(cfg_reglas):
+    assert un_numero("Hay 1.234.567 filas.", cfg_reglas)["valores"] == [1234567.0]
+    assert un_numero("Vale 0,500.", cfg_reglas)["valores"] == [0.5]
+    assert un_numero("Hay 1,234.5 filas.", cfg_reglas)["valores"] == [1234.5]
+
+
+def test_ventana_no_cruza_oracion(cfg_reglas):
+    nums = de_tipo("El mínimo es 4.500. Además, 31,6 % del total.", cfg_reglas, "numero")
+    assert [(a["texto"], a["palabra_clave"]) for a in nums] == [("4.500", "minimo"), ("31,6 %", None)]
+
+
+def test_plegar():
+    assert plegar("  Eléctrico  HÍBRIDO ") == "electrico hibrido"
+    assert plegar("MUÑOZ") == "muñoz"
+    assert plegar("MUÑOZ", plegar_enie=True) == "munoz"
