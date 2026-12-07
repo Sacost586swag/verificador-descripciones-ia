@@ -4,7 +4,7 @@ Depende del spec 01 (perfiles, muestras y tablas normalizadas).
 
 - [ ] **T02-01** [HUMANO] Instalar AutoDDG desde el commit fijado en un entorno limpio y anotar la versión de Python que funciona (3.11 o 3.12).
   - Cubre: GEN-001, MAT-11 · Toca: `requirements.txt` (línea `autoddg @ git+...@f286ac6...`), `docs/autoddg_interfaz.md` · Verifica: `python -c "import autoddg; print(autoddg.__file__)"`
-- [ ] **T02-02** Prueba que compara el commit instalado con el fijado (lee los metadatos de instalación).
+- [x] **T02-02** Prueba que compara el commit instalado con el fijado (lee los metadatos de instalación).
   - Cubre: GEN-001 · Toca: `tests/test_autoddg_pin.py` · Verifica: `python -m pytest tests/test_autoddg_pin.py -q`
 - [ ] **T02-03** [HUMANO] Leer el código del commit y documentar en `docs/autoddg_interfaz.md`: firma de `describe_dataset`, formato de `dataset_sample`, uso de la temperatura, métodos del cliente OpenAI que AutoDDG invoca, interfaz de `ClaudeCodeClient`, umbral y detección del muestreo interno, y cómo obtener la versión del modelo en Claude Code y Ollama.
   - Cubre: GEN-002, GEN-005, GEN-007 · Toca: `docs/autoddg_interfaz.md` · Verifica: revisión por pares del documento
