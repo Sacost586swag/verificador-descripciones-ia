@@ -50,6 +50,14 @@ describe("Resultados", () => {
     expect(screen.getAllByText("indefinida").length).toBeGreaterThan(0);
   });
 
+  it("con datos_origen fixture no muestra matriz ni cifras y avisa", async () => {
+    simularApi(() => ({ cuerpo: { ...FIXTURE_METRICAS, datos_origen: "fixture" } }));
+    render(<Resultados />);
+    expect(await screen.findByText("Las métricas son de prueba y no se muestran")).toBeInTheDocument();
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("EJEMPLO DE PRUEBA");
+  });
+
   it("cambia de modelo con el selector", async () => {
     simularApi(() => ({ cuerpo: FIXTURE_METRICAS }));
     const user = userEvent.setup();

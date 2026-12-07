@@ -28,7 +28,7 @@ Depende de los specs 01 a 04 para datos reales. Las primeras tareas se pueden ha
   - Cubre: INT-010, INT-016, MAT-09 · Toca: `web/src/vistas/Resultados.tsx`, `web/src/componentes/MatrizConfusion.tsx`, `web/tests/MatrizConfusion.test.tsx`, `web/tests/Resultados.test.tsx` · Verifica: `npm --prefix web test -- MatrizConfusion Resultados`
 - [x] **T05-13** Vista Anotar con formulario, etiqueta derivada y progreso.
   - Cubre: INT-011, INT-016 · Toca: `web/src/vistas/Anotar.tsx`, `web/src/componentes/FormularioAnotacion.tsx`, `web/tests/Anotar.test.tsx` · Verifica: `npm --prefix web test -- Anotar`
-- [ ] **T05-14** Banner «EJEMPLO DE PRUEBA» y bloqueo de datos `fixture` en Resultados.
+- [x] **T05-14** Banner «EJEMPLO DE PRUEBA» y bloqueo de datos `fixture` en Resultados.
   - Cubre: INT-012 · Toca: `web/src/componentes/BannerEjemplo.tsx`, `web/tests/Resultados.test.tsx` · Verifica: `npm --prefix web test -- Resultados`
 - [ ] **T05-15** Pruebas web restantes y script `npm test`.
   - Cubre: INT-015 · Toca: `web/tests/`, `web/package.json` · Verifica: `npm --prefix web test`

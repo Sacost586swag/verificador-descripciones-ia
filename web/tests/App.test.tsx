@@ -25,4 +25,19 @@ describe("App", () => {
     await userEvent.click(screen.getByRole("link", { name: "Anotar" }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Anotar");
   });
+
+  it("con salud fixture muestra un solo banner EJEMPLO DE PRUEBA, fijo", async () => {
+    simularApi((_m, url) => (url === "/api/salud" ? { cuerpo: { ...SALUD, datos_origen: "fixture" } } : { cuerpo: [] }));
+    render(<App />);
+    const banner = (await screen.findByText(/EJEMPLO DE PRUEBA/)).closest("[role=status]");
+    expect(banner).not.toBeNull();
+    expect(banner).toHaveClass("sticky");
+    expect(screen.getAllByText(/EJEMPLO DE PRUEBA/)).toHaveLength(1);
+  });
+
+  it("con salud real no muestra el banner", async () => {
+    render(<App />);
+    await screen.findByText("El corpus está vacío");
+    expect(screen.queryByText(/EJEMPLO DE PRUEBA/)).not.toBeInTheDocument();
+  });
 });

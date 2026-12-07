@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { aErrorApi, ErrorApi, obtenerMetricas } from "../api/cliente";
 import { aBarras, aFilasReglas, aplanar, textoIntervalo, textoValor } from "../api/guardas";
+import BannerEjemplo, { useBannerGlobal } from "../componentes/BannerEjemplo";
 import BarrasTasa from "../componentes/BarrasTasa";
 import EstadoVacio from "../componentes/EstadoVacio";
 import { botonSecundario, campo, etiqueta, panel, textoSuave } from "../componentes/estilos";
@@ -22,6 +23,7 @@ const nombreClave = (k: string) => k.replaceAll("_", " ");
 
 export default function Resultados() {
   const id = useId();
+  const bannerGlobal = useBannerGlobal();
   const [estado, setEstado] = useState<Estado>({ tipo: "cargando" });
   const [modelo, setModelo] = useState("");
   const [modo, setModo] = useState<ModoMatriz>("absoluta");
@@ -55,6 +57,14 @@ export default function Resultados() {
   }
 
   const { datos } = estado;
+  if (datos.datos_origen === "fixture") {
+    return (
+      <>
+        {!bannerGlobal && <BannerEjemplo />}
+        <EstadoVacio titulo="Las métricas son de prueba y no se muestran" mensaje="La vista Resultados solo presenta métricas reales calculadas con el comando del repositorio. Genere las reales y recargue." comando="python -m ia5 evaluate" />
+      </>
+    );
+  }
   const actual = datos.test[modelo];
   const comparacion = datos.comparacion;
   const resto = aplanar(Object.fromEntries(Object.entries(comparacion).filter(([k]) => k !== "ml_supera_reglas" && k !== "ic_excluye_cero")));
