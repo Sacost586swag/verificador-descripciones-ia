@@ -109,6 +109,7 @@ export default function Verificar() {
   const [fuente, setFuente] = useState<SeleccionPerfil | null>(null);
   const [columna, setColumna] = useState("");
   const [guardadas, setGuardadas] = useState<DescripcionGuardada[]>([]);
+  const [idGuardada, setIdGuardada] = useState("");
   const [errorGuardadas, setErrorGuardadas] = useState<ErrorApi | null>(null);
   const [descripcion, setDescripcion] = useState("");
   const [origenDescripcion, setOrigenDescripcion] = useState<DatosOrigen>("real");
@@ -133,6 +134,7 @@ export default function Verificar() {
 
   useEffect(() => {
     setGuardadas([]);
+    setIdGuardada("");
     setErrorGuardadas(null);
     if (!fuente?.familiaId || !columna) return;
     let vigente = true;
@@ -166,6 +168,7 @@ export default function Verificar() {
   function elegirGuardada(idDescripcion: string) {
     const g = guardadas.find((x) => x.id_descripcion === idDescripcion);
     if (!g) return;
+    setIdGuardada(idDescripcion);
     setDescripcion(g.descripcion);
     setOrigenDescripcion(g.datos_origen);
     setAlias(g.modelo_alias);
@@ -221,7 +224,9 @@ export default function Verificar() {
       : "Comprobando si la generación está disponible…"
     : !generacionOk
       ? "La generación no está disponible: faltan claves o el servicio no responde. Elija una descripción guardada o escriba una."
-      : !columna
+      : fuente && !fuente.familiaId
+        ? "La generación solo opera con tablas del corpus. Con un CSV subido, escriba la descripción."
+        : !columna
         ? "Elija una columna para generar."
         : !alias.trim()
           ? "Indique el alias del modelo generador."
@@ -265,7 +270,7 @@ export default function Verificar() {
               {fuente?.familiaId && (
                 <div>
                   <label htmlFor={`${id}-guardadas`} className={etiqueta}>Descripciones guardadas</label>
-                  <select id={`${id}-guardadas`} className={campo} defaultValue="" onChange={(e) => elegirGuardada(e.target.value)} disabled={guardadas.length === 0}>
+                  <select id={`${id}-guardadas`} className={campo} value={idGuardada} onChange={(e) => elegirGuardada(e.target.value)} disabled={guardadas.length === 0}>
                     <option value="" disabled>{guardadas.length === 0 ? "No hay descripciones guardadas para esta columna" : "Elija una descripción guardada"}</option>
                     {guardadas.map((g) => (
                       <option key={g.id_descripcion} value={g.id_descripcion}>{g.modelo_alias}: {g.descripcion.slice(0, 70)}</option>

@@ -35,7 +35,7 @@ function api(extra: Manejador = () => ({ estado: 404, cuerpo: { detalle: "no sim
   return simularApi((m, url, init) => {
     if (url === "/api/salud") return { cuerpo: salud };
     if (url === "/api/corpus") return { cuerpo: [{ familia_id: "fam1", archivo_id: "a1", n_filas: 100, n_columnas: 2 }] };
-    if (url === "/api/perfiles/fam1/columnas") return { cuerpo: COLUMNAS };
+    if (url === "/api/perfiles/corpus%3Afam1%3Aa1/columnas") return { cuerpo: COLUMNAS };
     if (url.startsWith("/api/descripciones?")) return { cuerpo: GUARDADAS };
     return extra(m, url, init);
   });
@@ -50,6 +50,27 @@ async function prepararColumna(user: ReturnType<typeof userEvent.setup>) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Verificar", () => {
+  it("pide las columnas del corpus con perfil_id corpus:familia:archivo", async () => {
+    const f = api();
+    const user = userEvent.setup();
+    await prepararColumna(user);
+    expect(f).toHaveBeenCalledWith("/api/perfiles/corpus%3Afam1%3Aa1/columnas", undefined);
+  });
+
+  it("con un CSV subido, Generar esta deshabilitado y explica que solo opera con tablas del corpus", async () => {
+    api((_m, url) => (url === "/api/perfil" ? { cuerpo: { perfil_id: "p1", n_filas: 3, n_columnas: 2, columnas: COLUMNAS, excluidas: [] } } : { estado: 404, cuerpo: {} }));
+    const user = userEvent.setup();
+    render(<Verificar />);
+    await user.click(await screen.findByRole("radio", { name: "Subir CSV" }));
+    await user.upload(screen.getByLabelText("Archivo CSV"), new File(["a,b"], "datos.csv", { type: "text/csv" }));
+    await user.click(screen.getByRole("button", { name: "Cargar archivo" }));
+    await user.selectOptions(await screen.findByLabelText("Columna"), "precio");
+    await user.type(screen.getByLabelText("Modelo generador"), "modelo_a");
+    const boton = screen.getByRole("button", { name: "Generar" });
+    expect(boton).toBeDisabled();
+    expect(boton).toHaveAccessibleDescription(/solo opera con tablas del corpus/i);
+  });
+
   it("con generacion no disponible, Generar esta deshabilitado y el motivo se asocia", async () => {
     api(undefined, { ...SALUD, generacion_disponible: false });
     const user = userEvent.setup();

@@ -28,6 +28,7 @@ export default function SelectorTabla({ onPerfil }: { onPerfil: (s: SeleccionPer
   // Corpus
   const [tablas, setTablas] = useState<TablaCorpus[] | null>(null);
   const [cargandoColumnas, setCargandoColumnas] = useState(false);
+  const [tablaElegida, setTablaElegida] = useState("");
 
   useEffect(() => {
     if (fuente !== "corpus" || tablas !== null) return;
@@ -60,12 +61,15 @@ export default function SelectorTabla({ onPerfil }: { onPerfil: (s: SeleccionPer
   }
 
   async function elegirTabla(familiaId: string) {
-    if (!familiaId) return;
+    const tabla = tablas?.find((t) => t.familia_id === familiaId);
+    if (!tabla) return;
+    setTablaElegida(familiaId);
     setCargandoColumnas(true);
     setError(null);
     try {
-      // Supuesto del contrato: para una tabla del corpus, perfil_id es su familia_id.
-      onPerfil({ perfilId: familiaId, familiaId, columnas: await listarColumnas(familiaId) });
+      // Plan 05, D3: las tablas del corpus usan perfil_id = corpus:<familia_id>:<archivo_id>.
+      const perfilId = `corpus:${tabla.familia_id}:${tabla.archivo_id}`;
+      onPerfil({ perfilId, familiaId: tabla.familia_id, columnas: await listarColumnas(perfilId) });
     } catch (e) {
       setError(aErrorApi(e));
     } finally {
@@ -138,7 +142,7 @@ export default function SelectorTabla({ onPerfil }: { onPerfil: (s: SeleccionPer
       ) : (
         <div>
           <label htmlFor={`${id}-tabla`} className={etiqueta}>Tabla</label>
-          <select id={`${id}-tabla`} className={campo} defaultValue="" onChange={(e) => void elegirTabla(e.target.value)} disabled={cargandoColumnas} aria-busy={cargandoColumnas}>
+          <select id={`${id}-tabla`} className={campo} value={tablaElegida} onChange={(e) => void elegirTabla(e.target.value)} disabled={cargandoColumnas} aria-busy={cargandoColumnas}>
             <option value="" disabled>Elija una tabla</option>
             {tablas.map((t) => (
               <option key={t.familia_id} value={t.familia_id}>
