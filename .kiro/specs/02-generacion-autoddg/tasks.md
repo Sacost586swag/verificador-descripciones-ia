@@ -8,11 +8,11 @@ Depende del spec 01 (perfiles, muestras y tablas normalizadas).
   - Cubre: GEN-001 · Toca: `tests/test_autoddg_pin.py` · Verifica: `python -m pytest tests/test_autoddg_pin.py -q`
 - [ ] **T02-03** [HUMANO] Leer el código del commit y documentar en `docs/autoddg_interfaz.md`: firma de `describe_dataset`, formato de `dataset_sample`, uso de la temperatura, métodos del cliente OpenAI que AutoDDG invoca, interfaz de `ClaudeCodeClient`, umbral y detección del muestreo interno, y cómo obtener la versión del modelo en Claude Code y Ollama.
   - Cubre: GEN-002, GEN-005, GEN-007 · Toca: `docs/autoddg_interfaz.md` · Verifica: revisión por pares del documento
-- [ ] **T02-04** Redactar `configs/prompts_es.yaml` con las cinco claves y el mensaje de sistema, y la nota sobre «Target length».
+- [x] **T02-04** Redactar `configs/prompts_es.yaml` con las cinco claves y el mensaje de sistema, y la nota sobre «Target length».
   - Cubre: GEN-002, GEN-003 · Toca: `configs/prompts_es.yaml` · Verifica: `python -m pytest tests/test_prompts_es.py -q`
 - [ ] **T02-05** [HUMANO] Revisar la redacción de los prompts en español (fidelidad al original, una sola columna objetivo, sin pistas sobre errores).
   - Cubre: GEN-002 · Toca: `configs/prompts_es.yaml` · Verifica: lectura y visto bueno del grupo; registrar en `docs/declaracion_uso_ia.md`
-- [ ] **T02-06** Módulo `prompts_es` con validación de claves, reemplazo y reescritura de `introduction` por columna. Prueba obligatoria de reemplazo.
+- [x] **T02-06** Módulo `prompts_es` con validación de claves, reemplazo y reescritura de `introduction` por columna. Prueba obligatoria de reemplazo.
   - Cubre: GEN-002, GEN-003 · Toca: `src/ia5/prompts_es.py`, `tests/test_prompts_es.py`, `tests/fixtures/FIXTURE_cliente_falso.py` · Verifica: `python -m pytest tests/test_prompts_es.py -q`
 - [x] **T02-07** Esquema y validador de `configs/models.yaml`.
   - Cubre: GEN-006, GEN-010 · Toca: `configs/models.yaml`, `src/ia5/config.py`, `tests/test_models_config.py` · Verifica: `python -m pytest tests/test_models_config.py -q`

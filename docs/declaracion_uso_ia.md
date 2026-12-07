@@ -39,7 +39,7 @@ Antes de enviar muestras a un modelo externo se eliminan columnas con RUC, cédu
 |---|---|---|---|---|---|
 | UIA-001 | (llenar) | Kiro IDE | Steering, specs y docs iniciales | No | No |
 | UIA-002 | 2026-12-05 | Claude Code | Spec 01: plan, módulos, pruebas, configuración, perfiles y muestras | No | No |
-| UIA-003 | 2026-12-06 | Claude Code | Spec 02: borrador de `docs/autoddg_interfaz.md` | No | No |
+| UIA-003 | 2026-12-06 | Claude Code | Spec 02: `docs/autoddg_interfaz.md` y código de generación, con `configs/prompts_es.yaml` | No | No |
 
 ## Entradas
 
@@ -80,7 +80,7 @@ Nota para quien llene esta entrada: los ejemplos de `docs/guia_anotacion.md` los
 | Sesión o enlace | (llenar) |
 | Rol | Asistente de desarrollo del spec 02 (generación con AutoDDG) |
 | Prompt | El encargo pidió ejecutar las tareas no humanas del plan `docs/superpowers/plans/2026-12-04-02-generacion-autoddg.md` con TDD, sin red, sin claves y sin llamadas reales a modelos. Tarea 1: leer el código instalado de AutoDDG (commit `f286ac6`) y documentar su interfaz con citas `archivo:línea`. Resumen fiel; el texto íntegro no está pegado aquí |
-| Resultado | `docs/autoddg_interfaz.md` (BORRADOR; revisión humana T02-03 pendiente). Ningún dato, etiqueta, métrica ni referencia fue generado. El DOI de AutoDDG viene del encargo y falta que una persona lo verifique |
+| Resultado | `docs/autoddg_interfaz.md` (BORRADOR; revisión humana T02-03 pendiente). Redacción de `configs/prompts_es.yaml`: traducción de los cinco segmentos y del mensaje de sistema de AutoDDG; revisión humana T02-05 pendiente. Ningún dato, etiqueta, métrica ni referencia fue generado. El DOI de AutoDDG viene del encargo y falta que una persona lo verifique |
 | Verificación por ejecución propia | (vacío: lo llena el grupo) |
 | Aporte del grupo | (vacío: lo llena el grupo) |
 

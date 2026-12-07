@@ -1,0 +1,37 @@
+# Prompts en español para AutoDDG (spec 02). Redacción del agente: revisión humana pendiente (T02-05).
+# Cada segmento conserva la función del original en inglés (docs/autoddg_interfaz.md §5).
+# AutoDDG aplica str.format a introduction ({dataset_sample}), profile_instruction ({dataset_profile}),
+# semantic_instruction ({semantic_profile}) y topic_instruction ({data_topic}): toda llave literal va duplicada.
+version: 1
+marcador_columna: "[[COLUMNA]]"   # lo sustituye aplicar_prompts por el nombre de la columna objetivo
+nota_longitud: >-
+  AutoDDG añade al final del prompt, dentro de su propio código, la línea en inglés
+  «Target length: approximately N words.». No se traduce porque no es un segmento reemplazable.
+system_message: |
+  Eres un asistente de un buscador de conjuntos de datos. Tu objetivo es mejorar la legibilidad de las descripciones de datos para quienes usan el buscador. Responde siempre en español.
+segmentos:
+  introduction: |
+    Responde la pregunta con la información siguiente.
+
+    La columna objetivo es: [[COLUMNA]]. Describe únicamente esa columna; no describas las demás columnas ni la tabla completa.
+
+    Primero, considera la muestra de la tabla, en formato CSV:
+
+    {dataset_sample}
+  profile_instruction: |
+    Además, el perfil estadístico de la tabla es el siguiente:
+
+    {dataset_profile}
+
+    Con base en este perfil, añade oraciones que enriquezcan la descripción de la columna objetivo.
+  semantic_instruction: |
+    Asimismo, el perfil semántico de las columnas de la tabla es el siguiente:
+    {semantic_profile}
+
+    Con base en esta información, añade oraciones sobre el perfil semántico en la descripción.
+  topic_instruction: |
+    Además, el tema de la tabla es: {data_topic}. Con base en este tema, añade oraciones que describan para qué pueden usarse estos datos.
+  closing_instruction: |
+    Pregunta: Con base en la información anterior y en los requisitos, redacta en español una descripción de la columna objetivo en oraciones. Usa solo oraciones naturales y legibles, sin formato especial.
+
+    Respuesta:
