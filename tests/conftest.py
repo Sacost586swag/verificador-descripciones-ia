@@ -52,7 +52,7 @@ def _rutas_reales_intactas():
 
 
 def escribir_escenario_04(raiz: Path, n_familias: int = 15, n_por_familia: int = 12, revisado: bool = True,
-                          origen: str = "fixture") -> dict:
+                          origen: str = "fixture", coherente: bool = False) -> dict:
     """Escribe en `raiz` un proyecto de juguete FIXTURE para el spec 04 y devuelve las listas generadas."""
     import numpy as np
     import pandas as pd
@@ -75,13 +75,16 @@ def escribir_escenario_04(raiz: Path, n_familias: int = 15, n_por_familia: int =
         for i in range(n_por_familia):
             col, mod = f"FIXTURE_C{i // len(modelos) + 1}", modelos[i % len(modelos)]
             y = int((i * 5 + fi) % 3 == 0)
+            if coherente:  # columnas del perfil de juguete y texto que depende de la etiqueta
+                col = ("PRECIO_USD", "FECHA_REGISTRO", "COMBUSTIBLE", "COD_ZONA")[(i // len(modelos)) % 4]
             ide = id_descripcion(fam, "FIXTURE_2024", col, mod, "con_perfil")
             descripciones.append({
                 "id_descripcion": ide, "familia_id": fam, "archivo_id": "FIXTURE_2024", "columna": col, "nombre_original": col,
                 "modelo_alias": mod, "modelo_id": mod, "modelo_version": None, "proveedor": None,
                 "temperatura_solicitada": None, "temperatura_efectiva": None, "condicion": "con_perfil",
                 "description_words": 100, "prompt": "FIXTURE prompt", "system_message": "FIXTURE sistema",
-                "descripcion": f"FIXTURE descripción {fam} {col} {mod}", "estado": "ok", "mensaje_error": None, "intentos": 1,
+                "descripcion": (f"{D_ERR if y else D_OK} Registro {chr(65 + i % 5)}" if coherente
+                                else f"FIXTURE descripción {fam} {col} {mod}"), "estado": "ok", "mensaje_error": None, "intentos": 1,
                 "fecha_utc": "2026-01-01T00:00:00+00:00", "autoddg_commit": "FIXTURE", "autoddg_muestreo": False,
                 "semilla_muestra": 42, "piloto": False, "analisis": True, "datos_origen": origen})
             x = {c: float(rng.random()) for c in COLUMNAS_X}
@@ -119,6 +122,12 @@ def escribir_escenario_04(raiz: Path, n_familias: int = 15, n_por_familia: int =
     cfg["revision"] = ({"estado": "revisado", "revisado_por": "FIXTURE_persona", "fecha": "2026-01-01"} if revisado
                        else {"estado": "POR REVISAR", "revisado_por": None, "fecha": None})
     (raiz / "configs/entrenamiento.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    if coherente:  # reglas y features salen del código real, no de números sueltos: así `reproduce` puede regenerarlos
+        from ia5.rasgos import ejecutar_features
+        from ia5.reglas import ejecutar_rules
+        shutil.copy(RAIZ / "configs" / "reglas.yaml", raiz / "configs" / "reglas.yaml")
+        assert Path.cwd().resolve() == Path(raiz).resolve(), "el escenario coherente se escribe con cwd = raiz"
+        assert ejecutar_rules() == 0 and ejecutar_features() == 0
     return {"familias": familias, "modelos": list(modelos), "n_por_familia": n_por_familia}
 
 

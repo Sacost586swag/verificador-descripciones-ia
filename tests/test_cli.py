@@ -22,9 +22,14 @@ def test_help_lista_15(capsys):
     assert list(SUBCOMANDOS) == NOMBRES
 
 
-def test_stub_no_implementado(capsys):
+def test_ningun_subcomando_queda_sin_implementar(tmp_path, monkeypatch, capsys):
+    """Los 15 subcomandos del contrato están conectados: sin datos fallan con un mensaje propio, nunca con «no implementado»."""
+    monkeypatch.chdir(tmp_path)
+    for sub in ("rules", "features", "split", "augment", "train", "evaluate", "figures", "reproduce", "merge-annotations"):
+        main([sub])
+    assert "no implementado" not in capsys.readouterr().err
     assert main(["reproduce"]) == 1
-    assert "no implementado" in capsys.readouterr().err
+    assert "faltan entradas versionadas" in capsys.readouterr().err
 
 
 def test_modulo_ejecutable():

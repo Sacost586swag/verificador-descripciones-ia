@@ -34,7 +34,7 @@ Depende de los specs 01 a 04 para datos reales. Las primeras tareas se pueden ha
   - Cubre: INT-015 · Toca: `web/tests/`, `web/package.json` · Verifica: `npm --prefix web test`
 - [x] **T05-16** Servir `web/dist` desde FastAPI y comando de arranque único (`python -m ia5.api`).
   - Cubre: INT-018 · Toca: `src/ia5/api/app.py`, `README.md` · Verifica: `npm --prefix web run build`, luego `python -m ia5.api` y abrir `http://127.0.0.1:8000`
-- [ ] **T05-17** Medir el tiempo de `/api/verificar` en una columna del corpus y registrar el resultado en `docs/medidas_interfaz.md`.
+- [x] **T05-17** Medir el tiempo de `/api/verificar` en una columna del corpus y registrar el resultado en `docs/medidas_interfaz.md`.
   - Cubre: INT-017 · Toca: `docs/medidas_interfaz.md` · Verifica: ejecutar tres veces la petición de verificación y anotar los tiempos medidos
 - [ ] **T05-18** [HUMANO] Ensayar la demo sin claves y sin red con descripciones reales ya guardadas: subir un CSV, verificar una columna del corpus, ver Resultados y anotar un ítem. Reportar fallos.
   - Cubre: INT-006, INT-009, INT-010, MAT-16 · Toca: `docs/guion_demo.md` · Verifica: ejecución manual con la red desactivada

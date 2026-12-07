@@ -308,6 +308,8 @@ def seleccionar_sinteticos(sint: pd.DataFrame, n_positivos: int, proporcion: flo
 
 
 def comando_train(args) -> int:
+    """`args.dir_modelos` (opcional) permite a `reproduce --retrain` entrenar en un directorio temporal."""
+    dir_modelos = Path(getattr(args, "dir_modelos", None) or DIR_MODELOS)
     try:
         cfg, split = cargar_entrenamiento(), cargar_split()
         fuga = validar_sin_fuga(split)
@@ -324,7 +326,7 @@ def comando_train(args) -> int:
         ids_real = list(df_train["id_descripcion"])
         if not getattr(args, "con_aumento", False):
             res = entrenar(df_train, split, cfg)
-            guardar_modelos(res, split, DIR_MODELOS, "base", ids_real, ids_real, origen, cfg["semilla"])
+            guardar_modelos(res, split, dir_modelos, "base", ids_real, ids_real, origen, cfg["semilla"])
             _imprimir(res, "base")
             return 0
         if not RUTA_SINTETICOS.exists():
@@ -339,7 +341,7 @@ def comando_train(args) -> int:
                 if nombre not in mejor or (r["f1_oof"] or -1) > (mejor[nombre][0]["f1_oof"] or -1):
                     mejor[nombre] = (r, prop, sel)
         for nombre, (r, prop, sel) in mejor.items():
-            guardar_modelos({nombre: r}, split, DIR_MODELOS, "aug", ids_real, ids_real + list(sel["id_descripcion"]), origen,
+            guardar_modelos({nombre: r}, split, dir_modelos, "aug", ids_real, ids_real + list(sel["id_descripcion"]), origen,
                             cfg["semilla"], {"proporcion_aumento": prop, "n_sinteticos": int(len(sel))})
         _imprimir({n: m[0] for n, m in mejor.items()}, "aug")
     except (ErrorConfig, ErrorParticion, ErrorDatos, ErrorRegistro, ErrorVersion, OSError) as e:

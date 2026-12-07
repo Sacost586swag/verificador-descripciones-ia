@@ -7,7 +7,6 @@ import json
 import logging
 from pathlib import Path
 
-from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -68,6 +67,7 @@ def _generacion_disponible() -> bool:
 
 
 def crear_app() -> FastAPI:
+    from dotenv import load_dotenv  # diferido: ningún módulo importa dotenv al cargarse (lo vigila test_guardas_generacion)
     load_dotenv()  # las claves viven solo en .env; nunca se devuelven
     app = FastAPI(title="IA5: verificador de descripciones generadas por IA", version=_version())
     app.add_middleware(CORSMiddleware, allow_origins=list(ajustes.ORIGENES_CORS), allow_methods=["GET", "POST"],
@@ -94,6 +94,3 @@ def crear_app() -> FastAPI:
     if (dist / "index.html").exists():  # tras las rutas /api: un solo comando sirve la API y la interfaz (INT-018)
         app.mount("/", StaticFiles(directory=str(dist), html=True), name="web")
     return app
-
-
-app = crear_app()

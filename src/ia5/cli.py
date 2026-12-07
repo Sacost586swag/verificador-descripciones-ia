@@ -36,6 +36,7 @@ OPCIONES = {
     "predict": (("--familia", False), ("--csv", False), ("--columna", False), ("--descripcion", False), ("--verificador", False),
                 ("--unidad", False)),
     "evaluate": (("--parcial", True),),
+    "reproduce": (("--check", True), ("--retrain", True), ("--actualizar", True)),
     "annotation-sheet": (("--anotador", False), ("--piloto", True), ("--doble", True)),
     "generate": (("--piloto", True), ("--condicion", False), ("--columnas", False), ("--si", True),
                  ("--comprobar-clientes", True), ("--verificar", True), ("--congelar", False), ("--forzar", True)),
@@ -234,6 +235,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.subcomando == "split":
         from ia5.particion import comando_split
         return comando_split(args)
+    if args.subcomando == "reproduce":
+        from ia5.reproducir import comando_reproduce
+        return comando_reproduce(args)
     if args.subcomando == "predict":
         from ia5.prediccion import comando_predict
         return comando_predict(args)

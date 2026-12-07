@@ -550,6 +550,8 @@ def escribir_reportes(metricas: dict, df_errores: pd.DataFrame, raiz: Path = Pat
         _escribir(rep / "tablas" / f"{nombre}.md", lambda p, c=cols, f=filas: p.write_text(_tabla_md(c, f), encoding="utf-8", newline="\n"))
     _escribir(rep / "matriz_confusion.md", lambda p: p.write_text(generar_matriz_md(metricas), encoding="utf-8", newline="\n"))
     _escribir(rep / "analisis_errores.csv", lambda p: df_errores.to_csv(p, index=False, lineterminator="\n"))
+    from ia5.fuentes import escribir_fuentes_md  # import tardío: fuentes importa config, que evaluacion ya usa
+    escribir_fuentes_md(raiz)
     man = manifiesto(raiz)
     _escribir(rep / "manifiesto.json", lambda p: p.write_text(json.dumps(man, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
                                                               encoding="utf-8", newline="\n"))
@@ -574,40 +576,45 @@ def _fuentes() -> list:
             for f in cfg["familias"] if not f.get("excluida")]
 
 
+def calcular_evaluacion(parcial: bool = False, dir_modelos: Path = DIR_MODELOS) -> tuple[dict, pd.DataFrame]:
+    """Todas las guardas y el cálculo, sin escribir nada. Lo usan `evaluate` y `reproduce`."""
+    dir_modelos = Path(dir_modelos)
+    cfg, split = cargar_entrenamiento(), cargar_split()
+    df = cargar_conjunto(parcial=parcial)
+    exigir_datos_reales(df)
+    fuga = validar_sin_fuga(split)
+    if fuga:
+        raise ErrorParticion("; ".join(fuga))
+    if not split["congelado"]:
+        raise ErrorEvaluacion("configs/split.yaml no está congelado: ejecute `python -m ia5 split --congelar` antes de evaluar")
+    if hash_ids(r["id_descripcion"] for r in descripciones_analisis()) != split["hash_descripciones"]:
+        raise ErrorEvaluacion("las descripciones cambiaron desde que se congeló la partición")
+    if cfg["revision"]["estado"] != "revisado":
+        raise ErrorEvaluacion("configs/entrenamiento.yaml sigue POR REVISAR: una persona debe revisarlo antes de evaluar")
+    cal = (cargar_reglas().get("calibrado") or {}) if Path("configs/reglas.yaml").exists() else {}
+    if cal and not set(cal.get("familias_train", [])) <= set(split["familias_train"]):
+        raise ErrorEvaluacion("las reglas se calibraron con familias que no son de entrenamiento")
+    ruta_meta = dir_modelos / "metadatos.json"
+    if not ruta_meta.exists():
+        raise ErrorEvaluacion("no hay modelos: ejecute `python -m ia5 train`")
+    hash_real = hash_entrenamiento(filas_entrenamiento(df, split)["id_descripcion"])
+    modelos = {}
+    for n in json.loads(ruta_meta.read_text(encoding="utf-8")):
+        pipe, meta = cargar_modelo(n, dir_modelos)
+        if meta["datos_origen"] != "real":
+            raise ErrorEvaluacion(f"{n} se entrenó con datos no reales")
+        if meta["hash_split"] != split["hash_descripciones"] or meta["hash_entrenamiento_real"] != hash_real:
+            raise ErrorEvaluacion(f"{n} no corresponde a esta partición o a estos datos de entrenamiento; reentrene")
+        modelos[n] = (pipe, meta)
+    mejor_ruta = dir_modelos / "mejor_modelo.json"
+    mejor = json.loads(mejor_ruta.read_text(encoding="utf-8"))["nombre"] if mejor_ruta.exists() else None
+    return construir_metricas(df, split, modelos, cfg, parcial, mejor, _fuentes())
+
+
 def comando_evaluate(args) -> int:
-    """Orden: cargar → guardas → modelos → métricas en memoria → escribir todo al final. Un fallo previo no toca `reports/`."""
+    """Un fallo antes de escribir deja `reports/` intacto."""
     try:
-        cfg, split = cargar_entrenamiento(), cargar_split()
-        df = cargar_conjunto(parcial=bool(getattr(args, "parcial", False)))
-        exigir_datos_reales(df)
-        fuga = validar_sin_fuga(split)
-        if fuga:
-            raise ErrorParticion("; ".join(fuga))
-        if not split["congelado"]:
-            raise ErrorEvaluacion("configs/split.yaml no está congelado: ejecute `python -m ia5 split --congelar` antes de evaluar")
-        if hash_ids(r["id_descripcion"] for r in descripciones_analisis()) != split["hash_descripciones"]:
-            raise ErrorEvaluacion("las descripciones cambiaron desde que se congeló la partición")
-        if cfg["revision"]["estado"] != "revisado":
-            raise ErrorEvaluacion("configs/entrenamiento.yaml sigue POR REVISAR: una persona debe revisarlo antes de evaluar")
-        cal = (cargar_reglas().get("calibrado") or {}) if Path("configs/reglas.yaml").exists() else {}
-        if cal and not set(cal.get("familias_train", [])) <= set(split["familias_train"]):
-            raise ErrorEvaluacion("las reglas se calibraron con familias que no son de entrenamiento")
-        ruta_meta = DIR_MODELOS / "metadatos.json"
-        if not ruta_meta.exists():
-            raise ErrorEvaluacion("no hay modelos: ejecute `python -m ia5 train`")
-        nombres = list(json.loads(ruta_meta.read_text(encoding="utf-8")))
-        hash_real = hash_entrenamiento(filas_entrenamiento(df, split)["id_descripcion"])
-        modelos = {}
-        for n in nombres:
-            pipe, meta = cargar_modelo(n)
-            if meta["datos_origen"] != "real":
-                raise ErrorEvaluacion(f"{n} se entrenó con datos no reales")
-            if meta["hash_split"] != split["hash_descripciones"] or meta["hash_entrenamiento_real"] != hash_real:
-                raise ErrorEvaluacion(f"{n} no corresponde a esta partición o a estos datos de entrenamiento; reentrene")
-            modelos[n] = (pipe, meta)
-        mejor_ruta = DIR_MODELOS / "mejor_modelo.json"
-        mejor = json.loads(mejor_ruta.read_text(encoding="utf-8"))["nombre"] if mejor_ruta.exists() else None
-        metricas, errores = construir_metricas(df, split, modelos, cfg, bool(getattr(args, "parcial", False)), mejor, _fuentes())
+        metricas, errores = calcular_evaluacion(bool(getattr(args, "parcial", False)))
         escribir_reportes(metricas, errores, Path("."))
     except (ErrorConfig, ErrorParticion, ErrorDatos, ErrorEvaluacion, ErrorRegistro, ErrorVersion, OSError, KeyError) as e:
         print(f"evaluate: {e}", file=sys.stderr)

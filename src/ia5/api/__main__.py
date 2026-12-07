@@ -5,7 +5,7 @@ import uvicorn
 
 
 def main() -> None:
-    uvicorn.run("ia5.api.app:app", host="127.0.0.1", port=int(os.environ.get("IA5_PUERTO", "8000")), log_level="info")
+    uvicorn.run("ia5.api.app:crear_app", factory=True, host="127.0.0.1", port=int(os.environ.get("IA5_PUERTO", "8000")), log_level="info")
 
 
 if __name__ == "__main__":
