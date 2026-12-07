@@ -67,3 +67,9 @@ def test_rules_enie_plegada_solo_con_h5_confirmada(corpus_tmp):
     ruta.write_text(json.dumps({"anios": [], "hipotesis": [{"id": "H5", "estado": "confirmada"}]}), encoding="utf-8")
     from ia5.reglas import _plegar_enie
     assert _plegar_enie("FIXTURE_matriculas") is True and _plegar_enie("FIXTURE_ventas") is False
+
+
+def test_rules_y_features_sin_descripciones_no_escriben(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    assert main(["rules"]) == 1 and main(["features"]) == 1
+    assert "descripciones" in capsys.readouterr().err and not (tmp_path / "data").exists()

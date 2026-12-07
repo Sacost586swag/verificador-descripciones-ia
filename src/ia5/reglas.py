@@ -220,6 +220,9 @@ def ejecutar_rules(ruta_salida: Path = Path("data/features/reglas.jsonl")) -> in
         units = cargar_units() if Path("configs/units.yaml").exists() else {}  # sin units.yaml: ninguna unidad confirmada
         regs = sorted((r for r in ultimo_por_id(leer_descripciones()).values() if r["estado"] == "ok"),
                       key=lambda r: r["id_descripcion"])
+        if not regs:
+            print("rules: no hay descripciones con estado ok en data/descriptions/descriptions.jsonl", file=sys.stderr)
+            return 1
         lineas = []
         for r in regs:
             c = _caso(r, units)

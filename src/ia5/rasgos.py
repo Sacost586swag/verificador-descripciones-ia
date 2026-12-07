@@ -90,6 +90,9 @@ def ejecutar_features(ruta_salida: Path = Path("data/features/features.csv")) ->
         cfg = cargar_reglas()
         units = cargar_units() if Path("configs/units.yaml").exists() else {}
         regs = sorted((r for r in ultimo_por_id(leer_descripciones()).values() if r["estado"] == "ok"), key=lambda r: r["id_descripcion"])
+        if not regs:
+            print("features: no hay descripciones con estado ok en data/descriptions/descriptions.jsonl", file=sys.stderr)
+            return 1
         filas = []
         for r in regs:
             c = _caso(r, units)
