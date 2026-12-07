@@ -22,7 +22,7 @@ Depende del spec 01 (perfiles, muestras y tablas normalizadas).
   - Cubre: GEN-006, GEN-007, GEN-010 · Toca: `src/ia5/clientes.py`, `tests/test_clientes.py` · Verifica: `python -m pytest tests/test_clientes.py -q`
 - [x] **T02-10** Construcción de entradas: tabla normalizada sin columnas excluidas, muestra de 20 filas y perfil de AutoDDG con caché.
   - Cubre: GEN-004, GEN-005 · Toca: `src/ia5/generacion.py`, `tests/test_entradas.py` · Verifica: `python -m pytest tests/test_entradas.py -q`
-- [ ] **T02-11** Verificación de datos personales previa a cada llamada.
+- [x] **T02-11** Verificación de datos personales previa a cada llamada.
   - Cubre: GEN-013 · Toca: `src/ia5/generacion.py`, `src/ia5/exclusion.py`, `tests/test_datos_personales.py` · Verifica: `python -m pytest tests/test_datos_personales.py -q`
 - [x] **T02-12** Registro `descriptions.jsonl`: esquema, escritura atómica, `id_descripcion`.
   - Cubre: GEN-008, GEN-016 · Toca: `src/ia5/registro.py`, `tests/test_registro.py` · Verifica: `python -m pytest tests/test_registro.py -q`

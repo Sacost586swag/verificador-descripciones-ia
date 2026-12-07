@@ -2,13 +2,18 @@ import hashlib
 import importlib.metadata as md
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
 
+from ia5.clientes import temperatura_efectiva, version_modelo
+from ia5.exclusion import _CORREO, texto_tiene_dato_personal
 from ia5.muestreo import ruta_muestra
-from ia5.normalizacion import leer_csv, ruta_procesado
+from ia5.normalizacion import clave_canonica, leer_csv, ruta_procesado
 from ia5.perfilado import cargar_perfil
+from ia5.prompts_es import aplicar_prompts
+from ia5.registro import id_descripcion
 
 
 def commit_autoddg() -> str | None:
@@ -73,3 +78,53 @@ def construir_entradas(familia_id: str, archivo_id: str, autoddg) -> dict:
     perfil = perfil_autoddg(autoddg, df, familia_id, archivo_id)
     return {"muestra": muestra, "texto_muestra": muestra_como_entrada(muestra), "texto_perfil": perfil["texto_perfil"],
             "notas": perfil["notas"], "muestreo": perfil["muestreo"], "columnas": columnas}
+
+
+_PATRONES_PERSONALES = (("ruc", r"(?<!\d)\d{13}(?!\d)"), ("cedula", r"(?<!\d)\d{10}(?!\d)"), ("correo", _CORREO))
+
+
+def revisar_datos_personales(texto: str, columnas_excluidas: list[str]) -> str | None:
+    """Motivo por el que `texto` no puede salir de la máquina (nunca el valor), o None si está limpio."""
+    for nombre in columnas_excluidas:
+        for candidato in {nombre, clave_canonica(nombre)}:
+            if candidato and re.search(rf"(?<![A-Za-z0-9_]){re.escape(candidato)}(?![A-Za-z0-9_])", texto):
+                return f"columna_excluida:{nombre}"
+    if texto_tiene_dato_personal(texto):
+        return next((f"patron:{n}" for n, rx in _PATRONES_PERSONALES if re.search(rx, texto)), "patron:desconocido")
+    return None
+
+
+def prompt_final(autoddg, entradas: dict, use_profile: bool) -> str:
+    """El prompt que AutoDDG enviará, calculado SIN llamar al cliente (usa `_generate_prompt`, privado:
+    test_prompt_final_es_el_que_arma_autoddg falla si cambia)."""
+    return autoddg.description_generator._generate_prompt(
+        dataset_sample=entradas["texto_muestra"], dataset_profile=entradas["texto_perfil"], use_profile=use_profile)
+
+
+def describir_columna(autoddg, modelo: dict, cfg: dict, prompts: dict, entradas: dict, col: dict, condicion: str, *,
+                      registrador=None, piloto: bool = False, datos_origen: str = "real", columnas_excluidas=()) -> dict:
+    """Una descripción: revisa datos personales ANTES de llamar y devuelve el registro (el llamador lo escribe)."""
+    use_profile = condicion == "con_perfil"
+    aplicar_prompts(autoddg, prompts, col["columna"])
+    sistema = prompts["system_message"].strip()
+    prompt = prompt_final(autoddg, entradas, use_profile)
+    reg = {
+        "id_descripcion": id_descripcion(col["familia_id"], col["archivo_id"], col["columna"], modelo["alias"], condicion),
+        "familia_id": col["familia_id"], "archivo_id": col["archivo_id"], "columna": col["columna"],
+        "nombre_original": col["nombre_original"], "modelo_alias": modelo["alias"], "modelo_id": modelo["model_id"],
+        "modelo_version": None, "proveedor": modelo["cliente"], "temperatura_solicitada": cfg["temperatura"],
+        "temperatura_efectiva": temperatura_efectiva(modelo, cfg["temperatura"]), "condicion": condicion,
+        "description_words": cfg["description_words"], "prompt": prompt, "system_message": sistema, "descripcion": "",
+        "estado": "ok", "mensaje_error": None, "intentos": 0, "fecha_utc": None, "autoddg_commit": commit_autoddg(),
+        "autoddg_muestreo": entradas["muestreo"] if use_profile else None, "semilla_muestra": cfg["semilla_muestra"],
+        "piloto": piloto, "analisis": True, "datos_origen": datos_origen,
+    }
+    motivo = revisar_datos_personales(f"{sistema}\n{prompt}", list(columnas_excluidas))
+    if motivo:
+        reg.update(prompt="", estado="omitido_datos_personales", mensaje_error=motivo)
+    else:
+        reg["intentos"] = 1
+        _, reg["descripcion"] = autoddg.describe_dataset(entradas["texto_muestra"], entradas["texto_perfil"], use_profile=use_profile)
+        reg["modelo_version"] = version_modelo(modelo, registrador)
+    reg["fecha_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return reg
