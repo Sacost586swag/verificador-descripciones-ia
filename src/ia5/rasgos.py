@@ -1,8 +1,14 @@
 """Features `x_*` contra el perfil de verdad (spec 03). Deterministas; no usan etiquetas, modelo, condición ni fecha de generación."""
+import csv
 import re
+import sys
+from pathlib import Path
 
 from ia5.afirmaciones import extraer_afirmaciones
-from ia5.reglas import coincide, evaluar_reglas, fecha_fuera
+from ia5.config import ErrorConfig, cargar_reglas, cargar_units
+from ia5.normalizacion import _escribir
+from ia5.registro import ErrorRegistro, leer_descripciones, ultimo_por_id
+from ia5.reglas import _caso, coincide, evaluar_reglas, fecha_fuera
 from ia5.tipos import TIPOS_LOGICOS
 
 COLUMNAS_META = ("id_descripcion", "familia_id", "columna_id", "modelo_alias", "datos_origen", "sintetico")
@@ -77,3 +83,31 @@ def calcular_rasgos(descripcion: str, perfil: dict, columna: str, unidad: dict |
         "x_cardinalidad": col["n_unicos"], "x_cardinalidad_rel": col["n_unicos"] / perfil["n_filas"] if perfil["n_filas"] else 0.0,
     }
     return {k: x[k] for k in COLUMNAS_X}
+
+
+def ejecutar_features(ruta_salida: Path = Path("data/features/features.csv")) -> int:
+    try:
+        cfg = cargar_reglas()
+        units = cargar_units() if Path("configs/units.yaml").exists() else {}
+        regs = sorted((r for r in ultimo_por_id(leer_descripciones()).values() if r["estado"] == "ok"), key=lambda r: r["id_descripcion"])
+        filas = []
+        for r in regs:
+            c = _caso(r, units)
+            x = calcular_rasgos(c["descripcion"], c["perfil"], c["columna"], c["unidad"], cfg, c["plegar_enie"])
+            meta = {"id_descripcion": r["id_descripcion"], "familia_id": r["familia_id"],
+                    "columna_id": f"{r['familia_id']}:{r['columna']}", "modelo_alias": r["modelo_alias"],
+                    "datos_origen": r["datos_origen"], "sintetico": 0}
+            filas.append({**meta, **{k: v if isinstance(v, int) else f"{v:.6f}" for k, v in x.items()}})
+    except (ErrorConfig, ErrorRegistro, KeyError) as e:
+        print(f"features: {e}", file=sys.stderr)
+        return 1
+
+    def escribir(p: Path) -> None:
+        with p.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=COLUMNAS_META + COLUMNAS_X, lineterminator="\n")
+            w.writeheader()
+            w.writerows(filas)
+
+    _escribir(ruta_salida, escribir)
+    print(f"features: {len(filas)} descripciones -> {ruta_salida}")
+    return 0

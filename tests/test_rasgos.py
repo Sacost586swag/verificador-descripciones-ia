@@ -1,6 +1,12 @@
+import csv
+import json
+from pathlib import Path
+
 import pytest
 
+from ia5.cli import main
 from ia5.rasgos import COLUMNAS_META, COLUMNAS_X, calcular_rasgos
+from ia5.registro import id_descripcion
 from ia5.tipos import TIPOS_LOGICOS
 from tests.conftest import D_ERR, D_OK
 
@@ -62,3 +68,45 @@ def test_columnas_orden(perfil, cfg_reglas, unidad_usd):
 def test_rasgos_deterministas(perfil, cfg_reglas, unidad_usd):
     a = calcular_rasgos(D_ERR, perfil, "PRECIO_USD", unidad_usd, cfg_reglas)
     assert a == calcular_rasgos(D_ERR, perfil, "PRECIO_USD", unidad_usd, cfg_reglas)
+
+
+# --- comando features (T03-14)
+CSV = Path("data/features/features.csv")
+
+
+def leer_csv():
+    with CSV.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def test_features_csv_columnas(corpus_tmp):
+    assert main(["features"]) == 0
+    filas = leer_csv()
+    assert list(filas[0]) == list(COLUMNAS_META + COLUMNAS_X) and len(filas) == 10
+    assert {f["datos_origen"] for f in filas} == {"fixture"} and {f["sintetico"] for f in filas} == {"0"}
+    assert [f["id_descripcion"] for f in filas] == sorted(f["id_descripcion"] for f in filas)
+    assert {f["columna_id"] for f in filas} >= {"FIXTURE_matriculas:PRECIO_USD", "FIXTURE_ventas:COLOR_2"}
+    assert next(f for f in filas if f["columna_id"] == "FIXTURE_ventas:COLOR_2")["x_pct_nulos"] == "31.600000"
+
+
+def test_x_sin_modelo_condicion_fecha():
+    prohibidos = ("modelo", "condicion", "alias", "proveedor", "temperatura", "fecha_utc")
+    assert not [c for c in COLUMNAS_X if any(p in c for p in prohibidos)]
+
+
+def test_x_sin_modelo_invariante(corpus_tmp):
+    ruta = Path("data/descriptions/descriptions.jsonl")
+    base = json.loads(ruta.read_text(encoding="utf-8").splitlines()[0])
+    gemelo = {**base, "modelo_alias": "otro", "modelo_id": "OTRO", "condicion": "sin_perfil", "fecha_utc": "2030-01-01T00:00:00+00:00",
+              "id_descripcion": id_descripcion(base["familia_id"], base["archivo_id"], base["columna"], "otro", "sin_perfil")}
+    ruta.write_text(ruta.read_text(encoding="utf-8") + json.dumps(gemelo, ensure_ascii=False) + "\n", encoding="utf-8")
+    assert main(["features"]) == 0
+    a, b = (next(f for f in leer_csv() if f["id_descripcion"] == i) for i in (base["id_descripcion"], gemelo["id_descripcion"]))
+    assert a["modelo_alias"] != b["modelo_alias"] and all(a[c] == b[c] for c in COLUMNAS_X)
+
+
+def test_features_determinista(corpus_tmp):
+    assert main(["features"]) == 0
+    primera = CSV.read_bytes()
+    assert main(["features"]) == 0
+    assert CSV.read_bytes() == primera

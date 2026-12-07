@@ -211,6 +211,9 @@ def main(argv: list[str] | None = None) -> int:
         return _normalizar(args.familia, args.aceptar_cambio)
     if args.subcomando == "generate":
         return _generar(args)
+    if args.subcomando == "features":
+        from ia5.rasgos import ejecutar_features
+        return ejecutar_features()
     if args.subcomando == "rules":
         from ia5.reglas import ejecutar_calibrar, ejecutar_rules
         return ejecutar_calibrar() if args.calibrar else ejecutar_rules()

@@ -28,7 +28,7 @@ Depende de los specs 01 y 02. Las tareas de calibración dependen de la partici�
   - Cubre: VER-003, VER-009, MAT-08 · Toca: `src/ia5/reglas.py`, `src/ia5/cli.py`, `tests/test_reglas_cli.py` · Verifica: `python -m pytest tests/test_reglas_cli.py -q`
 - [ ] **T03-13** Features `x_*` con sus pruebas. [HUMANO] debe confirmar antes la definición de `x_desv_rel_rango` (ver diseño).
   - Cubre: VER-010, MAT-04 · Toca: `src/ia5/rasgos.py`, `tests/test_rasgos.py` · Verifica: `python -m pytest tests/test_rasgos.py -q`
-- [ ] **T03-14** Comando `features` y prueba de ausencia de modelo, condición y fecha entre las columnas `x_*`.
+- [x] **T03-14** Comando `features` y prueba de ausencia de modelo, condición y fecha entre las columnas `x_*`.
   - Cubre: VER-010 · Toca: `src/ia5/rasgos.py`, `src/ia5/cli.py`, `tests/test_rasgos.py` · Verifica: `python -m pytest tests/test_rasgos.py -q -k "sin_modelo or columnas"`
 - [ ] **T03-15** `annotation-sheet`: hoja ciega barajada, clave aparte, resumen del perfil de verdad por ítem, selección del 20 % doble.
   - Cubre: VER-012, VER-013, VER-014 · Toca: `src/ia5/anotacion.py`, `src/ia5/cli.py`, `tests/test_anotacion.py` · Verifica: `python -m pytest tests/test_anotacion.py -q -k hoja`
