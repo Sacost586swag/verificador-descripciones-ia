@@ -90,6 +90,22 @@ def _rango_fechas(afs: list[dict], perfil: dict) -> dict:
     return _resultado("RANGO_FECHAS", activadas=activadas)
 
 
+def _unidades(afs: list[dict], unidad: dict | None) -> dict:
+    if unidad is None:  # sin unidad confirmada (datos.md) la regla no se evalúa
+        return _resultado("UNIDADES", evaluable=False)
+    esperado = f"{unidad['unidad']} x{_fmt(unidad['factor'])}"
+    activadas = []
+    for a in (a for a in afs if a["tipo"] == "unidad"):
+        if a["unidad_canonica"] != unidad["unidad"]:
+            regla_id = "UNIDADES.unidad"
+        elif a["factor"] != unidad["factor"]:
+            regla_id = "UNIDADES.escala"
+        else:
+            continue
+        activadas.append((regla_id, a, a["texto"], esperado, f"La unidad citada ({a['texto']}) difiere de la confirmada ({esperado})."))
+    return _resultado("UNIDADES", activadas=activadas)
+
+
 def evaluar_reglas(descripcion: str, perfil: dict, columna: str, unidad: dict | None, cfg_reglas: dict,
                    plegar_enie: bool = False) -> list[dict]:
     afs = extraer_afirmaciones(descripcion, cfg_reglas)
@@ -97,4 +113,5 @@ def evaluar_reglas(descripcion: str, perfil: dict, columna: str, unidad: dict | 
     resultados = {t: _resultado(t, evaluable=False) for t in TIPOS_ERROR}
     resultados["CIFRAS"] = _cifras(afs, perfil, col, cfg_reglas)
     resultados["RANGO_FECHAS"] = _rango_fechas(afs, perfil)
+    resultados["UNIDADES"] = _unidades(afs, unidad)
     return [resultados[t] for t in TIPOS_ERROR]

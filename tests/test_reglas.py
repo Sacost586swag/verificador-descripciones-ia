@@ -100,3 +100,24 @@ def test_rango_no_evaluable(perfil, cfg_reglas):
     p["columna_temporal_principal"] = None
     r = regla("RANGO_FECHAS", D_ERR, p, cfg_reglas)
     assert r["evaluable"] is False and r["activada"] is False
+
+
+def test_unidades_activada_miles(perfil, cfg_reglas, unidad_usd):
+    r = regla("UNIDADES", D_ERR, perfil, cfg_reglas, unidad=unidad_usd)
+    assert r["activada"] is True and r["regla_id"] == "UNIDADES.escala"
+    assert [f["texto"] for f in r["fragmentos"]] == ["miles de dólares"] and r["valor_esperado"] == "USD x1"
+
+
+def test_unidades_no_activada(perfil, cfg_reglas, unidad_usd):
+    r = regla("UNIDADES", D_OK, perfil, cfg_reglas, unidad=unidad_usd)
+    assert r["activada"] is False and r["evaluable"] is True
+
+
+def test_unidades_otra_moneda(perfil, cfg_reglas, unidad_usd):
+    r = regla("UNIDADES", "Precio en euros.", perfil, cfg_reglas, unidad=unidad_usd)
+    assert r["activada"] is True and r["regla_id"] == "UNIDADES.unidad"
+
+
+def test_unidades_no_confirmada(perfil, cfg_reglas):
+    r = regla("UNIDADES", D_ERR, perfil, cfg_reglas, unidad=None)
+    assert r["evaluable"] is False and r["activada"] is False
