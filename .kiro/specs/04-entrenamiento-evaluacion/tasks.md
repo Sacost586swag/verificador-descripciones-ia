@@ -2,9 +2,9 @@
 
 Depende de los specs 01, 02 y 03. Orden de ejecución sobre datos reales: `merge-annotations` → `split` → `rules --calibrar` (opcional) → `rules` → `features` → `augment` → `train` → `evaluate` → `figures`.
 
-- [ ] **T04-01** `configs/entrenamiento.yaml`: semilla, rejillas del árbol y del random forest, `B`, `n_repeats`, parámetros del aumento. Fijar los valores antes de mirar el test.
+- [x] **T04-01** `configs/entrenamiento.yaml`: semilla, rejillas del árbol y del random forest, `B`, `n_repeats`, parámetros del aumento. Fijar los valores antes de mirar el test.
   - Cubre: ENT-007, ENT-012, ENT-013 · Toca: `configs/entrenamiento.yaml`, `src/ia5/config.py`, `tests/test_entrenamiento_config.py` · Verifica: `python -m pytest tests/test_entrenamiento_config.py -q`
-- [ ] **T04-02** Partición por familias, pliegues y `split.yaml`, con la prueba de ausencia de familias compartidas.
+- [x] **T04-02** Partición por familias, pliegues y `split.yaml`, con la prueba de ausencia de familias compartidas.
   - Cubre: ENT-003, ENT-004, ENT-005, ENT-009, ENT-022, MAT-05 · Toca: `src/ia5/particion.py`, `src/ia5/cli.py`, `tests/test_particion.py` · Verifica: `python -m pytest tests/test_particion.py -q`
 - [ ] **T04-03** [HUMANO] Revisar la partición propuesta (familias de test, pesos, positivos por pliegue), decidir si Vehículos Nuevos queda siempre en entrenamiento y congelar con `--congelar`. Registrar la decisión en `docs/decision_particion.md`.
   - Cubre: ENT-003, ENT-009, MAT-05 · Toca: `configs/split.yaml`, `docs/decision_particion.md` · Verifica: `python -m ia5 split --congelar`
@@ -12,11 +12,11 @@ Depende de los specs 01, 02 y 03. Orden de ejecución sobre datos reales: `merge
   - Cubre: ENT-002, ENT-021, ENT-022, VER-018, MAT-03 · Toca: `src/ia5/entrenamiento.py`, `src/ia5/evaluacion.py`, `tests/test_guardas.py` · Verifica: `python -m pytest tests/test_guardas.py -q`
 - [ ] **T04-05** Líneas base: clase mayoritaria y verificador de reglas.
   - Cubre: ENT-006, MAT-08 · Toca: `src/ia5/evaluacion.py`, `tests/test_baselines.py` · Verifica: `python -m pytest tests/test_baselines.py -q`
-- [ ] **T04-06** Entrenamiento de árbol y random forest con `GridSearchCV` sobre pliegues precalculados.
+- [x] **T04-06** Entrenamiento de árbol y random forest con `GridSearchCV` sobre pliegues precalculados.
   - Cubre: ENT-007, ENT-010, MAT-01, MAT-06 · Toca: `src/ia5/entrenamiento.py`, `tests/test_entrenamiento.py` · Verifica: `python -m pytest tests/test_entrenamiento.py -q`
-- [ ] **T04-07** Umbral por F1 de `con_error` sobre predicciones OOF, con desempate al menor umbral.
+- [x] **T04-07** Umbral por F1 de `con_error` sobre predicciones OOF, con desempate al menor umbral.
   - Cubre: ENT-008, MAT-05 · Toca: `src/ia5/entrenamiento.py`, `tests/test_umbral.py` · Verifica: `python -m pytest tests/test_umbral.py -q`
-- [ ] **T04-08** Persistencia con `joblib`, `metadatos.json`, `mejor_modelo.json` y chequeo de versión.
+- [x] **T04-08** Persistencia con `joblib`, `metadatos.json`, `mejor_modelo.json` y chequeo de versión.
   - Cubre: ENT-019, ENT-024, MAT-06, MAT-11 · Toca: `src/ia5/entrenamiento.py`, `tests/test_persistencia.py` · Verifica: `python -m pytest tests/test_persistencia.py -q`
 - [ ] **T04-09** Métricas por clase y macro, y matriz absoluta y normalizada.
   - Cubre: ENT-011, MAT-07, MAT-09 · Toca: `src/ia5/evaluacion.py`, `tests/test_metricas.py` · Verifica: `python -m pytest tests/test_metricas.py -q`

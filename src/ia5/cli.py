@@ -31,6 +31,9 @@ OPCIONES = {
     "download": (("--familia", False), ("--aceptar-cambio", True)),
     "rules": (("--calibrar", True),),
     "merge-annotations": (("--piloto", True),),
+    "split": (("--congelar", True), ("--forzar", True), ("--motivo", False), ("--tolerancia", False), ("--n-familias-test", False)),
+    "train": (("--con-aumento", True), ("--parcial", True)),
+    "evaluate": (("--parcial", True),),
     "annotation-sheet": (("--anotador", False), ("--piloto", True), ("--doble", True)),
     "generate": (("--piloto", True), ("--condicion", False), ("--columnas", False), ("--si", True),
                  ("--comprobar-clientes", True), ("--verificar", True), ("--congelar", False), ("--forzar", True)),
@@ -226,5 +229,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.subcomando == "rules":
         from ia5.reglas import ejecutar_calibrar, ejecutar_rules
         return ejecutar_calibrar() if args.calibrar else ejecutar_rules()
+    if args.subcomando == "split":
+        from ia5.particion import comando_split
+        return comando_split(args)
     print(f"{args.subcomando}: no implementado", file=sys.stderr)
     return 1

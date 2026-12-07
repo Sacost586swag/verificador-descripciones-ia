@@ -353,3 +353,129 @@ def cargar_reglas(ruta: Path = Path("configs/reglas.yaml")) -> dict:
     if errores:
         raise ErrorConfig("\n".join(errores))
     return cfg
+
+
+# --- spec 04: entrenamiento y partición ---------------------------------------------------------------------
+_TIPOS_ERROR = ("RANGO_FECHAS", "UNIDADES", "VALOR_INEXISTENTE", "TIPO_COLUMNA", "CIFRAS")
+CLAVES_ARBOL = ("criterion", "max_depth", "min_samples_leaf", "min_samples_split", "class_weight", "ccp_alpha")
+CLAVES_BOSQUE = ("n_estimators", "max_depth", "min_samples_leaf", "max_features", "class_weight")
+ESTADOS_REVISION = ("POR REVISAR", "revisado")
+_PARTICION = (
+    ("n_familias_test", lambda v: _entero(v, 1), "un entero >= 1"),
+    ("proporcion_objetivo", lambda v: _numero(v, 1) and v > 0, "un número en (0, 1]"),
+    ("tolerancia", lambda v: _numero(v, 1), "un número entre 0 y 1"),
+    ("min_por_clase", lambda v: _entero(v, 1), "un entero >= 1"),
+    ("n_splits", lambda v: _entero(v, 2), "un entero >= 2"),
+    ("familias_no_test", _lista(_texto), "una lista de textos"),
+)
+
+
+def _errores_rejilla(errores: list[str], ruta: str, d, claves: tuple[str, ...]) -> None:
+    if not isinstance(d, dict):
+        errores.append(f"{ruta}: debe ser un mapa de listas")
+        return
+    for k in d:
+        if k not in claves:
+            errores.append(f"{ruta}.{k}: clave desconocida (válidas: {', '.join(claves)})")
+    for k in claves:
+        if k not in d:
+            errores.append(f"{ruta}.{k}: es obligatorio")
+        elif not isinstance(d[k], list) or not d[k]:
+            errores.append(f"{ruta}.{k}: debe ser una lista no vacía")
+
+
+def validar_entrenamiento(cfg: dict) -> list[str]:
+    errores: list[str] = []
+
+    def semilla(ruta, d):
+        if not isinstance(d, dict) or d.get("semilla") != 42 or isinstance(d.get("semilla"), bool):
+            errores.append(f"{ruta}: debe ser 42 (semilla fija del proyecto), no {d.get('semilla') if isinstance(d, dict) else d!r}")
+
+    if cfg.get("semilla") != 42 or isinstance(cfg.get("semilla"), bool):
+        errores.append(f"semilla: debe ser 42 (semilla fija del proyecto), no {cfg.get('semilla')!r}")
+    sc = cfg.get("scoring")
+    if not (isinstance(sc, dict) and sc.get("metrica") == "f1" and sc.get("pos_label") == "con_error"):
+        errores.append("scoring: debe ser {metrica: f1, pos_label: con_error}")
+    part = cfg.get("particion")
+    if not isinstance(part, dict):
+        errores.append("particion: es obligatorio y debe ser un mapa")
+    else:
+        for campo, ok, esperado in _PARTICION:
+            if campo not in part:
+                errores.append(f"particion.{campo}: es obligatorio")
+            elif not ok(part[campo]):
+                errores.append(f"particion.{campo}: debe ser {esperado}, no {part[campo]!r}")
+    _errores_rejilla(errores, "arbol_decision", cfg.get("arbol_decision"), CLAVES_ARBOL)
+    _errores_rejilla(errores, "random_forest", cfg.get("random_forest"), CLAVES_BOSQUE)
+    boot = cfg.get("bootstrap")
+    if not isinstance(boot, dict):
+        errores.append("bootstrap: es obligatorio y debe ser un mapa")
+    else:
+        if not _entero(boot.get("B"), 1):
+            errores.append(f"bootstrap.B: debe ser un entero >= 1, no {boot.get('B')!r}")
+        nivel = boot.get("nivel")
+        if not (_numero(nivel, 1) and 0 < nivel < 1):
+            errores.append(f"bootstrap.nivel: debe estar en (0, 1), no {nivel!r}")
+        semilla("bootstrap.semilla", boot)
+    perm = cfg.get("permutacion")
+    if not isinstance(perm, dict):
+        errores.append("permutacion: es obligatorio y debe ser un mapa")
+    else:
+        if not _entero(perm.get("n_repeats"), 1):
+            errores.append(f"permutacion.n_repeats: debe ser un entero >= 1, no {perm.get('n_repeats')!r}")
+        semilla("permutacion.semilla", perm)
+    aum = cfg.get("aumento")
+    if not isinstance(aum, dict):
+        errores.append("aumento: es obligatorio y debe ser un mapa")
+    else:
+        props = aum.get("proporciones")
+        if not (isinstance(props, list) and props and all(_numero(p, math.inf) and p > 0 for p in props)):
+            errores.append(f"aumento.proporciones: debe ser una lista de números > 0, no {props!r}")
+        tipos = aum.get("tipos")
+        if not (isinstance(tipos, list) and tipos and all(t in _TIPOS_ERROR for t in tipos)):
+            errores.append(f"aumento.tipos: debe ser una lista con valores de {_TIPOS_ERROR}, no {tipos!r}")
+        semilla("aumento.semilla", aum)
+    rev = cfg.get("revision")
+    if not (isinstance(rev, dict) and rev.get("estado") in ESTADOS_REVISION):
+        errores.append(f"revision.estado: debe ser uno de {ESTADOS_REVISION}")
+    elif rev["estado"] == "revisado" and not (_texto(rev.get("revisado_por")) and rev.get("fecha")):
+        errores.append("revision: con estado 'revisado' deben constar revisado_por y fecha")
+    return errores
+
+
+def cargar_entrenamiento(ruta: Path = Path("configs/entrenamiento.yaml")) -> dict:
+    cfg = cargar_yaml(ruta)
+    errores = validar_entrenamiento(cfg)
+    if errores:
+        raise ErrorConfig("\n".join(f"{ruta}: {e}" for e in errores))
+    return cfg
+
+
+def validar_split(split: dict) -> list[str]:
+    errores: list[str] = []
+    if split.get("semilla") != 42:
+        errores.append(f"semilla: debe ser 42, no {split.get('semilla')!r}")
+    if not isinstance(split.get("congelado"), bool):
+        errores.append("congelado: debe ser true o false")
+    for campo in ("familias_test", "familias_train"):
+        if not (isinstance(split.get(campo), list) and split[campo] and all(_texto(f) for f in split[campo])):
+            errores.append(f"{campo}: debe ser una lista no vacía de textos")
+    if not _texto(split.get("hash_descripciones")):
+        errores.append("hash_descripciones: es obligatorio")
+    plieg = split.get("pliegues")
+    if not (isinstance(plieg, list) and plieg and all(
+            isinstance(p, dict) and _lista(_texto)(p.get("familias_validacion")) and p.get("familias_validacion") for p in plieg)):
+        errores.append("pliegues: debe ser una lista de {pliegue, familias_validacion}")
+    if not isinstance(split.get("criterios"), dict):
+        errores.append("criterios: debe ser un mapa")
+    if not isinstance(split.get("historial", []), list):
+        errores.append("historial: debe ser una lista")
+    return errores
+
+
+def cargar_split(ruta: Path = Path("configs/split.yaml")) -> dict:
+    split = cargar_yaml(ruta)
+    errores = validar_split(split)
+    if errores:
+        raise ErrorConfig("\n".join(f"{ruta}: {e}" for e in errores))
+    return split
