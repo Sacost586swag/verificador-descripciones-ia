@@ -26,7 +26,7 @@ Depende del spec 01 (perfiles, muestras y tablas normalizadas).
   - Cubre: GEN-013 · Toca: `src/ia5/generacion.py`, `src/ia5/exclusion.py`, `tests/test_datos_personales.py` · Verifica: `python -m pytest tests/test_datos_personales.py -q`
 - [x] **T02-12** Registro `descriptions.jsonl`: esquema, escritura atómica, `id_descripcion`.
   - Cubre: GEN-008, GEN-016 · Toca: `src/ia5/registro.py`, `tests/test_registro.py` · Verifica: `python -m pytest tests/test_registro.py -q`
-- [ ] **T02-13** Orquestador `generate` con reanudación, reintentos, comprobación de idioma y estados de fallo.
+- [x] **T02-13** Orquestador `generate` con reanudación, reintentos, comprobación de idioma y estados de fallo.
   - Cubre: GEN-009, GEN-014, GEN-015 · Toca: `src/ia5/generacion.py`, `src/ia5/cli.py`, `tests/test_generacion.py` · Verifica: `python -m pytest tests/test_generacion.py -q`
 - [ ] **T02-14** Selección del piloto (20 columnas, semilla 42) y `generate --piloto`.
   - Cubre: GEN-011 · Toca: `src/ia5/piloto.py`, `tests/test_piloto.py` · Verifica: `python -m pytest tests/test_piloto.py -q`

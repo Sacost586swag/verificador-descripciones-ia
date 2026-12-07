@@ -20,7 +20,7 @@ class ClienteFalso:
     def _crear(self, **kwargs):
         self.llamadas.append(kwargs)
         r = self.respuestas[min(len(self.llamadas) - 1, len(self.respuestas) - 1)]
-        if isinstance(r, Exception):
+        if isinstance(r, BaseException):
             raise r
         return SimpleNamespace(
             model=self.modelo,

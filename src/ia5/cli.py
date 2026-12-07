@@ -2,14 +2,20 @@ import argparse
 import sys
 from pathlib import Path
 
-from ia5.config import ErrorConfig, cargar_sources, cargar_units, cargar_yaml, familias_admitidas, validar_sources
+from ia5.clientes import comprobar_clientes
+from ia5.config import (
+    ErrorConfig, cargar_models, cargar_sources, cargar_units, cargar_yaml, familias_admitidas, validar_sources,
+)
 from ia5.corpus import escribir_resumen, motivo_fuera, perfilar_familia, resumen_corpus
 from ia5.descarga import ErrorDescarga, FuenteExcluida, descargar
 from ia5.exclusion import ErrorIdentificador
 from ia5.normalizacion import (
     ErrorAlias, ErrorColumna, ErrorDecimal, ErrorFecha, ErrorLectura, diagnosticar, escribir_diagnostico, normalizar_familia,
 )
+from ia5.generacion import GeneracionAbortada, generar
 from ia5.perfilado import ruta_perfil
+from ia5.prompts_es import PromptsIncompatibles, cargar_prompts
+from ia5.registro import ErrorRegistro
 
 SUBCOMANDOS = (
     "download", "normalize", "profile", "generate", "rules", "annotation-sheet",
@@ -21,6 +27,8 @@ OPCIONES = {
     "profile": (("--validar-config", True), ("--resumen", True), ("--familia", False)),
     "normalize": (("--familia", False), ("--diagnostico", True), ("--aceptar-cambio", True)),
     "download": (("--familia", False), ("--aceptar-cambio", True)),
+    "generate": (("--piloto", True), ("--condicion", False), ("--columnas", False), ("--si", True),
+                 ("--comprobar-clientes", True), ("--verificar", True), ("--congelar", False), ("--forzar", True)),
 }
 
 
@@ -149,6 +157,25 @@ def _diagnosticar(familia_id: str) -> int:
     return 0
 
 
+def _generar(args) -> int:
+    from dotenv import load_dotenv
+
+    load_dotenv()  # claves solo desde .env (nunca versionado)
+    try:
+        cfg = cargar_models()
+        if args.comprobar_clientes:
+            for e in comprobar_clientes(cfg):
+                print(f"{e['alias']}: " + ("disponible" if e["disponible"] else "no disponible, falta " + ", ".join(e["falta"])))
+            return 0
+        condicion = args.condicion or cfg["condicion_generacion"]
+        limite = int(args.columnas) if args.columnas else None
+        generar(cfg, cargar_prompts(), condicion, piloto=args.piloto, columnas_limite=limite, confirmar=args.si)
+    except (ErrorConfig, GeneracionAbortada, PromptsIncompatibles, ErrorRegistro, ValueError) as e:
+        print(e, file=sys.stderr)
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _Parser(prog="ia5")
     sub = parser.add_subparsers(dest="subcomando", required=True)
@@ -170,5 +197,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.diagnostico:
             return _diagnosticar(args.familia or "vehiculos_nuevos")
         return _normalizar(args.familia, args.aceptar_cambio)
+    if args.subcomando == "generate":
+        return _generar(args)
     print(f"{args.subcomando}: no implementado", file=sys.stderr)
     return 1

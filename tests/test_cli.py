@@ -23,7 +23,7 @@ def test_help_lista_15(capsys):
 
 
 def test_stub_no_implementado(capsys):
-    assert main(["generate"]) == 1
+    assert main(["reproduce"]) == 1
     assert "no implementado" in capsys.readouterr().err
 
 
