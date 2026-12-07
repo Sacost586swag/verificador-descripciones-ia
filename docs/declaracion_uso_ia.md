@@ -40,6 +40,7 @@ Antes de enviar muestras a un modelo externo se eliminan columnas con RUC, cédu
 | UIA-001 | (llenar) | Kiro IDE | Steering, specs y docs iniciales | No | No |
 | UIA-002 | 2026-12-05 | Claude Code | Spec 01: plan, módulos, pruebas, configuración, perfiles y muestras | No | No |
 | UIA-003 | 2026-12-06 | Claude Code | Spec 02: `docs/autoddg_interfaz.md` y código de generación, con `configs/prompts_es.yaml` | No | No |
+| UIA-004 | 2026-12-06 | Claude Code (subagente Claude Sonnet) con skills de diseño | Spec 05, parte web: `web/`, `web/DESIGN.md`, pruebas Vitest y notas en `docs/trazabilidad.md` | No | No |
 
 ## Entradas
 
@@ -81,6 +82,19 @@ Nota para quien llene esta entrada: los ejemplos de `docs/guia_anotacion.md` los
 | Rol | Asistente de desarrollo del spec 02 (generación con AutoDDG) |
 | Prompt | El encargo pidió ejecutar las tareas no humanas del plan `docs/superpowers/plans/2026-12-04-02-generacion-autoddg.md` con TDD, sin red, sin claves y sin llamadas reales a modelos. Tarea 1: leer el código instalado de AutoDDG (commit `f286ac6`) y documentar su interfaz con citas `archivo:línea`. Resumen fiel; el texto íntegro no está pegado aquí |
 | Resultado | `docs/autoddg_interfaz.md` (BORRADOR; revisión humana T02-03 pendiente). Redacción de `configs/prompts_es.yaml`: traducción de los cinco segmentos y del mensaje de sistema de AutoDDG; revisión humana T02-05 pendiente. Ningún dato, etiqueta, métrica ni referencia fue generado. El DOI de AutoDDG viene del encargo y falta que una persona lo verifique |
+| Verificación por ejecución propia | (vacío: lo llena el grupo) |
+| Aporte del grupo | (vacío: lo llena el grupo) |
+
+### UIA-004
+
+| Campo | Contenido |
+|---|---|
+| Fecha | 2026-12-06 (fecha de registro de la entrada) |
+| Herramienta | Claude Code. Construcción por subagente Claude Sonnet 5.5, orquestado por Claude Opus 5.5. Skills de diseño invocadas: `ui-ux-pro-max` (búsqueda de sistema de diseño y dominios `ux`, `chart` y `gsap`), `impeccable` (modo Operate, `context`, `craft-floor`, capturas con `shot` y `detect`) y `design-taste-frontend` (solo reglas anti-plantilla). No hay skill GSAP independiente ni MCP ReactBits conectado, y no se sustituyeron |
+| Sesión o enlace | (llenar) |
+| Rol | Asistente de desarrollo de la parte web del spec 05 (tareas T05-09 a T05-15) y de la dirección de diseño de la interfaz |
+| Prompt | El encargo pidió construir `web/` (Vite, React, TypeScript estricto, Tailwind y Vitest) según el plan `docs/superpowers/plans/2026-12-04-05-api-interfaz.md`, tareas 9 a 16: andamiaje, cliente tipado, dirección de diseño, vistas Verificar, Resultados y Anotar, banner de ejemplo y pruebas sin red. Pidió aplicar las skills de diseño, sin librerías de animación ni de gráficos, sin inventar números y con la vista Anotar ciega. Después pidió una ola de arreglos tras la revisión (perfil del corpus, bloqueo de datos distintos de `real`, validación del formato de métricas, `ic95` anidado y límite de errores). Resumen fiel; el texto íntegro no está pegado aquí |
+| Resultado | `web/` con las tres vistas, los componentes `MatrizConfusion`, `FragmentoResaltado`, `TablaMetricas`, `BannerEjemplo` y `EstadoVacio`, cliente tipado, `web/DESIGN.md` con tokens y pares de contraste, y 83 pruebas Vitest sin red (datos de prueba rotulados `FIXTURE_`, nunca de `reports/`). Aprobación de dependencias web y dependencias de infraestructura en `docs/trazabilidad.md`, sección 6. Ningún dato, etiqueta, métrica ni referencia fue generado. Falta probar contra la API real, a 375 px y con lector de pantalla |
 | Verificación por ejecución propia | (vacío: lo llena el grupo) |
 | Aporte del grupo | (vacío: lo llena el grupo) |
 
