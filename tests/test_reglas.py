@@ -157,3 +157,45 @@ def test_valor_distancia_max(perfil, cfg_reglas):
     cfg = {**cfg_reglas, "distancia_max": 1}
     assert regla("VALOR_INEXISTENTE", "Valores como DIESELL.", perfil, cfg, "COMBUSTIBLE")["activada"] is False
     assert regla("VALOR_INEXISTENTE", "Valores como DIESELL.", perfil, cfg_reglas, "COMBUSTIBLE")["activada"] is True
+
+
+def test_tipo_trampa4(perfil, cfg_reglas):
+    texto = "Variable numérica continua; el promedio de la zona es 4,6."
+    r = regla("TIPO_COLUMNA", texto, perfil, cfg_reglas, "COD_ZONA")
+    assert r["activada"] is True and r["regla_id"] == "TIPO.declarado"
+    assert "numérica" in [f["texto"] for f in r["fragmentos"]]
+
+
+def test_tipo_media_de_codigo(perfil, cfg_reglas):
+    r = regla("TIPO_COLUMNA", "El promedio es 4,6.", perfil, cfg_reglas, "COD_ZONA")
+    assert r["activada"] is True and r["regla_id"] == "TIPO.media_codigo"
+    assert regla("TIPO_COLUMNA", "El promedio es 4,6.", perfil, cfg_reglas, "PRECIO_USD")["activada"] is False
+
+
+def test_tipo_codigo_compatible(perfil, cfg_reglas):
+    r = regla("TIPO_COLUMNA", "Código de zona del 1 al 9", perfil, cfg_reglas, "COD_ZONA")
+    assert r["activada"] is False and r["evaluable"] is True
+
+
+def test_tipo_categorica_ok(perfil, cfg_reglas):
+    assert regla("TIPO_COLUMNA", "Variable categórica.", perfil, cfg_reglas, "COMBUSTIBLE")["activada"] is False
+    assert regla("TIPO_COLUMNA", "Variable numérica.", perfil, cfg_reglas, "PRECIO_USD")["activada"] is False
+
+
+def test_tipo_fecha_en_categoria(perfil, cfg_reglas):
+    assert regla("TIPO_COLUMNA", "Es una fecha.", perfil, cfg_reglas, "COMBUSTIBLE")["activada"] is True
+
+
+def test_tipo_categorico_con_numerico_discreto(perfil, cfg_reglas):
+    p = copy.deepcopy(perfil)
+    p["columnas"][2].update(tipo_logico="numerico_discreto", n_unicos=5)
+    assert regla("TIPO_COLUMNA", "Variable categórica.", p, cfg_reglas, "COMBUSTIBLE")["activada"] is False
+    p["columnas"][2]["n_unicos"] = 500
+    assert regla("TIPO_COLUMNA", "Variable categórica.", p, cfg_reglas, "COMBUSTIBLE")["activada"] is True
+
+
+def test_tipo_no_evaluable(perfil, cfg_reglas):
+    p = copy.deepcopy(perfil)
+    p["columnas"][3]["es_codigo"] = None
+    r = regla("TIPO_COLUMNA", "Variable numérica.", p, cfg_reglas, "COD_ZONA")
+    assert r["evaluable"] is False and r["activada"] is False

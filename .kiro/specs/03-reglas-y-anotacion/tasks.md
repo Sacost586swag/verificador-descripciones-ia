@@ -22,7 +22,7 @@ Depende de los specs 01 y 02. Las tareas de calibración dependen de la partici�
   - Cubre: VER-003, VER-005 · Toca: `src/ia5/reglas.py`, `tests/test_reglas.py` · Verifica: `python -m pytest tests/test_reglas.py -q -k unidades`
 - [x] **T03-10** Regla VALOR_INEXISTENTE.
   - Cubre: VER-003, VER-006 · Toca: `src/ia5/reglas.py`, `tests/test_reglas.py` · Verifica: `python -m pytest tests/test_reglas.py -q -k valor`
-- [ ] **T03-11** Regla TIPO_COLUMNA con la matriz de compatibilidad y la trampa 4.
+- [x] **T03-11** Regla TIPO_COLUMNA con la matriz de compatibilidad y la trampa 4.
   - Cubre: VER-003, VER-007 · Toca: `src/ia5/reglas.py`, `tests/test_reglas.py` · Verifica: `python -m pytest tests/test_reglas.py -q -k tipo`
 - [ ] **T03-12** Comando `rules` con veredicto binario y salida `reglas.jsonl`.
   - Cubre: VER-003, VER-009, MAT-08 · Toca: `src/ia5/reglas.py`, `src/ia5/cli.py`, `tests/test_reglas_cli.py` · Verifica: `python -m pytest tests/test_reglas_cli.py -q`

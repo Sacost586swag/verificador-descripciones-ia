@@ -2,6 +2,7 @@
 from ia5.afirmaciones import extraer_afirmaciones, plegar
 from ia5.catalogo import TIPOS_ERROR
 from ia5.perfilado import columna_perfil
+from ia5.tipos import TIPOS_LOGICOS
 
 # palabra clave -> (regla_id, nombre del estadístico)
 _ESTADISTICOS = {"maximo": ("CIFRAS.max", "máximo"), "minimo": ("CIFRAS.min", "mínimo"), "conteo": ("CIFRAS.conteo", "conteo"),
@@ -129,6 +130,39 @@ def _valor_inexistente(afs: list[dict], col: dict, cfg: dict, plegar_enie: bool)
     return _resultado("VALOR_INEXISTENTE", activadas=activadas)
 
 
+COMPATIBILIDAD = {
+    "numerico": {"numerico_continuo", "numerico_discreto"},
+    "categorico": {"categorico", "booleano"},
+    "fecha": {"fecha"},
+    "texto": {"texto_libre", "categorico"},
+    "codigo": set(),  # solo una columna con es_codigo es compatible con «código»
+    "booleano": {"booleano"},
+}
+
+
+def _tipo_columna(afs: list[dict], col: dict, cfg: dict) -> dict:
+    if col["tipo_logico"] not in TIPOS_LOGICOS or not isinstance(col["es_codigo"], bool):
+        return _resultado("TIPO_COLUMNA", evaluable=False)
+    activadas = []
+    for a in (a for a in afs if a["tipo"] == "tipo"):
+        d = a["tipo_declarado"]
+        if col["es_codigo"]:
+            ok = d in ("codigo", "categorico")
+        else:
+            ok = col["tipo_logico"] in COMPATIBILIDAD[d] or (
+                d == "categorico" and col["tipo_logico"] == "numerico_discreto" and col["n_unicos"] <= cfg["max_unicos_discreto_categorico"])
+        if not ok:
+            activadas.append(("TIPO.declarado", a, a["texto"], col["tipo_logico"] + (" (código)" if col["es_codigo"] else ""),
+                              f"La descripción declara la columna como «{a['texto']}», pero el perfil la tiene como {col['tipo_logico']}"
+                              + (" y es un código" if col["es_codigo"] else "") + "."))
+    if col["es_codigo"]:
+        for a in afs:
+            if a["tipo"] == "numero" and a["palabra_clave"] in ("media", "mediana", "desviacion"):
+                activadas.append(("TIPO.media_codigo", a, a["texto"], "código",
+                                  f"Se cita una {a['palabra_clave']} ({a['texto']}) de una columna que es un código."))
+    return _resultado("TIPO_COLUMNA", activadas=activadas)
+
+
 def evaluar_reglas(descripcion: str, perfil: dict, columna: str, unidad: dict | None, cfg_reglas: dict,
                    plegar_enie: bool = False) -> list[dict]:
     afs = extraer_afirmaciones(descripcion, cfg_reglas)
@@ -137,5 +171,6 @@ def evaluar_reglas(descripcion: str, perfil: dict, columna: str, unidad: dict | 
     resultados["CIFRAS"] = _cifras(afs, perfil, col, cfg_reglas)
     resultados["RANGO_FECHAS"] = _rango_fechas(afs, perfil)
     resultados["UNIDADES"] = _unidades(afs, unidad)
+    resultados["TIPO_COLUMNA"] = _tipo_columna(afs, col, cfg_reglas)
     resultados["VALOR_INEXISTENTE"] = _valor_inexistente(afs, col, cfg_reglas, plegar_enie)
     return [resultados[t] for t in TIPOS_ERROR]
