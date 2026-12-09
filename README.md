@@ -4,6 +4,17 @@ Trabajo de investigación de Inteligencia Artificial (ICC604, Universidad del Az
 
 **Objetivo.** Construir un verificador que detecte cuándo la descripción de una columna que genera una IA contradice los datos, y medir con qué frecuencia ocurre en distintos modelos.
 
+## Artículo y experimento del grupo 1 (IA_IA05_G01)
+
+Repositorio: <https://github.com/Sacost586swag/verificador-descripciones-ia>. Integrantes: Sebastián Acosta, Joaquín Méndez y Juan Pesántez.
+
+Los resultados del artículo (237 descripciones de Claude Haiku, Sonnet y Opus sobre 14 tablas del SRI y del SERCOP, árbol de decisión y random forest, matriz de confusión sobre 4 tablas retenidas) están en la carpeta [`experimento/`](experimento/). Para reproducirlos paso a paso, incluida la matriz de confusión, sigan [`experimento/README_experimento.md`](experimento/README_experimento.md):
+
+```powershell
+.\.venv\Scripts\python experimento/02_experimento.py
+.\.venv\Scripts\python -m streamlit run experimento/app.py
+```
+
 ## Estado del proyecto
 
 Este README no repite resultados. Los números salen de `reports/metrics.json`, que solo existe cuando se han generado y anotado las descripciones reales y se ha ejecutado `python -m ia5 evaluate`. Si ese archivo no está, todavía no hay resultados.

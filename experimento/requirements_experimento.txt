@@ -1,0 +1,9 @@
+# Versiones exactas con las que se obtuvieron los resultados del artículo (Python 3.13.5, Windows 11). Semilla: 42.
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+matplotlib==3.11.2
+PyYAML==6.0.4
+streamlit==1.68.0
